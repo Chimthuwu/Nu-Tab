@@ -71,6 +71,12 @@
   - Why: The cache guard accepted a single date with missing daily arrays, so a malformed saved record could suppress refresh fallback while rendering an empty/partial forecast.
   - Done when: cache validation rejects missing or malformed three-day date/code/high/low arrays and tests cover partial records.
   - Hints: `ambient-utils.js` `isWeatherCacheUsable`; `test/ambient-utils.test.js` cache cases.
+- [ ] **Show cached weather freshness** [P3] [research] [size:S]
+  - Why: When weather refresh is unavailable, users see a saved forecast but not how recently it was fetched.
+  - Done when: the accessible status shows the cached forecast's age or last-refresh time without adding a settings panel.
+  - Hints: Keep the display concise; preserve the current shell and cached forecast behavior.
+  - Source: https://github.com/yawks/browser-newtab-dashboard — MIT.
+  - What to learn: make cache freshness visible while keeping retention and refresh behavior separate from the main page controls.
 
 ## Decisions made (review me)
 - 2026-11-29 — Task set taken from the ChatVault handoff; assistant proposals there are treated as approved direction because Stooge pasted them as the update list. Clock list is the user's own: NZ, Toronto, Zimbabwe, UK, Japan, + Poland (Europe/Warsaw added in that chat).
