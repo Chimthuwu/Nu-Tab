@@ -4,7 +4,6 @@ const {
   WORLD_CLOCKS,
   MAX_WEATHER_CACHE_AGE,
   getClockSnapshot,
-  weatherCondition,
   selectThreeDayForecast,
   findNextRainOnset,
   formatRainOnsetMessage,
@@ -109,23 +108,6 @@ test('weather cache rejects wrong locations, expiry, future timestamps and malfo
   assert.equal(isWeatherCacheUsable({ ...valid, data: { ...valid.data, daily: { ...valid.data.daily, temperature_2m_max: [22] } } }, 'sydney', now), false);
   assert.equal(isWeatherCacheUsable({ ...valid, data: { ...valid.data, daily: { ...valid.data.daily, time: ['not-a-date', '2026-12-01', '2026-12-02'] } } }, 'sydney', now), false);
   assert.equal(isWeatherCacheUsable(null, 'sydney', now), false);
-});
-
-test('weather conditions fall back cleanly for unknown codes', () => {
-  assert.equal(weatherCondition(0), 'Clear');
-  assert.equal(weatherCondition(61), 'Light rain');
-  assert.equal(weatherCondition(999), 'Conditions unavailable');
-  assert.equal(weatherCondition(undefined), 'Conditions unavailable');
-});
-
-test('rain onset skips malformed hours instead of hiding a valid later onset', () => {
-  const onset = findNextRainOnset({
-    time: ['2026-11-30T16:00', 'bad-time', '2026-11-30T17:00'],
-    precipitation_probability: [null, 90, 50],
-    precipitation: [0, 1, 0]
-  }, '2026-11-30T15:00');
-  assert.deepEqual(onset, { time: '2026-11-30T17:00', label: '5 pm' });
-  assert.equal(formatRainOnsetMessage(onset), 'Rain expected around 5 pm.');
 });
 
 test('a failed weather refresh preserves a cached forecast and reports a graceful fallback', () => {

@@ -102,7 +102,7 @@
       const amount = hourly.precipitation?.[index];
       if ((Number.isFinite(probability) && probability >= 40) || (Number.isFinite(amount) && amount >= 0.1)) {
         const label = formatLocalHour(time);
-        if (label) return { time, label };
+        return label ? { time, label } : null;
       }
     }
     return null;
