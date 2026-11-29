@@ -4,15 +4,15 @@ Nu Tab is moving from a customizable bento dashboard to a minimal ambient new-ta
 
 ## Migration boundary
 
-Retained behavior: a locally rendered shell and single search field; six live world clocks (New Zealand, Toronto, Zimbabwe, UK, Japan, and Poland); and optional local weather with a concise forecast. Search, clocks, and the page shell must work without network access.
+Retained behavior: a locally rendered shell and one accessible search field (Qwant by default); six live world clocks (New Zealand, Toronto, Zimbabwe, UK, Japan, and Poland); and optional Sydney weather with current conditions, a three-day outlook, and a next-rain estimate when hourly data supports one. Search, clocks, and the shell work without network access; a bounded local cache can keep the last valid forecast visible offline.
 
 Removed dashboard behavior: top-site/link tiles, the stealth-model tracker, theme and settings panels, shortcut editing, slash-command and engine menus, and blackout mode. These are not part of the ambient page.
 
-In-scope local files: `index.html` for layout and browser integration; a small local JavaScript module for testable clock/weather helpers where useful; dependency-free Node tests; and this README. No second checkout or external runtime is needed.
+In-scope local files: `index.html` for layout and browser integration; `app.js` for rendering and interactions; `ambient-utils.js` for testable clock/weather helpers; `test/ambient-utils.test.js` for dependency-free Node tests; and this README. No second checkout or external runtime is needed.
 
 ## Run locally
 
-Open `index.html` directly in a browser. The page uses browser-native HTML, CSS, and JavaScript. Weather is optional and may need network access; the shell, search entry point, and world clocks do not.
+Open `index.html` directly in a browser. The page uses browser-native HTML, CSS, and JavaScript; weather is optional and may need network access. To run the dependency-free helper tests, use `node --test` from the repository root.
 
 ## Deployment
 
