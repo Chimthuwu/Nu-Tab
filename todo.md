@@ -5,7 +5,7 @@
 
 # OPEN TASKS (checklist index, 2026-11-29)
 
-- [ ] **Audit the current page and keep `index.html` as the migration base (Recommended); replace obsolete sections in place rather than merging another checkout** [P1] [size:S] - Inspect the existing page against the approved ambient-page requirements and record the migration boundary in `README.md`; keep the work within this repository.
+- [x] **Audit the current page and keep `index.html` as the migration base (Recommended); replace obsolete sections in place rather than merging another checkout** [P1] [size:S] - Inspected the current page and recorded the migration boundary in `README.md`; keep the work within this repository.
   - Done when: `README.md` has a concise inventory of retained behavior, removed dashboard features, and the in-scope local files to change.
   - Source: `todo.md` former audit/integration items; `index.html` current page structure.
 - [ ] **Replace the bento dashboard and stealth-model panel with the minimal ambient layout** [P1] [size:M] - Update `index.html` to remove the top-sites tiles, stealth widget, theme/settings panels, and other dashboard-only UI while retaining the requested weather, world clocks, and search entry point.

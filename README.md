@@ -1,55 +1,20 @@
-# 🪐 Nu Tab
+# Nu Tab
 
-A sleek, fully customizable, Bento-style dashboard for your browser. Built with vanilla HTML, CSS, and JavaScript, Nu Tab replaces your default homepage with a beautiful, functional workspace.
+Nu Tab is moving from a customizable bento dashboard to a minimal ambient new-tab page. `index.html` remains the migration base; this repo is the only implementation target.
 
-![Nu Tab Preview](https://nu-tab.pages.dev/preview.png)
+## Migration boundary
 
----
+Retained behavior: a locally rendered shell and single search field; six live world clocks (New Zealand, Toronto, Zimbabwe, UK, Japan, and Poland); and optional local weather with a concise forecast. Search, clocks, and the page shell must work without network access.
 
-## 🔥 How to set as your New Tab
+Removed dashboard behavior: top-site/link tiles, the stealth-model tracker, theme and settings panels, shortcut editing, slash-command and engine menus, and blackout mode. These are not part of the ambient page.
 
-The easiest way to use Nu Tab is to visit the live URL: **[nu-tab.pages.dev](https://nu-tab.pages.dev/)**
+In-scope local files: `index.html` for layout and browser integration; a small local JavaScript module for testable clock/weather helpers where useful; dependency-free Node tests; and this README. No second checkout or external runtime is needed.
 
-To make it open automatically when you open a new tab, use one of the methods below:
+## Run locally
 
-### Method 1: Browser Settings (Homepage)
-If you just want it to open when you click the "Home" button or launch your browser:
-- **Chrome / Edge / Brave:** Go to `Settings` > `On startup` > Select **Open a specific page or set of pages** > Click **Add a new page** and paste `https://nu-tab.pages.dev/`.
-- **Firefox:** Go to `Settings` > `Home` > Under **Homepage and new windows**, select **Custom URLs** and paste the link.
-- **Safari:** Go to `Safari` > `Preferences` > `General` > Set **Homepage** to the URL.
+Open `index.html` directly in a browser. The page uses browser-native HTML, CSS, and JavaScript. Weather is optional and may need network access; the shell, search entry point, and world clocks do not.
 
-### Method 2: New Tab Override Extensions (Recommended)
-Browsers often lock the *actual* New Tab page (the one you get when you click the `+` button). To force Nu Tab to open there, you need a tiny, free extension.
-- **Chrome / Edge:** Install an extension like **New Tab Redirect** or **New Tab Override** from the Chrome Web Store, and set the redirect URL to `https://nu-tab.pages.dev/`.
-- **Firefox:** Install **New Tab Override** from Firefox Add-ons. It allows you to set a custom URL for the new tab page directly in its settings.
+## Deployment
 
----
+The live page is hosted at [nu-tab.pages.dev](https://nu-tab.pages.dev/). The repository's static files are deployed without a build step.
 
-## ✨ Features
-
-- **⚙️ No-Code Settings:** Click the gear icon in the top right to customize your dashboard without touching a single line of code.
-- **🕒 Local Clock & Weather:** Automatically detects your local time. Just type your city in the settings, and it automatically geocodes your location to fetch real-time conditions, temperature, wind, and humidity.
-- **🔍 Smart Search:** A beautiful search bar that lets you switch between search engines (Qwant, Google, Bing, DuckDuckGo, Ecosia) on the fly.
-- **⚡ Slash Commands:** Type `/` in the search bar to instantly open a command menu. Search YouTube (`/yt`), GitHub (`/gh`), ask AI models (`/gpt`, `/claude`), or translate with DeepL (`/deepl`).
-- **👀 Stealth Model Tracker:** A built-in widget that automatically checks for new "stealth" AI models on OpenRouter and OpenCode. It pings a live API and highlights updates with a lime-green dot.
-- **🖤 BlankScreen Mode:** Click the black square next to the search bar to instantly turn your screen into a pure black, distraction-free void. Double-click anywhere to exit.
-- **💾 Saved Locally:** All your settings and custom links are saved to your browser's `localStorage`. No account needed, and your layout stays exactly how you left it.
-
----
-
-## 🎨 Customization
-
-While the **Settings Gear** handles all your daily changes (City, Link Names, Link URLs), you can dig into the code to change the default behavior for anyone who uses your fork.
-
-Open `index.html` and find the `DEFAULT_CONFIG` block at the top of the `<script>` tag:
-
-```javascript
-const DEFAULT_CONFIG = {
-  location: {
-    city: "Sydney, Australia",
-    lat: "-33.8688",
-    lon: "151.2093"
-  },
-  links: {
-    gmail: { name: "Gmail", url: "https://mail.google.com/" },
-    // ...
