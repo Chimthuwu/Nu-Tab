@@ -14,6 +14,10 @@ In-scope local files: `index.html` for layout and browser integration; `app.js` 
 
 Open `index.html` directly in a browser. The page uses browser-native HTML, CSS, and JavaScript; weather is optional and may need network access. To run the dependency-free helper tests, use `node --test` from the repository root.
 
+## Weather data and fallback
+
+Weather is optional and fetched from Open-Meteo for Sydney. A valid forecast is cached in local storage under `nu_tab_weather_v2` and pinned to that location; the cache is reused only within three hours and only when it holds a complete three-day forecast. If a refresh fails, the saved forecast stays visible and the weather status says so — clocks and search are unaffected.
+
 ## Deployment
 
 The live page is hosted at [nu-tab.pages.dev](https://nu-tab.pages.dev/). The repository's static files are deployed without a build step.

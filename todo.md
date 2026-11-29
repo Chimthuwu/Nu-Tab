@@ -67,6 +67,22 @@
   - Source: `README.md` lines 1-55; `todo.md` former rebuild/exclusions items.
 
 ## Inbox (agent-proposed)
+- [x] **Rain onset keeps scanning after malformed hours** [P2] [code audit/bugs] [size:S]
+  - Why: A qualifying hourly entry with an unparseable timestamp returned `null` immediately and hid a valid later rain onset.
+  - Done when: `findNextRainOnset` skips unparseable entries and a regression test covers a later valid onset.
+  - Hints: `ambient-utils.js` `findNextRainOnset`; `test/ambient-utils.test.js`.
+- [x] **Document weather cache TTL and fallback in README** [P3] [docs] [size:S]
+  - Why: README mentions a bounded cache but not its TTL, location pinning, or refresh-failure behavior.
+  - Done when: README states the three-hour TTL, Sydney pinning, and saved-forecast fallback.
+  - Hints: `README.md`.
+- [ ] **Name the three-day forecast group for assistive tech** [P3] [accessibility] [size:S]
+  - Why: `aria-label` on a generic `div` is not reliably exposed, so the forecast group has no accessible name.
+  - Done when: the forecast container exposes a group/region name without adding visible chrome.
+  - Hints: `index.html` `#weatherForecast`; consider `role="group"` or a heading-linked section.
+- [ ] **Announce rain-onset updates without moving focus** [P3] [accessibility] [size:S]
+  - Why: `#rainOnset` changes after the weather fetch but has no live-region semantics, so screen-reader users may miss it.
+  - Done when: onset text changes are announced politely without stealing focus.
+  - Hints: `index.html` `#rainOnset`; reuse the `role="status"` pattern from `#weatherStatus`.
 - [x] **Reject partial weather cache records** [P2] [code audit/bugs] [size:S]
   - Why: The cache guard accepted a single date with missing daily arrays, so a malformed saved record could suppress refresh fallback while rendering an empty/partial forecast.
   - Done when: cache validation rejects missing or malformed three-day date/code/high/low arrays and tests cover partial records.
@@ -82,4 +98,5 @@
 - 2026-11-29 — Task set taken from the ChatVault handoff; assistant proposals there are treated as approved direction because Stooge pasted them as the update list. Clock list is the user's own: NZ, Toronto, Zimbabwe, UK, Japan, + Poland (Europe/Warsaw added in that chat).
 
 ## Done log
+- 2026-11-30 (nitesesh round 5) — Fixed `findNextRainOnset` aborting on malformed hours so valid later onsets are found; added two regression tests (10 passing) and documented the weather cache TTL/fallback in README. Discovery pass added four Inbox items.
 - 2026-11-30 — Rebuilt `index.html` as the ambient search, six-clock, and optional weather page; added DST/date-offset and forecast/cache helpers with dependency-free tests; updated README. `node --test` passes (8 tests); browser check at 320px offline showed six clocks, no legacy dashboard controls, and no horizontal overflow.
