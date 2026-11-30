@@ -2487,14 +2487,16 @@
       crt: { hue: 125, saturation: 95, contrast: 112 }
     };
 
-    function applyAesthetic(name, save = true) {
+    function applyAesthetic(name, save = true, applyPresetControls = true) {
       const preset = AESTHETIC_PRESETS[name] || AESTHETIC_PRESETS.aurora;
       const root = document.documentElement;
       root.dataset.aesthetic = AESTHETIC_PRESETS[name] ? name : 'aurora';
-      document.getElementById('hue-slider').value = preset.hue;
-      document.getElementById('sat-slider').value = preset.saturation;
-      document.getElementById('contrast-slider').value = preset.contrast;
-      applyTheme();
+      if (applyPresetControls) {
+        document.getElementById('hue-slider').value = preset.hue;
+        document.getElementById('sat-slider').value = preset.saturation;
+        document.getElementById('contrast-slider').value = preset.contrast;
+        applyTheme();
+      }
       document.querySelectorAll('.theme-preset').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.preset === root.dataset.aesthetic));
       });
@@ -2594,7 +2596,7 @@
       document.getElementById('sat-slider').value = savedS;
       document.getElementById('contrast-slider').value = savedC;
       applyTheme();
-      applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false);
+      applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false, false);
       document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
 
       applyConfig();
