@@ -2147,6 +2147,26 @@
     .wallpaper-forest::after { content:""; display:block; height:60%; margin-top:13px; background:repeating-linear-gradient(90deg,#07150f 0 4px,transparent 5px 10px); clip-path:polygon(0 48%,8% 0,15% 54%,25% 9%,34% 55%,43% 0,53% 52%,65% 8%,74% 56%,84% 0,93% 49%,100% 10%,100% 100%,0 100%); }
     .wallpaper-ocean { background:radial-gradient(ellipse at 50% 15%,#75cbd4,transparent 30%),linear-gradient(180deg,#0d2940,#0d6172 58%,#061624); }
     .wallpaper-stars { background:radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 78% 48%,#a9d4ff 0 1px,transparent 1.5px),linear-gradient(135deg,#090f22,#25264d 65%,#070b17); }
+    /* Photo scenes already contain their own silhouettes; keep the artwork clean. */
+    body[data-wallpaper="city"] .wallpaper-city-scene::before,
+    body[data-wallpaper="city"] .wallpaper-city-scene::after,
+    body[data-wallpaper="mountains"] .wallpaper-mountain-scene::before,
+    body[data-wallpaper="mountains"] .wallpaper-mountain-scene::after,
+    body[data-wallpaper="forest"] .wallpaper-forest-scene::before,
+    body[data-wallpaper="forest"] .wallpaper-forest-scene::after,
+    body[data-wallpaper="ocean"] .wallpaper-ocean-scene::before,
+    body[data-wallpaper="stars"] .wallpaper-star-scene::before,
+    body[data-wallpaper="stars"] .wallpaper-star-scene::after {
+      display: none;
+    }
+    body[data-wallpaper="ocean"] .wallpaper-ocean-scene::after {
+      opacity: .24;
+    }
+    .wallpaper-scene {
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
     @media (prefers-reduced-motion:reduce) {
       .wallpaper-scene,.wallpaper-ocean-scene::after { transition:none; animation:none; }
       .tile::before { transition:none; }
@@ -2705,10 +2725,45 @@
     }
 
     const WALLPAPER_PRESETS = ['ambient','city','mountains','forest','ocean','stars'];
+    const WALLPAPER_IMAGE_URLS = {
+      city: 'https://images.unsplash.com/photo-1644919070369-c0d17244fd88?auto=format&fit=crop&w=2200&q=82',
+      mountains: 'https://images.unsplash.com/photo-1768420012926-5ace22eb5bec?auto=format&fit=crop&w=2200&q=82',
+      forest: 'https://images.unsplash.com/photo-1769006352025-1a429e69398f?auto=format&fit=crop&w=2200&q=82',
+      ocean: 'https://images.unsplash.com/photo-1654067859734-8a3a67d21e10?auto=format&fit=crop&w=2200&q=82',
+      stars: 'https://images.unsplash.com/photo-1630952737370-74f97d6d9847?auto=format&fit=crop&w=2200&q=82'
+    };
+    const WALLPAPER_SCENE_CLASSES = {
+      city: '.wallpaper-city-scene',
+      mountains: '.wallpaper-mountain-scene',
+      forest: '.wallpaper-forest-scene',
+      ocean: '.wallpaper-ocean-scene',
+      stars: '.wallpaper-star-scene'
+    };
 
     function applyWallpaper(name, save = true) {
       const selected = WALLPAPER_PRESETS.includes(name) ? name : 'ambient';
       document.body.dataset.wallpaper = selected;
+
+      // Only fetch the selected full-size photo. The CSS scene remains as a
+      // graceful fallback when the image host is unavailable or offline.
+      document.querySelectorAll('.wallpaper-scene').forEach(scene => {
+        scene.style.removeProperty('background-image');
+        scene.style.removeProperty('background-size');
+        scene.style.removeProperty('background-position');
+        scene.style.removeProperty('background-repeat');
+      });
+      const imageUrl = WALLPAPER_IMAGE_URLS[selected];
+      const sceneSelector = WALLPAPER_SCENE_CLASSES[selected];
+      if (imageUrl && sceneSelector) {
+        const scene = document.querySelector(sceneSelector);
+        if (scene) {
+          scene.style.backgroundImage = `linear-gradient(180deg, rgba(5,9,18,.20) 0%, rgba(5,9,18,.34) 48%, rgba(5,9,18,.68) 100%), url("${imageUrl}")`;
+          scene.style.backgroundSize = 'cover, cover';
+          scene.style.backgroundPosition = 'center, center';
+          scene.style.backgroundRepeat = 'no-repeat, no-repeat';
+        }
+      }
+
       document.querySelectorAll('.wallpaper-preset').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.wallpaper === selected));
       });
