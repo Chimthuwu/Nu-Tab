@@ -2138,6 +2138,9 @@
     .wallpaper-preset b { font-size:.64rem; font-weight:650; line-height:1.1; }
     .wallpaper-preset small { color:var(--skin-muted); font-size:.55rem; line-height:1.1; }
     .wallpaper-swatch { display:block; flex:0 0 42px; width:42px; height:32px; border:1px solid rgba(255,255,255,.17); border-radius:7px; box-shadow:inset 0 1px rgba(255,255,255,.17),0 4px 12px rgba(0,0,0,.24); overflow:hidden; }
+    .wallpaper-credit { color:var(--skin-muted); font-size:.54rem; line-height:1.35; text-align:right; }
+    .wallpaper-credit a { color:var(--accent-soft); text-decoration:none; }
+    .wallpaper-credit a:hover { text-decoration:underline; }
     .wallpaper-ambient { background:radial-gradient(ellipse at 70% 20%,#62d1d0,transparent 40%),linear-gradient(135deg,#16172c,#6353a5 60%,#0b2935); }
     .wallpaper-city { background:linear-gradient(180deg,#11162b 0%,#332344 65%,#07101b 66%); position:relative; }
     .wallpaper-city::after { content:""; display:block; width:100%; height:52%; margin-top:15px; background:repeating-linear-gradient(90deg,#091725 0 6px,#132e42 7px 9px,#08121d 10px 15px); clip-path:polygon(0 35%,15% 35%,15% 0,27% 0,27% 50%,44% 50%,44% 13%,57% 13%,57% 0,69% 0,69% 35%,84% 35%,84% 12%,100% 12%,100% 100%,0 100%); }
@@ -2245,6 +2248,7 @@
         <button type="button" class="wallpaper-preset" data-wallpaper="ocean" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ocean"></i><span><b>Ocean depth</b><small>Blue-hour water</small></span></button>
         <button type="button" class="wallpaper-preset" data-wallpaper="stars" aria-pressed="false"><i class="wallpaper-swatch wallpaper-stars"></i><span><b>Starlight</b><small>Quiet night sky</small></span></button>
       </div>
+      <div class="wallpaper-credit">Photo scenes load on demand from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.</div>
       <label class="weather-ambience-toggle">
         <input type="checkbox" id="weatherAmbienceToggle" checked>
         <i class="toggle-track"></i>
