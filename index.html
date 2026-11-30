@@ -1,76 +1,2853 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#10131b">
-  <title>Nu-Tab — A quieter new tab</title>
-  <meta name="description" content="A calm new-tab page with fast search, world clocks and an optional local forecast.">
-  <meta property="og:title" content="Nu-Tab — A quieter new tab">
-  <meta property="og:description" content="A calm new-tab page with fast search, world clocks and an optional local forecast.">
-  <meta property="og:url" content="https://nu-tab.pages.dev/">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./js/clock-utils.js" defer></script>
-  <script src="./js/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+  
+  <!-- Primary Meta Tags -->
+  <title>New Tab</title>
+  <meta name="title" content="Nu Tab//New Tab" />
+  <meta name="description" content="Replace your browser's default new tab with Nu Tab. A sleek, fully customizable Bento dashboard featuring local weather, search, and slash commands." />
+
+  <!-- Open Graph / Discord / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nu-tab.pages.dev/" />
+  <meta property="og:title" content="Nu Tab//New Tab" />
+  <meta property="og:description" content="Replace your browser's default new tab with Nu Tab. A sleek, fully customizable Bento dashboard featuring local weather, search, and slash commands." />
+  <meta property="og:image" content="https://nu-tab.pages.dev/preview.png" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://nu-tab.pages.dev/" />
+  <meta property="twitter:title" content="Nu Tab//New Tab" />
+  <meta property="twitter:description" content="Replace your browser's default new tab with Nu Tab. A sleek, fully customizable Bento dashboard featuring local weather, search, and slash commands." />
+  <meta property="twitter:image" content="https://nu-tab.pages.dev/preview.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+      background-color: #0a0b10 !important;
+    }
+
+    :root {
+      --bg-deep: #0a0b10;
+      --bg-glow-1: #2b2a4a;
+      --bg-glow-2: #0f1e2b;
+      --card-bg: rgba(18, 21, 33, 0.75);
+      --card-border: rgba(255, 255, 255, 0.06);
+      --text-primary: #f0f2fa;
+      --text-muted: #8b92aa;
+      --accent-soft: #a99cff;
+      --accent-glow: rgba(139, 124, 255, 0.18);
+      --accent-border: hsla(250, 100%, 70%, 0.4);
+      --glass-blur: blur(16px);
+      --transition-smooth: 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+      --lime-green: #a3e635;
+      --lime-glow: rgba(163, 230, 53, 0.3);
+      --orb-1: #6b5aff;
+      --track-bg-sat: linear-gradient(to right, #444, #a99cff);
+      --theme-h: 250;
+      --theme-s: 100%;
+      --theme-gradient: linear-gradient(115deg, #ffffff, #c8c0ff, #9488ff, #8ad2ff, #ffffff);
+      --theme-hover-bg: hsla(250, 100%, 70%, 0.15);
+      --theme-hover-border: hsla(250, 100%, 75%, 0.48);
+      --theme-hover-glow: hsla(250, 100%, 75%, 0.2);
+    }
+
+    /* ----- FOCUS VISIBILITY ----- */
+    *:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
+
+    *:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    body {
+      height: 100dvh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% -10%, var(--bg-glow-1) 0%, transparent 60%),
+        radial-gradient(ellipse at 100% 100%, var(--bg-glow-2) 0%, transparent 50%),
+        var(--bg-deep);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 0;
+      overflow: hidden; 
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    /* fullscreen blackout mode */
+    body.blackout-mode {
+      background: #000000 !important;
+    }
+
+    body.blackout-mode .container, body.blackout-mode #stealth-widget, body.blackout-mode .top-controls {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    body.blackout-mode::before {
+      opacity: 0;
+    }
+
+    body.blackout-mode .blackout-exit {
+      display: flex;
+    }
+
+    /* subtle animated glow */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: var(--orb-1);
+      filter: blur(190px);
+      opacity: 0.1;
+      top: -350px;
+      left: calc(50% - 300px);
+      pointer-events: none;
+      animation: floatGlow 9s ease-in-out infinite alternate;
+      z-index: 0;
+      transition: opacity 0.3s;
+    }
+
+    @keyframes floatGlow {
+      0%   { transform: translate(-60px, 0) scale(1); opacity: 0.06; }
+      100% { transform: translate(60px, 120px) scale(1.1); opacity: 0.14; }
+    }
+
+    /* ----- BLACKOUT EXIT BUTTON ----- */
+    .blackout-exit {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: #000000;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .blackout-exit .hint {
+      color: #222;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: pulseHint 3s infinite;
+      user-select: none;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ----- MAIN CONTAINER ----- */
+    .container {
+      width: 100%;
+      max-width: min(1100px, 98vw);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      transition: opacity 0.3s;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      min-height: 0;
+      flex: 1 1 auto;
+      align-self: stretch;
+      justify-content: flex-start;
+      gap: clamp(0.55rem, 1.2vmin, 0.9rem);
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 0.85rem 0 1rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .container::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+    .weather { flex: 0 0 auto; position: relative; }
+
+    @media (max-height: 760px) and (min-aspect-ratio: 1/1) {
+      .container { gap: 0.6rem; padding-top: 0.5rem; padding-bottom: 0.5rem; }
+      .weather { padding: 0.55rem 1.1rem; gap: 1rem; }
+    }
+
+    /* ----- WEATHER CARD ----- */
+    .weather {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2vmin;
+      padding: 1.5vmin 3vmin;
+      margin: 0 auto;
+
+      background: rgba(20, 24, 38, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 3vmin;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+
+      animation: fadeUp 1s 0.15s ease both;
+      transition: box-shadow 0.3s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .weather:hover {
+      box-shadow: 0 24px 45px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--accent-soft) inset;
+    }
+
+    .weather:active {
+      transform: scale(0.98);
+    }
+
+    .weather-icon {
+      font-size: clamp(1.8rem, 4vmin, 3rem);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    }
+
+    .weather-info {
+      text-align: left;
+    }
+
+    .temperature {
+      font-size: clamp(1.2rem, 3vmin, 2rem);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .conditions {
+      font-size: clamp(0.7rem, 1.5vmin, 1rem);
+      color: var(--text-muted);
+      margin-top: 0.2vmin;
+      font-weight: 400;
+    }
+
+    .weather-location {
+      color: var(--accent-soft);
+      font-size: clamp(0.6rem, 1.2vmin, 0.8rem);
+      letter-spacing: 0.12em;
+      margin-top: 0.2vmin;
+      font-weight: 500;
+    }
+
+    .weather-extra {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding-left: 2vmin;
+      text-align: left;
+      font-size: clamp(0.7rem, 1.5vmin, 0.9rem);
+      line-height: 1.9;
+      color: var(--text-muted);
+    }
+
+    .weather-extra strong {
+      color: var(--text-primary);
+      font-weight: 500;
+      margin-left: 0.3vmin;
+    }
+
+    /* Clock inside Weather Card */
+    .weather-clock {
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      padding-left: 3vmin;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .clock {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(2.2rem, 5vmin, 3.5rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      background: var(--theme-gradient);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 9s linear infinite;
+      text-shadow: 0 0 20px rgba(139, 124, 255, 0.2);
+      text-align: right;
+      margin-bottom: 0.4vmin;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 300% center; }
+    }
+
+    .date {
+      color: var(--text-muted);
+      font-size: clamp(0.55rem, 1.2vmin, 0.8rem);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.9;
+      text-align: right;
+    }
+
+    /* ----- FIVE-DAY WEATHER HOVER FORECAST ----- */
+    .weather {
+      z-index: 30;
+      overflow: visible;
+    }
+
+    .weather-forecast {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      width: min(680px, calc(100vw - 32px));
+      padding: 1.1rem 1.2rem 0.8rem;
+      border: 1px solid var(--theme-hover-border);
+      border-radius: 18px;
+      background: rgba(15, 18, 30, 0.96);
+      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58), 0 0 28px var(--theme-hover-glow), inset 0 1px rgba(255,255,255,0.06);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, 10px) scale(0.98);
+      transform-origin: top center;
+      transition: opacity 180ms ease, transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1), visibility 180ms;
+      z-index: 80;
+      cursor: default;
+      text-align: left;
+    }
+
+    .weather:hover .weather-forecast,
+    .weather:focus-within .weather-forecast,
+    .weather.forecast-open .weather-forecast {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .forecast-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      color: var(--accent-soft);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+
+    .forecast-updated {
+      color: var(--text-muted);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+    }
+
+    .forecast-days {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .forecast-day {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.48rem;
+      padding: 0.8rem 0.35rem;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.035);
+    }
+
+    .forecast-day:first-child {
+      background: var(--theme-hover-bg);
+      border-color: var(--theme-hover-border);
+    }
+
+    .forecast-name {
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .forecast-icon {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      filter: drop-shadow(0 3px 7px rgba(0,0,0,0.35));
+    }
+
+    .forecast-condition {
+      min-height: 2em;
+      color: var(--text-muted);
+      font-size: 0.62rem;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .forecast-temperatures {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
+
+    .forecast-high { color: var(--text-primary); }
+    .forecast-low { color: var(--text-muted); }
+
+    .forecast-rain {
+      color: #8bd8ff;
+      font-size: 0.65rem;
+      white-space: nowrap;
+    }
+
+    .forecast-hint {
+      margin-top: 0.8rem;
+      color: #69718a;
+      font-size: 0.58rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .forecast-loading,
+    .forecast-error {
+      grid-column: 1 / -1;
+      padding: 1.2rem 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+
+    @media (max-width: 560px) {
+      .weather-forecast {
+        width: min(520px, calc(100vw - 20px));
+        padding: 0.8rem 0.65rem 0.65rem;
+      }
+      .forecast-days { gap: 0.3rem; }
+      .forecast-day { padding: 0.65rem 0.15rem; gap: 0.4rem; }
+      .forecast-name { font-size: 0.58rem; }
+      .forecast-icon { font-size: 1.3rem; }
+      .forecast-condition { font-size: 0.54rem; }
+      .forecast-temperatures { gap: 0.25rem; font-size: 0.66rem; }
+      .forecast-rain { font-size: 0.56rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .weather-forecast { transition: none; }
+    }
+
+    /* ----- WORLD CLOCKS ----- */
+    .world-clocks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8vmin;
+      max-width: 95vmin;
+      margin: 0 auto;
+      animation: fadeUp 1s 0.18s ease both;
+      flex: 0 0 auto;
+    }
+
+    .world-clock {
+      display: flex;
+      align-items: center;
+      gap: 1vmin;
+      padding: 0.7vmin 1.4vmin;
+      background: rgba(20, 24, 38, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 1.2vmin;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s, box-shadow 0.25s;
+    }
+
+    .world-clock:hover {
+      border-color: var(--theme-hover-border);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5), 0 0 14px var(--theme-hover-glow);
+    }
+
+    .wc-zone {
+      color: var(--text-muted);
+      font-size: clamp(0.55rem, 1.1vmin, 0.72rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .wc-time {
+      color: var(--text-primary);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(0.82rem, 1.7vmin, 1.05rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    @media (max-width: 560px) {
+      .world-clocks { gap: 0.5vmin; max-width: 100%; padding: 0 0.5rem; }
+      .world-clock { padding: 0.5vmin 1vmin; gap: 0.6vmin; }
+      .wc-zone { font-size: 0.55rem; }
+      .wc-time { font-size: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .world-clocks { animation: none; }
+      .world-clock { transition: none; }
+    }
+
+    /* ----- ADVANCED SEARCH BAR & DROPDOWN ----- */
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1vmin;
+      width: 100%;
+      max-width: 80vmin;
+      margin: 0 auto;
+      animation: fadeUp 0.9s 0.2s ease both;
+      position: relative;
+      z-index: 20;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      position: relative;
+      z-index: 50; 
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      background: rgba(14, 16, 26, 0.6);
+      border: 2px solid var(--accent-border);
+      border-radius: 4vmin;
+      padding: 0.5vmin 0.5vmin 0.5vmin 2vmin;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      transition: border-color 0.25s, box-shadow 0.3s, background 0.2s;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 51;
+      height: 100%;
+    }
+
+    .search-form:focus-within {
+      border-color: var(--accent-soft);
+      background: rgba(18, 20, 32, 0.9);
+      box-shadow: 0 0 0 4px var(--accent-glow), 0 8px 25px -6px rgba(0,0,0,0.6);
+    }
+
+    .search-form input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: clamp(0.85rem, 1.8vmin, 1.1rem);
+      font-weight: 400;
+      outline: none;
+      padding: 1vmin 0;
+    }
+
+    .search-form input::placeholder {
+      color: #6f7590;
+      font-weight: 300;
+    }
+
+    .search-hint {
+      font-family: monospace;
+      font-size: 0.65rem;
+      color: #6f7590;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.3rem 0.6rem;
+      border-radius: 0.5rem;
+      margin-right: 0.5rem;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .search-form:focus-within .search-hint {
+      opacity: 0;
+    }
+
+    /* Small Buttons next to search */
+    .action-btn {
+      background: rgba(14, 16, 26, 0.6);
+      border: 2px solid var(--accent-border);
+      border-radius: 4vmin;
+      width: 8vmin;
+      height: 8vmin;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 2.5vmin;
+      color: white;
+      transition: all 0.25s;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-glow);
+      border-color: var(--accent-soft);
+      transform: scale(1.05);
+    }
+
+    /* Custom Dropdown Container */
+    .dropdown-container {
+      position: relative;
+      margin-right: 0.2vmin;
+    }
+
+    .search-engine-btn {
+      background: rgba(40, 44, 70, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--accent-soft);
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(0.75rem, 1.5vmin, 1rem);
+      font-weight: 600;
+      padding: 1vmin 2.5vmin;
+      border-radius: 3vmin;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 1vmin;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .search-engine-btn:hover {
+      background: rgba(60, 65, 100, 0.8);
+      color: #fff;
+    }
+
+    /* The Dropdown Menu */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 1vmin);
+      right: 0;
+      background: rgba(18, 21, 33, 0.98);
+      border: 1px solid var(--card-border);
+      border-radius: 2vmin;
+      padding: 1vmin;
+      min-width: 20vmin;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8);
+      flex-direction: column;
+      gap: 0.5vmin;
+      transform-origin: top right;
+      animation: dropdownOpen 0.2s ease both;
+      z-index: 60;
+    }
+
+    .dropdown-menu.active {
+      display: flex;
+    }
+
+    .dropdown-item {
+      padding: 1vmin 2vmin;
+      border-radius: 1vmin;
+      cursor: pointer;
+      font-size: clamp(0.75rem, 1.5vmin, 1rem);
+      color: var(--text-primary);
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+      text-align: left;
+    }
+
+    .dropdown-item:hover, .dropdown-item.selected {
+      background: var(--theme-hover-bg);
+      color: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--theme-hover-border);
+    }
+
+    @keyframes dropdownOpen {
+      from { opacity: 0; transform: scale(0.95) translateY(-5px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Slash Commands Menu */
+    .slash-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 1vmin);
+      left: 0;
+      width: 100%;
+      background: rgba(18, 21, 33, 0.98);
+      border: 1px solid var(--card-border);
+      border-radius: 2vmin;
+      padding: 1vmin;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8);
+      flex-direction: column;
+      gap: 0.5vmin;
+      z-index: 60;
+      transform-origin: top center;
+      animation: dropdownOpen 0.2s ease both;
+    }
+
+    .slash-menu.active {
+      display: flex;
+    }
+
+    .slash-item {
+      display: flex;
+      align-items: center;
+      gap: 2vmin;
+      padding: 1.5vmin 2vmin;
+      border-radius: 1vmin;
+      cursor: pointer;
+      font-size: clamp(0.8rem, 1.8vmin, 1.1rem);
+      color: var(--text-primary);
+      transition: background 0.2s;
+      text-align: left;
+    }
+
+    .slash-item:hover, .slash-item.selected {
+      background: var(--theme-hover-bg);
+      box-shadow: inset 0 0 0 1px var(--theme-hover-border);
+    }
+
+    .slash-item span.cmd {
+      background: rgba(255,255,255,0.1);
+      padding: 0.5vmin 1.5vmin;
+      border-radius: 1vmin;
+      font-family: monospace;
+      font-size: clamp(0.7rem, 1.5vmin, 0.9rem);
+      color: var(--accent-soft);
+      min-width: 12vmin;
+      text-align: center;
+    }
+
+    /* ----- BENTO DASHBOARD LAYOUT ----- */
+    .dashboard-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5vmin;
+      width: 100%;
+      margin: 0 auto;
+      animation: fadeUp 1s 0.3s ease both;
+      text-align: left;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .dashboard-row {
+      display: flex;
+      gap: 1.5vmin;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .category-group {
+      background: rgba(18, 21, 33, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 2vmin;
+      padding: 1.5vmin;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5vmin;
+    }
+
+    .category-title {
+      color: var(--text-muted);
+      font-size: clamp(0.6rem, 1.2vmin, 0.8rem);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2vmin;
+      height: 100%;
+      align-content: start;
+    }
+
+    /* ----- MAIL SHRUNK STRIP ----- */
+    .mail-group {
+      width: 100%;
+      padding: 1vmin 2vmin;
+    }
+    .mail-group .tile-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .mail-group .tile {
+      padding: 1vmin 0.5vmin;
+      flex-direction: row;
+      justify-content: center;
+      gap: 1.5vmin;
+    }
+    .mail-group .icon {
+      width: 4vmin;
+      height: 4vmin;
+    }
+    .mail-group .icon img, .mail-group .icon svg {
+      width: 2.5vmin;
+      height: 2.5vmin;
+    }
+    .mail-group .tile span {
+      font-size: clamp(0.7rem, 1.4vmin, 0.9rem);
+    }
+
+    /* ----- BOTTOM GROUPS ----- */
+    .general-group { flex: 1; }
+    .dev-group { flex: 1; }
+    .ai-group { flex: 1; }
+
+    /* ----- TILE STYLES ----- */
+    .tile {
+      text-decoration: none;
+      color: var(--text-primary);
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5vmin;
+      padding: 1.5vmin 0.5vmin;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1vmin;
+      transition: transform var(--transition-smooth), background 0.25s, border-color 0.25s, box-shadow 0.3s;
+      box-shadow: 0 8px 16px -8px rgba(0, 0, 0, 0.5);
+      height: 100%;
+    }
+
+    .tile:hover {
+      transform: translateY(-0.5vmin);
+      background: rgba(28, 32, 52, 0.85);
+      border-color: var(--theme-hover-border);
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--theme-hover-glow) inset, 0 0 18px var(--theme-hover-glow);
+    }
+
+    .tile:active {
+      transform: translateY(0.2vmin) scale(0.98);
+      box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.5);
+    }
+
+    .icon {
+      width: 5.5vmin;
+      height: 5.5vmin;
+      border-radius: 1.5vmin;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(32, 36, 56, 0.7);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      transition: background 0.2s, transform 0.3s ease;
+      font-size: 2.5vmin;
+    }
+
+    .tile:hover .icon {
+      background: rgba(50, 55, 80, 0.8);
+      transform: scale(1.08);
+    }
+
+    .icon svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .icon img {
+      width: 3.5vmin;
+      height: 3.5vmin;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+    }
+
+    .tile span {
+      font-size: clamp(0.7rem, 1.5vmin, 1rem);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: #e6e9f5;
+      text-align: center;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      margin-top: 2vmin;
+      color: #4a4f64;
+      font-size: clamp(0.5rem, 1vmin, 0.7rem);
+      letter-spacing: 0.3em;
+      font-weight: 400;
+      animation: fadeUp 1.1s 0.35s ease both;
+    }
+
+    /* ----- ANIMATIONS ----- */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- STEALTH WIDGET ----- */
+    #stealth-widget {
+      position: fixed;
+      top: 2vmin;
+      left: 2vmin;
+      background: rgba(18, 21, 33, 0.95);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5vmin;
+      padding: 1.2vmin 2vmin;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      max-width: 40vmin;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    #stealth-widget.has-new {
+      border-color: var(--lime-green);
+      box-shadow: 0 0 20px var(--lime-glow);
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2vmin;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .widget-dot {
+      width: 1vmin;
+      height: 1vmin;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      transition: background 0.3s;
+    }
+
+    #stealth-widget.has-new .widget-dot {
+      background: var(--lime-green);
+      box-shadow: 0 0 8px var(--lime-green);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .widget-title {
+      font-size: clamp(0.7rem, 1.5vmin, 0.9rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 1vmin;
+    }
+
+    .chevron {
+      font-size: 0.6rem;
+      transition: transform 0.3s;
+    }
+
+    #stealth-widget.expanded .chevron {
+      transform: rotate(180deg);
+    }
+
+    .widget-content {
+      display: none;
+      margin-top: 1.5vmin;
+      flex-direction: column;
+      gap: 1.5vmin;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5vmin;
+      max-height: 40vh;
+      overflow-y: auto;
+    }
+
+    #stealth-widget.expanded .widget-content {
+      display: flex;
+    }
+
+    .stealth-item {
+      font-size: clamp(0.65rem, 1.3vmin, 0.85rem);
+      line-height: 1.4;
+      color: var(--text-primary);
+    }
+
+    .stealth-name {
+      color: var(--text-primary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.2vmin;
+    }
+
+    .stealth-desc {
+      color: var(--text-muted);
+      font-size: clamp(0.6rem, 1.1vmin, 0.75rem);
+      display: block;
+    }
+
+    .stealth-platform {
+      display: inline-block;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.2vmin 1vmin;
+      border-radius: 1vmin;
+      font-size: clamp(0.55rem, 1vmin, 0.7rem);
+      color: var(--accent-soft);
+      margin-top: 0.5vmin;
+      font-weight: 600;
+    }
+
+    .stealth-site-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1vmin;
+      margin-top: 0.5vmin;
+      padding: 1vmin 1.5vmin;
+      border: 1px solid rgba(0, 209, 255, 0.28);
+      border-radius: 1vmin;
+      background: rgba(0, 209, 255, 0.08);
+      color: var(--accent-soft);
+      font-size: clamp(0.6rem, 1.2vmin, 0.8rem);
+      font-weight: 650;
+      letter-spacing: 0.025em;
+      text-decoration: none;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+      flex: 0 0 auto;
+    }
+    .stealth-site-link:hover {
+      background: rgba(0, 209, 255, 0.16);
+      border-color: rgba(0, 209, 255, 0.55);
+      transform: translateY(-1px);
+    }
+    .stealth-site-link svg {
+      width: 1.5vmin;
+      height: 1.5vmin;
+      flex: 0 0 auto;
+    }
+
+    /* ----- TOP CONTROLS & THEME SETTINGS ----- */
+    .top-controls {
+      position: fixed;
+      top: 2vmin;
+      right: 2vmin;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5vmin;
+      z-index: 100;
+    }
+
+    #settings-btn, #theme-btn {
+      background: rgba(18, 21, 33, 0.95);
+      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      width: 4.5vmin;
+      height: 4.5vmin;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 2.2vmin;
+      transition: all 0.3s;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+
+    #settings-btn:hover, #theme-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--accent-soft);
+    }
+
+    #settings-btn:hover {
+      transform: rotate(90deg);
+    }
+
+    #theme-btn {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.9);
+    }
+
+    .top-controls:hover #theme-btn,
+    #theme-btn:focus-visible,
+    #theme-btn.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    #theme-controls {
+      display: none;
+      position: absolute;
+      top: calc(100% + 1.5vmin);
+      right: 0;
+      background: rgba(18, 21, 33, 0.98);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5vmin;
+      padding: 1.5vmin;
+      width: 25vmin;
+      flex-direction: column;
+      gap: 1.5vmin;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8);
+    }
+
+    #theme-controls.active {
+      display: flex;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8vmin;
+    }
+
+    .slider-row label {
+      font-size: clamp(0.6rem, 1.2vmin, 0.8rem);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    /* Custom Range Slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      background: transparent;
+      cursor: pointer;
+      margin: 0.5vmin 0;
+    }
+    input[type=range]:focus {
+      outline: none;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 0.6vmin;
+      border-radius: 0.3vmin;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 2vmin;
+      width: 2vmin;
+      border-radius: 50%;
+      background: #fff;
+      margin-top: -0.7vmin;
+      box-shadow: 0 0 5px rgba(0,0,0,0.5);
+    }
+    
+    #hue-slider::-webkit-slider-runnable-track {
+      background: linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red);
+    }
+    #sat-slider::-webkit-slider-runnable-track {
+      background: var(--track-bg-sat, linear-gradient(to right, #444, #a99cff));
+    }
+    #contrast-slider::-webkit-slider-runnable-track {
+      background: linear-gradient(to right, #000, #555, #fff);
+    }
+
+    /* Touchscreens have no hover: keep the theme button visible and tappable. */
+    @media (hover: none) {
+      #theme-btn {
+        opacity: 1;
+        pointer-events: auto;
+        transform: scale(1);
+      }
+      #settings-btn, #theme-btn {
+        width: max(4.5vmin, 40px);
+        height: max(4.5vmin, 40px);
+        font-size: max(2.2vmin, 18px);
+      }
+      #theme-controls {
+        width: max(25vmin, 200px);
+      }
+      input[type=range]::-webkit-slider-runnable-track { height: max(0.6vmin, 6px); }
+      input[type=range]::-webkit-slider-thumb {
+        width: max(2vmin, 22px);
+        height: max(2vmin, 22px);
+        margin-top: -9px;
+      }
+    }
+
+    /* ----- SETTINGS MODAL ----- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: rgba(18, 21, 33, 0.98);
+      border: 1px solid var(--card-border);
+      border-radius: 1.5rem;
+      width: 95%;
+      max-width: 800px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      transform: translateY(20px);
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 2rem;
+      cursor: pointer;
+      transition: color 0.2s;
+      line-height: 1;
+    }
+
+    .close-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      padding: 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .settings-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .settings-group h3 {
+      font-size: 1.1rem;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .input-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input-group input {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.5rem;
+      padding: 0.8rem 1rem;
+      color: white;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      border-color: var(--accent-soft);
+    }
+
+    .input-group select {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 0.5rem;
+      padding: 0.8rem 1rem;
+      color: white;
+      font-size: 0.95rem;
+    }
+    .input-group select option { background: #171a26; color: white; }
+
+    /* Custom Shortcut List */
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .shortcut-grid-header {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 0.5rem;
+    }
+
+    .modal-footer {
+      padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+    }
+
+    .save-btn {
+      background: var(--accent-soft);
+      color: #000;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, filter 0.2s;
+      font-size: 1rem;
+    }
+
+    .save-btn:hover {
+      background: var(--accent-soft);
+      filter: brightness(1.2);
+      transform: scale(1.02);
+    }
+    
+    .cancel-btn {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.8rem 2rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 1rem;
+    }
+
+    .cancel-btn:hover {
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-aspect-ratio: 1/1) {
+      .dashboard-row {
+        flex-direction: column;
+      }
+      .mail-group .tile-grid, .ai-group .tile-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .mail-group .tile {
+        flex-direction: column;
+      }
+      body { overflow: hidden; }
+      .container { height: 100dvh; overflow-y: auto; scrollbar-width: none; }
+      .container::-webkit-scrollbar { display: none; }
+      
+      #stealth-widget {
+        top: 1rem;
+        left: 1rem;
+        right: auto;
+        max-width: none;
+      }
+      .top-controls {
+        top: 1rem;
+        right: 1rem;
+      }
+    }
+
+    .icon img.custom-brand-icon {
+      width: 3.5vmin;
+      height: 3.5vmin;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 0.5vmin;
+      filter: none;
+      display: block;
+    }
+
+    .icon > img.custom-brand-icon {
+      display: block !important;
+      visibility: visible;
+      opacity: 1;
+      width: 3.5vmin !important;
+      height: 3.5vmin !important;
+      min-width: 3.5vmin;
+      min-height: 3.5vmin;
+      object-fit: contain;
+      flex: 0 0 3.5vmin;
+      border-radius: 0.5vmin;
+      filter: none !important;
+    }
+
+    /* Fallback text for failed images */
+    .icon.fallback-text::before {
+      content: attr(data-fallback);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+    }
+
+  </style>
 </head>
 <body>
-  <main class="page-shell">
-    <header class="topline">
-      <a class="wordmark" href="./" aria-label="Nu-Tab home"><span class="wordmark-mark">n</span><span>nu-tab</span></a>
-      <p class="eyebrow">A little space between things</p>
-    </header>
 
-    <section class="hero" aria-labelledby="greeting">
-      <p class="overline" id="today-label">YOUR LOCAL TIME</p>
-      <time class="hero-time" id="local-time" aria-label="Local time">--:--</time>
-      <h1 id="greeting">Make room for what’s next.</h1>
-      <p class="hero-date" id="local-date">Loading your day…</p>
+  <!-- SVG SPRITES -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <symbol id="icon-gmail" viewBox="0 0 48 48"><path fill="#EA4335" d="M5 12.5 24 27 43 12.5V38H5z"/><path fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" d="M5 14 24 29 43 14"/></symbol>
+    <symbol id="icon-outlook" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="5" fill="#0877D1"/><path d="m7 13 17 14 17-14" fill="none" stroke="#fff" stroke-width="3.5"/><rect x="3" y="14" width="18" height="20" rx="3" fill="#185ABD"/><path d="M8 19h8v10H8z" fill="#fff" opacity=".9"/></symbol>
+    <symbol id="icon-proton" viewBox="0 0 48 48"><path fill="#6D4AFF" d="M24 5 43 16v17L24 44 5 33V16z"/><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" d="m9 17 15 11 15-11M9 33l10-8m20 8L29 25"/></symbol>
+    <symbol id="icon-youtube" viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="8" fill="#FF0033"/><path d="m20 17 13 7-13 7z" fill="#fff"/></symbol>
+    <symbol id="icon-reddit" viewBox="0 0 48 48"><circle cx="24" cy="25" r="18" fill="#FF4500"/><path d="m17 25 3 2m11-2-3 2" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="18" cy="23" r="2.2" fill="#fff"/><circle cx="30" cy="23" r="2.2" fill="#fff"/><path d="M17 31q7 6 14 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="m25 8 5 2" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="31" cy="10" r="3" fill="#fff"/></symbol>
+    <symbol id="icon-soundcloud" viewBox="0 0 48 48"><path fill="#FF5500" d="M5 29h4v8H5zm6-6h4v14h-4zm6-7h4v21h-4zm6-3h4v24h-4zm6 5h4v19h-4zm6 5h4v14h-4zm2 0a9 9 0 0 1 0 18h-2V23z"/></symbol>
+    <symbol id="icon-discord" viewBox="0 0 48 48"><path fill="#5865F2" d="M12 10q12-6 24 0l6 25q-8 7-13 5l-2-3q-3 1-6 0l-2 3q-6 1-13-5z"/><circle cx="18" cy="25" r="3" fill="#fff"/><circle cx="31" cy="25" r="3" fill="#fff"/><path d="M17 33q7 5 15 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="icon-twitch" viewBox="0 0 48 48"><path fill="#9146FF" d="M9 5H43v25L31 41H22l-7 5v-8H5V12z"/><path fill="#fff" d="M13 10h25v18l-8 8h-8l-5 4v-6h-4z"/><path fill="#9146FF" d="M20 15h4v11h-4zm10 0h4v11h-4z"/></symbol>
+    <symbol id="icon-steam" viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#fff"/><circle cx="31" cy="17" r="8" fill="#171D25"/><circle cx="31" cy="17" r="4.5" fill="#fff"/><path d="m7 27 13 6 5-7" fill="none" stroke="#171D25" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="34" r="6" fill="#171D25"/><circle cx="17" cy="34" r="3" fill="#fff"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 48 48"><path fill="#fff" d="M24 5a19 19 0 0 0-6 37c1 .2 1.4-.4 1.4-1v-4c-5.8 1.3-7-2.4-7-2.4-1-2.4-2.3-3-2.3-3-1.9-1.3.2-1.3.2-1.3 2.1.2 3.2 2.2 3.2 2.2 1.9 3.2 4.9 2.3 6.1 1.8.2-1.4.7-2.3 1.3-2.8-4.6-.5-9.4-2.3-9.4-10.2 0-2.3.8-4.1 2.2-5.6-.2-.5-1-2.7.2-5.6 0 0 1.8-.6 5.9 2.1a20 20 0 0 1 10.8 0c4.1-2.7 5.9-2.1 5.9-2.1 1.2 2.9.4 5.1.2 5.6 1.4 1.5 2.2 3.3 2.2 5.6 0 7.9-4.8 9.7-9.4 10.2.7.6 1.4 1.7 1.4 3.5V41c0 .6.4 1.2 1.4 1A19 19 0 0 0 24 5z"/></symbol>
+    <symbol id="icon-cloudflare" viewBox="0 0 48 48"><path fill="#F38020" d="M10 34h27a7 7 0 0 0 0-14h-1a13 13 0 0 0-25-2 8 8 0 0 0-1 16z"/><path fill="#FAAE40" d="M8 37h29a5 5 0 0 0 0-10H13a5 5 0 0 0-5 10z"/></symbol>
+    <symbol id="icon-render" viewBox="0 0 48 48"><path fill="#fff" d="M8 7h22a11 11 0 0 1 0 22H20v12H8zm12 10v4h10a2 2 0 0 0 0-4z"/></symbol>
+    <symbol id="icon-openrouter" viewBox="0 0 48 48"><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M9 12h17a8 8 0 0 1 8 8v1m-7-6 7 6 7-6M9 36h13a8 8 0 0 0 8-8v-1"/></symbol>
+    <symbol id="icon-supabase" viewBox="0 0 48 48"><path fill="#3ECF8E" d="M26 5 8 27h14l-2 16 20-25H26z"/></symbol>
+    <symbol id="icon-chatgpt" viewBox="0 0 48 48"><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7a9 9 0 0 1 8 5l5 3a9 9 0 0 1 1 9l-1 6a9 9 0 0 1-8 5h-6l-5 3a9 9 0 0 1-8-5l-5-3a9 9 0 0 1-1-9l1-6a9 9 0 0 1 8-5h6z"/><path d="m17 13 14 22M10 19l28 10M10 30l21-17"/></g></symbol>
+    <symbol id="icon-claude" viewBox="0 0 48 48"><g fill="none" stroke="#D97757" stroke-width="3" stroke-linecap="round"><path d="M24 4v40M4 24h40M10 10l28 28M38 10 10 38"/><path d="m24 4 3 8-3-2-3 2zM44 24l-8 3 2-3-2-3zM24 44l-3-8 3 2 3-2zM4 24l8-3-2 3 2 3z" fill="#D97757"/></g></symbol>
+    <symbol id="icon-gemini" viewBox="0 0 48 48"><path fill="#8AB4F8" d="M24 3c2 11 7 16 21 21-14 3-19 8-21 21C21 32 16 27 3 24 16 21 21 16 24 3z"/><path fill="#C58AF9" d="M37 4c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8z"/></symbol>
+    <symbol id="icon-deepseek" viewBox="0 0 48 48"><path fill="#4D6BFE" d="M5 29q7-15 17-8 8-12 21-3-10-1-13 8 8 1 13 10-13-5-20-1-9 5-18-6z"/><circle cx="29" cy="20" r="2" fill="#fff"/></symbol>
+    <symbol id="icon-qwen" viewBox="0 0 48 48"><path fill="#8B7CFF" d="M8 13q0-7 8-7h16q8 0 8 7v17q0 7-8 7H20l-8 6v-7q-4-2-4-7z"/><path d="M17 19h14M17 26h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="icon-glm" viewBox="0 0 48 48"><path fill="#26B3A4" d="M24 4 43 15v18L24 44 5 33V15z"/><path d="M15 24h18m-9-9 9 9-9 9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
 
-      <form class="search" id="search-form" role="search">
-        <label class="sr-only" for="search-input">Search the web</label>
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
-        <input id="search-input" name="q" type="search" placeholder="Search anything…" autocomplete="off" spellcheck="false" autofocus>
-        <kbd>↵</kbd>
-      </form>
-      <p class="search-caption">Search with Qwant <span aria-hidden="true">·</span> Press Enter to go</p>
-    </section>
+  <!-- fullscreen blackout overlay -->
+  <div class="blackout-exit" id="blackoutExit" title="Double-click anywhere to exit blackout">
+    <div class="hint" id="blackoutHint">double-click anywhere to exit</div>
+  </div>
 
-    <section class="world-section" aria-labelledby="world-heading">
-      <div class="section-heading">
-        <div><p class="overline">SOMEWHERE ELSE</p><h2 id="world-heading">Around the world</h2></div>
-        <span class="section-note">Six time zones · Always local</span>
+  <!-- TOP CONTROLS & SETTINGS -->
+  <div class="top-controls">
+    <button id="theme-btn" title="Theme Colors">🎨</button>
+    <button id="settings-btn" title="Settings">
+      ⚙️
+    </button>
+    
+    <div id="theme-controls">
+      <div class="slider-row">
+        <label>Hue</label>
+        <input type="range" id="hue-slider" min="0" max="360" value="250">
       </div>
-      <div class="world-clocks" id="world-clocks" aria-live="off">
-        <p class="muted">Preparing clocks…</p>
+      <div class="slider-row">
+        <label>Saturation</label>
+        <input type="range" id="sat-slider" min="0" max="100" value="100">
       </div>
-    </section>
+      <div class="slider-row">
+        <label>Contrast</label>
+        <input type="range" id="contrast-slider" min="50" max="150" value="100">
+      </div>
+    </div>
+  </div>
 
-    <section class="weather-section" aria-labelledby="weather-heading">
-      <div class="section-heading weather-heading">
-        <div><p class="overline">OUTSIDE</p><h2 id="weather-heading">A look ahead</h2></div>
-        <button class="text-button" id="use-location" type="button">Use my location <span aria-hidden="true">↗</span></button>
+  <!-- STEALTH WIDGET -->
+  <div id="stealth-widget">
+    <div class="widget-header" id="widgetHeader">
+      <div class="widget-dot"></div>
+      <div class="widget-title">
+        Stealth Models <span id="stealth-count" style="opacity:0.6; font-weight:400;">(3)</span>
+        <span class="chevron">▼</span>
       </div>
-      <div class="weather-panel" id="weather-panel" aria-busy="true">
-        <div class="weather-current">
-          <div class="weather-symbol" id="weather-symbol" aria-hidden="true">—</div>
-          <div class="weather-now-copy">
-            <p class="weather-place" id="weather-place">Sydney, Australia</p>
-            <p class="weather-temperature" id="weather-temperature">—°</p>
-            <p class="weather-condition" id="weather-condition">Getting the forecast…</p>
-            <p class="weather-meta" id="weather-meta"></p>
+    </div>
+    <div class="widget-content" id="stealth-list">
+      <!-- Injected via JS -->
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (Redesigned) -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="close-btn" id="closeSettingsBtn">×</button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="settings-group">
+          <h3>Location</h3>
+          <div class="input-group">
+            <label>City Name (e.g. London, New York, Tokyo)</label>
+            <input type="text" id="set-city" placeholder="Enter your city...">
+            <button type="button" class="cancel-btn" id="detectLocationBtn">◎ Detect my location</button>
+            <small id="location-status" style="color: var(--text-muted); font-size: 0.75rem; margin-top: 0.2rem;">
+              Location access is optional. You can also enter a city manually.
+            </small>
           </div>
         </div>
-        <div class="weather-outlook">
-          <p class="overline">NEXT THREE DAYS</p>
-          <div class="forecast-days" id="forecast-days"><p class="muted">Forecast loading…</p></div>
-          <p class="rain-onset" id="rain-onset" aria-live="polite"></p>
+
+        <div class="settings-group">
+          <h3>Display</h3>
+          <div class="input-group">
+            <label for="temperature-unit">Temperature</label>
+            <select id="temperature-unit"><option value="celsius">Celsius (°C)</option><option value="fahrenheit">Fahrenheit (°F)</option></select>
+          </div>
+          <div class="input-group">
+            <label for="clock-format">Clock format</label>
+            <select id="clock-format"><option value="24">24-hour</option><option value="12">12-hour</option></select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Customize Shortcuts</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Change the name and URL for any button on your dashboard.</p>
+          
+          <div class="shortcut-grid" id="shortcut-grid-container">
+            <div class="shortcut-grid-header">Name</div>
+            <div class="shortcut-grid-header">URL</div>
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="cancel-btn" id="cancelSettingsBtn">Cancel</button>
+        <button class="save-btn" id="saveSettingsBtn">Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- WEATHER CARD -->
+    <div class="weather" id="weatherWidget" tabindex="0" role="button" aria-label="Current weather. Hover or activate to view the five-day forecast." aria-expanded="false">
+      <div class="weather-icon" id="weatherIcon">☀️</div>
+      <div class="weather-info">
+        <div class="temperature" id="temperature">--°C</div>
+        <div class="conditions" id="conditions">Loading weather…</div>
+        <div class="weather-location" id="weather-location-text">LOCATION</div>
+      </div>
+      <div class="weather-extra">
+        Feels like <strong id="feels">--°</strong><br>
+        Wind <strong id="wind">-- km/h</strong><br>
+        Humidity <strong id="humidity">--%</strong>
+      </div>
+      <!-- The Clock -->
+      <div class="weather-clock">
+        <div class="clock" id="clock">--:--</div>
+        <div class="date" id="date">LOCAL TIME</div>
+      </div>
+      <div class="weather-forecast" id="weatherForecast" aria-label="Five day weather forecast">
+        <div class="forecast-heading">
+          <span>5-DAY FORECAST</span>
+          <span class="forecast-updated" id="forecastUpdated">LOCAL OUTLOOK</span>
+        </div>
+        <div class="forecast-days" id="forecastDays">
+          <div class="forecast-loading">Loading forecast…</div>
+        </div>
+        <div class="forecast-hint">Hover to view · Click to pin</div>
+      </div>
+    </div>
+
+    <!-- WORLD CLOCKS -->
+    <div class="world-clocks" id="worldClocks" aria-label="World clocks"></div>
+
+    <!-- SEARCH ROW -->
+    <div class="search-row">
+      <div class="search-wrapper">
+        <form class="search-form" id="searchForm">
+          <input type="text" id="searchInput" placeholder="Search the web..." autocomplete="off" autofocus>
+          
+          <span class="search-hint">Ctrl K</span>
+
+          <div class="dropdown-container">
+            <button type="button" class="search-engine-btn" id="engineBtn">
+              <span id="engineName">Qwant</span>
+              <span style="font-size: 0.5rem; opacity: 0.7;">▼</span>
+            </button>
+            <div class="dropdown-menu" id="engineDropdown">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </form>
+
+        <!-- Slash Commands Menu -->
+        <div class="slash-menu" id="slashMenu">
+          <!-- Injected via JS -->
         </div>
       </div>
-      <p class="weather-status" id="weather-status" role="status">Weather is optional and provided by Open-Meteo.</p>
-    </section>
+      
+      <button class="action-btn" id="blackoutBtn" title="BlankScreen">
+        ⬛
+      </button>
+    </div>
 
-    <footer class="footer"><span>NU-TAB</span><span>Less dashboard. More breathing room.</span></footer>
-  </main>
+    <!-- BENTO DASHBOARD -->
+    <div class="dashboard-container">
+      
+      <!-- ROW 1: Mail -->
+      <div class="dashboard-row">
+        <div class="category-group mail-group">
+          <div class="category-title">Mail</div>
+          <div class="tile-grid">
+            <a class="tile" id="link-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-gmail"></use></svg></div>
+              <span id="text-gmail">Gmail</span>
+            </a>
+            <a class="tile" id="link-outlook" href="https://outlook.live.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-outlook"></use></svg></div>
+              <span id="text-outlook">Outlook</span>
+            </a>
+            <a class="tile" id="link-proton" href="https://proton.me/mail" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-proton"></use></svg></div>
+              <span id="text-proton">ProtonMail</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 2: General, Dev & API, AI -->
+      <div class="dashboard-row">
+        
+        <div class="category-group general-group">
+          <div class="category-title">General</div>
+          <div class="tile-grid">
+            <a class="tile" id="link-youtube" href="https://youtube.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-youtube"></use></svg></div>
+              <span id="text-youtube">YouTube</span>
+            </a>
+            <a class="tile" id="link-reddit" href="https://reddit.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-reddit"></use></svg></div>
+              <span id="text-reddit">Reddit</span>
+            </a>
+            <a class="tile" id="link-soundcloud" href="https://soundcloud.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-soundcloud"></use></svg></div>
+              <span id="text-soundcloud">SoundCloud</span>
+            </a>
+            <a class="tile" id="link-discord" href="https://discord.com/app" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-discord"></use></svg></div>
+              <span id="text-discord">Discord</span>
+            </a>
+            <a class="tile" id="link-twitch" href="https://twitch.tv/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-twitch"></use></svg></div>
+              <span id="text-twitch">Twitch</span>
+            </a>
+            <a class="tile" id="link-steam" href="https://store.steampowered.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-steam"></use></svg></div>
+              <span id="text-steam">Steam</span>
+            </a>
+            
+            <!-- UPDATED RAILSCOPE ICON -->
+            <a class="tile" id="link-railscope" href="https://railscope.pages.dev/" target="_blank" rel="noopener">
+              <div class="icon" data-fallback="R">
+                <img class="custom-brand-icon" src="https://i.ibb.co/9HsKYg8T/CITYRAIL.png" alt="Railscope">
+              </div>
+              <span id="text-railscope">Railscope</span>
+            </a>
+            
+            <!-- UPDATED PSYDECHAT ICON -->
+            <a class="tile" id="link-psydechat" href="https://psyde-chat.pages.dev/" target="_blank" rel="noopener">
+              <div class="icon" data-fallback="P">
+                <img class="custom-brand-icon" src="https://i.ibb.co/GfjHQ5sf/icon.png" alt="Psydechat">
+              </div>
+              <span id="text-psydechat">Psydechat</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="category-group dev-group">
+          <div class="category-title">Dev & API</div>
+          <div class="tile-grid">
+            <a class="tile" id="link-github" href="https://github.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-github"></use></svg></div>
+              <span id="text-github">GitHub</span>
+            </a>
+            <a class="tile" id="link-cloudflare" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-cloudflare"></use></svg></div>
+              <span id="text-cloudflare">Cloudflare</span>
+            </a>
+            <a class="tile" id="link-render" href="https://render.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-render"></use></svg></div>
+              <span id="text-render">Render</span>
+            </a>
+            <a class="tile" id="link-openrouter" href="https://openrouter.ai/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-openrouter"></use></svg></div>
+              <span id="text-openrouter">OpenRouter</span>
+            </a>
+            <a class="tile" id="link-opencode" href="https://opencode.ai/console" target="_blank" rel="noopener">
+              <div class="icon">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="11" fill="#a3e635"/><text x="24" y="33" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="24" font-weight="700" fill="#0a0b10">OC</text></svg>
+              </div>
+              <span id="text-opencode">OpenCode Go</span>
+            </a>
+            <a class="tile" id="link-supabase" href="https://supabase.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-supabase"></use></svg></div>
+              <span id="text-supabase">Supabase</span>
+            </a>
+            <a class="tile" id="link-nous" href="https://portal.nousresearch.com/" target="_blank" rel="noopener">
+              <div class="icon" data-fallback="N">
+                <img class="custom-brand-icon" src="https://pbs.twimg.com/profile_images/1816254738234761216/TX7TW-Mp.jpg" alt="Nous Portal">
+              </div>
+              <span id="text-nous">Nous Portal</span>
+            </a>
+            <a class="tile" id="link-htmlviewer" href="https://html.onlineviewer.net/" target="_blank" rel="noopener">
+              <div class="icon" style="font-family: monospace; color: var(--accent-soft); font-weight: bold; font-size: 2.2vmin; letter-spacing: -1px;">
+                &lt;/&gt;
+              </div>
+              <span id="text-htmlviewer">HTML Viewer</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="category-group ai-group">
+          <div class="category-title">AI</div>
+          <div class="tile-grid">
+            <a class="tile" id="link-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-chatgpt"></use></svg></div>
+              <span id="text-chatgpt">ChatGPT</span>
+            </a>
+            <a class="tile" id="link-claude" href="https://claude.ai/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-claude"></use></svg></div>
+              <span id="text-claude">Claude</span>
+            </a>
+            <a class="tile" id="link-gemini" href="https://gemini.google.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-gemini"></use></svg></div>
+              <span id="text-gemini">Gemini</span>
+            </a>
+            <a class="tile" id="link-deepseek" href="https://chat.deepseek.com/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-deepseek"></use></svg></div>
+              <span id="text-deepseek">Deepseek</span>
+            </a>
+            <a class="tile" id="link-qwen" href="https://chat.qwen.ai/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-qwen"></use></svg></div>
+              <span id="text-qwen">Qwen</span>
+            </a>
+            <a class="tile" id="link-kimi" href="https://kimi.ai/" target="_blank" rel="noopener">
+              <div class="icon" data-fallback="K">
+                <img class="custom-brand-icon" src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/kimi-ai-icon.png" alt="Kimi">
+              </div>
+              <span id="text-kimi">Kimi</span>
+            </a>
+            <a class="tile" id="link-glm" href="https://chat.z.ai/" target="_blank" rel="noopener">
+              <div class="icon"><svg><use href="#icon-glm"></use></svg></div>
+              <span id="text-glm">GLM</span>
+            </a>
+            <a class="tile" id="link-aistudio" href="https://aistudio.google.com/" target="_blank" rel="noopener">
+              <div class="icon" data-fallback="AI">
+                <img class="custom-brand-icon" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Google_AI_Studio_icon_%28May_2026%29.svg/1280px-Google_AI_Studio_icon_%28May_2026%29.svg.png" alt="AI Studio">
+              </div>
+              <span id="text-aistudio">AI Studio</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="footer">YOUR SPACE · YOUR INTERNET</div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DEFAULT CONFIGURATION
+    // ==========================================
+    const DEFAULT_CONFIG = {
+      location: {
+        city: "Sydney, Australia",
+        lat: "-33.8688",
+        lon: "151.2093"
+      },
+      preferences: { temperatureUnit: "celsius", clockFormat: "24" },
+      links: {
+        gmail: { name: "Gmail", url: "https://mail.google.com/" },
+        outlook: { name: "Outlook", url: "https://outlook.live.com/" },
+        proton: { name: "ProtonMail", url: "https://proton.me/mail" },
+        youtube: { name: "YouTube", url: "https://youtube.com/" },
+        reddit: { name: "Reddit", url: "https://reddit.com/" },
+        soundcloud: { name: "SoundCloud", url: "https://soundcloud.com/" },
+        discord: { name: "Discord", url: "https://discord.com/app" },
+        twitch: { name: "Twitch", url: "https://twitch.tv/" },
+        steam: { name: "Steam", url: "https://store.steampowered.com/" },
+        railscope: { name: "Railscope", url: "https://railscope.pages.dev/" },
+        psydechat: { name: "Psydechat", url: "https://psyde-chat.pages.dev/" },
+        github: { name: "GitHub", url: "https://github.com/" },
+        cloudflare: { name: "Cloudflare", url: "https://dash.cloudflare.com/" },
+        render: { name: "Render", url: "https://render.com/" },
+        openrouter: { name: "OpenRouter", url: "https://openrouter.ai/" },
+        opencode: { name: "OpenCode Go", url: "https://opencode.ai/console" },
+        supabase: { name: "Supabase", url: "https://supabase.com/" },
+        nous: { name: "Nous Portal", url: "https://portal.nousresearch.com/" },
+        htmlviewer: { name: "HTML Viewer", url: "https://html.onlineviewer.net/" },
+        chatgpt: { name: "ChatGPT", url: "https://chatgpt.com/" },
+        claude: { name: "Claude", url: "https://claude.ai/" },
+        gemini: { name: "Gemini", url: "https://gemini.google.com/" },
+        deepseek: { name: "Deepseek", url: "https://chat.deepseek.com/" },
+        qwen: { name: "Qwen", url: "https://chat.qwen.ai/" },
+        kimi: { name: "Kimi", url: "https://kimi.ai/" },
+        glm: { name: "GLM", url: "https://chat.z.ai/" },
+        aistudio: { name: "AI Studio", url: "https://aistudio.google.com/" }
+      }
+    };
+
+    const ENGINES = [
+      { name: 'Qwant', url: 'https://www.qwant.com/?q=' },
+      { name: 'Google', url: 'https://www.google.com/search?q=' },
+      { name: 'Bing', url: 'https://www.bing.com/search?q=' },
+      { name: 'DuckDuckGo', url: 'https://duckduckgo.com/?q=' },
+      { name: 'Ecosia', url: 'https://www.ecosia.org/search?q=' }
+    ];
+
+    const SLASH_COMMANDS = [
+      { cmd: 'yt', name: 'YouTube', url: 'https://www.youtube.com/results?search_query=', desc: 'Search YouTube' },
+      { cmd: 'gh', name: 'GitHub', url: 'https://github.com/search?q=', desc: 'Search GitHub' },
+      { cmd: 'ai', name: 'Perplexity', url: 'https://www.perplexity.ai/search?q=', desc: 'Search with AI' },
+      { cmd: 'ask', name: 'Perplexity', url: 'https://www.perplexity.ai/search?q=', desc: 'Ask Perplexity' },
+      { cmd: 'gpt', name: 'ChatGPT', url: 'https://chatgpt.com/?q=', desc: 'Ask ChatGPT' },
+      { cmd: 'claude', name: 'Claude', url: 'https://claude.ai/new?q=', desc: 'Ask Claude' },
+      { cmd: 'weather', name: 'Weather', action: 'weather', desc: 'Refresh weather' },
+      { cmd: 'calc', name: 'Calculator', action: 'calc', desc: 'Calculate an expression' },
+      { cmd: 'time', name: 'World clock', action: 'time', desc: 'Convert/check a timezone' },
+      { cmd: 'clear', name: 'Clear', action: 'clear', desc: 'Clear the search field' },
+      { cmd: 'deepl', name: 'DeepL', url: 'https://www.deepl.com/translator#en/auto/', desc: 'Translate with DeepL' }
+    ];
+
+    const QUICK_SHORTCUTS = {
+      youtube: 'https://youtube.com/', yt: 'https://youtube.com/',
+      github: 'https://github.com/', gh: 'https://github.com/',
+      google: 'https://google.com/', reddit: 'https://reddit.com/',
+      discord: 'https://discord.com/app', twitch: 'https://twitch.tv/',
+      soundcloud: 'https://soundcloud.com/', steam: 'https://store.steampowered.com/',
+      chatgpt: 'https://chatgpt.com/', claude: 'https://claude.ai/'
+    };
+
+    // Default world clocks. IANA zones handle DST automatically, so
+    // Europe/Warsaw stays correct in both CET and CEST.
+    const DEFAULT_WORLD_CLOCKS = [
+      { label: "NZ", zone: "Pacific/Auckland" },
+      { label: "Toronto", zone: "America/Toronto" },
+      { label: "Zimbabwe", zone: "Africa/Harare" },
+      { label: "UK", zone: "Europe/London" },
+      { label: "Japan", zone: "Asia/Tokyo" },
+      { label: "Poland", zone: "Europe/Warsaw" }
+    ];
+
+    // Load saved settings safely. Saved values are layered over the defaults, so
+    // damaged data can't break the page and new default tiles appear automatically.
+    // Links that no longer exist in the defaults (e.g. Vercel) are dropped.
+    function loadConfig() {
+      const config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem('aesthetic_newtab_config')); } catch (error) {}
+
+      const location = saved?.location;
+      const isCoordinate = value => String(value ?? '').trim() !== '' && Number.isFinite(Number(value));
+      if (location && typeof location.city === 'string' && isCoordinate(location.lat) && isCoordinate(location.lon)) {
+        config.location = location;
+      }
+      if (['celsius', 'fahrenheit'].includes(saved?.preferences?.temperatureUnit)) {
+        config.preferences.temperatureUnit = saved.preferences.temperatureUnit;
+      }
+      if (['12', '24'].includes(saved?.preferences?.clockFormat)) {
+        config.preferences.clockFormat = saved.preferences.clockFormat;
+      }
+      for (const [key, link] of Object.entries(config.links)) {
+        const savedLink = saved?.links?.[key];
+        if (typeof savedLink?.name === 'string' && savedLink.name) link.name = savedLink.name;
+        if (typeof savedLink?.url === 'string' && savedLink.url) link.url = savedLink.url;
+      }
+      return config;
+    }
+
+    let currentConfig = loadConfig();
+
+   // Migrate previous Kimi destinations to the requested international URL.
+   // Only known old Kimi domains are changed; unrelated custom URLs are preserved.
+   try {
+     const savedKimiUrl = currentConfig.links.kimi?.url;
+     if (savedKimiUrl) {
+       const savedKimiHost = new URL(savedKimiUrl, window.location.href).hostname.toLowerCase();
+       if (['kimi.moonshot.cn', 'kimi.com', 'www.kimi.com'].includes(savedKimiHost)) {
+         currentConfig.links.kimi.url = 'https://kimi.ai/';
+       }
+     }
+   } catch (error) {
+     // Leave malformed or custom saved URLs untouched.
+   }
+   if (currentConfig.links.glm?.url === 'https://chatglm.cn/') {
+     currentConfig.links.glm.url = 'https://chat.z.ai/';
+   }
+   try { localStorage.setItem('aesthetic_newtab_config', JSON.stringify(currentConfig)); } catch (error) {}
+
+
+    // ---------- THEME ENGINE ----------
+    function applyTheme() {
+      const h = parseInt(document.getElementById('hue-slider').value);
+      const s = parseInt(document.getElementById('sat-slider').value);
+      const c = parseInt(document.getElementById('contrast-slider').value);
+
+      const root = document.documentElement;
+
+      // Accent (only the purple highlights change)
+      root.style.setProperty('--theme-h', h);
+      root.style.setProperty('--theme-s', `${s}%`);
+      root.style.setProperty('--accent-soft', `hsl(${h}, ${s}%, 75%)`);
+      root.style.setProperty('--accent-glow', `hsla(${h}, ${s}%, 75%, 0.18)`);
+      root.style.setProperty('--accent-border', `hsla(${h}, ${s}%, 70%, 0.4)`);
+      root.style.setProperty('--theme-gradient', `linear-gradient(115deg, hsl(${h}, ${Math.min(s, 100)}%, 98%), hsl(${h + 12}, ${s}%, 84%), hsl(${h + 35}, ${s}%, 68%), hsl(${h + 65}, ${Math.min(s, 100)}%, 78%), hsl(${h}, ${Math.min(s, 100)}%, 98%))`);
+      root.style.setProperty('--theme-hover-bg', `hsla(${h}, ${s}%, 65%, 0.17)`);
+      root.style.setProperty('--theme-hover-border', `hsla(${h}, ${s}%, 78%, 0.62)`);
+      root.style.setProperty('--theme-hover-glow', `hsla(${h}, ${s}%, 70%, 0.24)`);
+      root.style.setProperty('--orb-1', `hsl(${h - 20}, ${s}%, 35%)`);
+      
+      // Background and cards stay strictly dark (do not change hue)
+      const bgLight = Math.max(2, Math.min(10, 4 + (c - 100) * 0.05));
+      root.style.setProperty('--bg-deep', `hsl(250, 15%, ${bgLight}%)`);
+      root.style.setProperty('--bg-glow-1', `hsl(250, 20%, ${bgLight + 6}%)`);
+      root.style.setProperty('--bg-glow-2', `hsl(250, 15%, ${bgLight + 3}%)`);
+
+      // Update Saturation slider track
+      document.getElementById('sat-slider').style.setProperty('--track-bg-sat', `linear-gradient(to right, #444, hsl(${h}, 100%, 70%))`);
+
+      // Save to localStorage
+      localStorage.setItem('theme_h', h);
+      localStorage.setItem('theme_s', s);
+      localStorage.setItem('theme_c', c);
+    }
+
+    // Remove legacy task data from earlier builds.
+    try { localStorage.removeItem('nu_tab_tasks'); } catch {}
+
+    // ---------- INITIALIZATION ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Load Theme
+      const savedH = localStorage.getItem('theme_h') || 250;
+      const savedS = localStorage.getItem('theme_s') || 100;
+      const savedC = localStorage.getItem('theme_c') || 100;
+      
+      document.getElementById('hue-slider').value = savedH;
+      document.getElementById('sat-slider').value = savedS;
+      document.getElementById('contrast-slider').value = savedC;
+      applyTheme();
+
+      applyConfig();
+      populateSettingsModal();
+      populateDropdown();
+      restoreEngine();
+      populateSlashMenu();
+      setupEventListeners();
+      setupImageFallbacks();
+      
+      renderWorldClocks();
+      updateClock();
+      setInterval(updateClock, 1000);
+      
+      renderStealthModels(FALLBACK_STEALTH_MODELS);
+      checkStealthModels();
+      setInterval(checkStealthModels, 30 * 60 * 1000);
+    });
+
+    function applyConfig() {
+      document.getElementById('weather-location-text').textContent = currentConfig.location.city.toUpperCase();
+      currentConfig.preferences ||= { temperatureUnit: "celsius", clockFormat: "24" };
+      document.getElementById('temperature-unit').value = currentConfig.preferences.temperatureUnit || "celsius";
+      document.getElementById('clock-format').value = currentConfig.preferences.clockFormat || "24";
+
+      for (const [key, data] of Object.entries(currentConfig.links)) {
+        const linkEl = document.getElementById('link-' + key);
+        const textEl = document.getElementById('text-' + key);
+        if (linkEl && textEl) {
+          linkEl.href = data.url;
+          textEl.textContent = data.name;
+        }
+      }
+
+      updateWeather();
+    }
+
+    function populateSettingsModal() {
+      document.getElementById('set-city').value = currentConfig.location.city;
+      document.getElementById('temperature-unit').value = currentConfig.preferences?.temperatureUnit || "celsius";
+      document.getElementById('clock-format').value = currentConfig.preferences?.clockFormat || "24";
+      const container = document.getElementById('shortcut-grid-container');
+      
+      const headers = container.querySelectorAll('.shortcut-grid-header');
+      container.innerHTML = '';
+      container.appendChild(headers[0]);
+      container.appendChild(headers[1]);
+
+      for (const [key, data] of Object.entries(currentConfig.links)) {
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.id = 'name-' + key;
+        nameInput.placeholder = data.name;
+        nameInput.value = data.name;
+
+        const urlInput = document.createElement('input');
+        urlInput.type = 'url';
+        urlInput.id = 'url-' + key;
+        urlInput.placeholder = data.url;
+        urlInput.value = data.url;
+
+        container.appendChild(nameInput);
+        container.appendChild(urlInput);
+      }
+    }
+
+    function populateDropdown() {
+      const menu = document.getElementById('engineDropdown');
+      menu.innerHTML = '';
+      ENGINES.forEach(engine => {
+        const div = document.createElement('div');
+        div.className = 'dropdown-item';
+        div.textContent = engine.name;
+        div.addEventListener('click', () => setEngine(engine.name, engine.url));
+        menu.appendChild(div);
+      });
+    }
+
+    function populateSlashMenu(filter = '') {
+      const menu = document.getElementById('slashMenu');
+      menu.innerHTML = '';
+      SLASH_COMMANDS.filter(cmd => cmd.cmd.startsWith(filter)).forEach(cmd => {
+        const div = document.createElement('div');
+        div.className = 'slash-item';
+        div.innerHTML = `<span class="cmd">/${cmd.cmd}</span> ${cmd.desc}`;
+        div.addEventListener('click', () => runSlashCommand(cmd.cmd, cmd.name, cmd.url, cmd.action));
+        menu.appendChild(div);
+      });
+    }
+
+    // ---------- CLOCK ----------
+    function updateClock() {
+      const now = new Date();
+      const use12Hour = currentConfig.preferences?.clockFormat === "12";
+      document.getElementById('clock').textContent = now.toLocaleTimeString([], {
+        hour: '2-digit', minute: '2-digit', hour12: use12Hour
+      });
+      document.getElementById('date').textContent = now.toLocaleDateString([], {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      }).toUpperCase();
+      updateWorldClocks();
+    }
+
+    // ---------- WORLD CLOCKS ----------
+    const worldClockFormatters = new Map();
+
+    function getWorldClockFormatter(zone, use12Hour) {
+      const key = `${zone}|${use12Hour ? '12' : '24'}`;
+      if (!worldClockFormatters.has(key)) {
+        worldClockFormatters.set(key, new Intl.DateTimeFormat([], {
+          timeZone: zone,
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: use12Hour
+        }));
+      }
+      return worldClockFormatters.get(key);
+    }
+
+    function renderWorldClocks() {
+      const container = document.getElementById('worldClocks');
+      if (!container) return;
+      const fragment = document.createDocumentFragment();
+      for (const clock of DEFAULT_WORLD_CLOCKS) {
+        const el = document.createElement('div');
+        el.className = 'world-clock';
+        el.title = clock.zone;
+        const label = document.createElement('span');
+        label.className = 'wc-zone';
+        label.textContent = clock.label;
+        const time = document.createElement('span');
+        time.className = 'wc-time';
+        time.dataset.zone = clock.zone;
+        el.append(label, time);
+        fragment.appendChild(el);
+      }
+      container.replaceChildren(fragment);
+    }
+
+    function updateWorldClocks() {
+      const use12Hour = currentConfig.preferences?.clockFormat === '12';
+      const now = new Date();
+      document.querySelectorAll('#worldClocks .wc-time').forEach(el => {
+        try {
+          el.textContent = getWorldClockFormatter(el.dataset.zone, use12Hour).format(now);
+        } catch (error) {
+          el.textContent = '--:--';
+        }
+      });
+    }
+
+    // ---------- WEATHER + FIVE-DAY FORECAST ----------
+    const WEATHER_CODES = {
+      0:['☀️','Clear sky'], 1:['🌤️','Mainly clear'], 2:['⛅','Partly cloudy'], 3:['☁️','Overcast'],
+      45:['🌫️','Foggy'], 48:['🌫️','Rime fog'],
+      51:['🌦️','Light drizzle'], 53:['🌦️','Drizzle'], 55:['🌧️','Heavy drizzle'],
+      56:['🌧️','Freezing drizzle'], 57:['🌧️','Freezing drizzle'],
+      61:['🌦️','Light rain'], 63:['🌧️','Rain'], 65:['🌧️','Heavy rain'],
+      66:['🌧️','Freezing rain'], 67:['🌧️','Heavy freezing rain'],
+      71:['🌨️','Light snow'], 73:['❄️','Snow'], 75:['❄️','Heavy snow'], 77:['🌨️','Snow grains'],
+      80:['🌦️','Rain showers'], 81:['🌧️','Showers'], 82:['⛈️','Heavy showers'],
+      85:['🌨️','Snow showers'], 86:['❄️','Heavy snow showers'],
+      95:['⛈️','Thunderstorm'], 96:['⛈️','Thunderstorm with hail'], 99:['⛈️','Severe thunderstorm']
+    };
+
+    function displayTemperature(value) {
+      const unit = currentConfig.preferences?.temperatureUnit || "celsius";
+      const converted = unit === "fahrenheit" ? (value * 9 / 5) + 32 : value;
+      return `${Math.round(converted)}°${unit === "fahrenheit" ? "F" : "C"}`;
+    }
+
+    function renderFiveDayForecast(daily) {
+      const daysContainer = document.getElementById('forecastDays');
+      const updatedLabel = document.getElementById('forecastUpdated');
+      if (!daily || !Array.isArray(daily.time) || !daily.time.length) {
+        daysContainer.innerHTML = '<div class="forecast-error">Forecast data is currently unavailable.</div>';
+        return;
+      }
+
+      const dayFormatter = new Intl.DateTimeFormat(undefined, { weekday: 'short' });
+      daysContainer.replaceChildren();
+
+      daily.time.slice(0, 5).forEach((dateString, index) => {
+        // Parse as a local calendar date to avoid UTC date shifts.
+        const [year, month, day] = dateString.split('-').map(Number);
+        const date = new Date(year, month - 1, day);
+        const isToday = index === 0;
+        const code = daily.weather_code?.[index];
+        const [icon, condition] = WEATHER_CODES[code] || ['🌡️', 'Conditions'];
+        const high = daily.temperature_2m_max?.[index];
+        const low = daily.temperature_2m_min?.[index];
+        const rain = daily.precipitation_probability_max?.[index];
+
+        const card = document.createElement('div');
+        card.className = 'forecast-day';
+
+        const name = document.createElement('div');
+        name.className = 'forecast-name';
+        name.textContent = isToday ? 'Today' : dayFormatter.format(date);
+
+        const weatherIcon = document.createElement('div');
+        weatherIcon.className = 'forecast-icon';
+        weatherIcon.textContent = icon;
+        weatherIcon.setAttribute('aria-hidden', 'true');
+
+        const description = document.createElement('div');
+        description.className = 'forecast-condition';
+        description.textContent = condition;
+
+        const temperatures = document.createElement('div');
+        temperatures.className = 'forecast-temperatures';
+        const highEl = document.createElement('span');
+        highEl.className = 'forecast-high';
+        highEl.textContent = Number.isFinite(high) ? displayTemperature(high) : '--°';
+        const lowEl = document.createElement('span');
+        lowEl.className = 'forecast-low';
+        lowEl.textContent = Number.isFinite(low) ? displayTemperature(low) : '--°';
+        temperatures.append(highEl, lowEl);
+
+        const rainEl = document.createElement('div');
+        rainEl.className = 'forecast-rain';
+        rainEl.textContent = Number.isFinite(rain) ? `💧 ${rain}%` : 'Rain —';
+
+        card.append(name, weatherIcon, description, temperatures, rainEl);
+        daysContainer.appendChild(card);
+      });
+
+      updatedLabel.textContent = 'NEXT 5 DAYS';
+    }
+
+    const WEATHER_CACHE_KEY = 'nu_tab_weather';
+    const WEATHER_CACHE_MAX_AGE = 3 * 60 * 60 * 1000;
+    let weatherRequestId = 0;
+
+    function renderWeather(data) {
+      const current = data.current;
+      const [emoji, conditionText] = WEATHER_CODES[current.weather_code] || ['🌡️','Current conditions'];
+      const useMph = currentConfig.preferences?.temperatureUnit === 'fahrenheit';
+      const windSpeed = useMph ? current.wind_speed_10m * 0.621371 : current.wind_speed_10m;
+      document.getElementById('weatherIcon').textContent = emoji;
+      document.getElementById('temperature').textContent = displayTemperature(current.temperature_2m);
+      document.getElementById('conditions').textContent = conditionText;
+      document.getElementById('feels').textContent = displayTemperature(current.apparent_temperature);
+      document.getElementById('wind').textContent = `${Math.round(windSpeed)} ${useMph ? 'mph' : 'km/h'}`;
+      document.getElementById('humidity').textContent = `${current.relative_humidity_2m}%`;
+      renderFiveDayForecast(data.daily);
+    }
+
+    // Returns the saved forecast only if it's for this place, recent and from today.
+    function readWeatherCache(place) {
+      try {
+        const cache = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY));
+        const isUsable = cache && cache.place === place &&
+          Date.now() - cache.savedAt < WEATHER_CACHE_MAX_AGE &&
+          new Date(cache.savedAt).toDateString() === new Date().toDateString();
+        return isUsable ? cache.data : null;
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function showWeatherUnavailable() {
+      document.getElementById('weatherIcon').textContent = '🌡️';
+      document.getElementById('temperature').textContent = '--°';
+      document.getElementById('conditions').textContent = 'Weather unavailable';
+      document.getElementById('feels').textContent = '--°';
+      document.getElementById('wind').textContent = '--';
+      document.getElementById('humidity').textContent = '--%';
+      document.getElementById('forecastDays').innerHTML = '<div class="forecast-error">Could not load the forecast. Check your connection and try again.</div>';
+    }
+
+    async function updateWeather() {
+      const requestId = ++weatherRequestId;
+      const { lat, lon } = currentConfig.location;
+      const place = `${lat},${lon}`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=auto`;
+
+      // Show the saved forecast straight away, then refresh it.
+      let cached = readWeatherCache(place);
+      if (cached) {
+        try { renderWeather(cached); } catch (error) { cached = null; }
+      }
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error('Weather request failed');
+        const data = await response.json();
+        if (requestId !== weatherRequestId) return; // a newer request replaced this one
+        renderWeather(data);
+        try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ place, savedAt: Date.now(), data })); } catch (error) {}
+      } catch (error) {
+        // Keep showing the saved forecast if there is one.
+        if (requestId === weatherRequestId && !cached) showWeatherUnavailable();
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    // Hover works on desktop; click/tap pins the panel on touch devices.
+    const weatherWidget = document.getElementById('weatherWidget');
+    weatherWidget.addEventListener('click', (event) => {
+      if (event.target.closest('.weather-forecast')) return;
+      const isOpen = weatherWidget.classList.toggle('forecast-open');
+      weatherWidget.setAttribute('aria-expanded', String(isOpen));
+    });
+    weatherWidget.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        weatherWidget.classList.remove('forecast-open');
+        weatherWidget.setAttribute('aria-expanded', 'false');
+      }
+      if ((event.key === 'Enter' || event.key === ' ') && event.target === weatherWidget) {
+        event.preventDefault();
+        weatherWidget.click();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (!weatherWidget.contains(event.target)) {
+        weatherWidget.classList.remove('forecast-open');
+        weatherWidget.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    setInterval(updateWeather, 15 * 60 * 1000);
+
+    // ---------- SETTINGS ----------
+    const modal = document.getElementById('settings-modal');
+    const focusableElementsString = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+    let firstFocusableElement, lastFocusableElement;
+
+    let pendingLocation = null;  // detected, but not saved yet
+    let settingsSession = 0;     // lets late results from a closed window be ignored
+
+    function openSettings() {
+      settingsSession++;
+      pendingLocation = null;
+      populateSettingsModal();
+      const saveBtn = document.getElementById('saveSettingsBtn');
+      saveBtn.textContent = 'Save & Apply';
+      saveBtn.disabled = false;
+      document.getElementById('location-status').textContent = 'Location access is optional. You can also enter a city manually.';
+      modal.classList.add('active');
+      const focusableContent = modal.querySelectorAll(focusableElementsString);
+      firstFocusableElement = focusableContent[0];
+      lastFocusableElement = focusableContent[focusableContent.length - 1];
+      document.addEventListener('keydown', trapFocus);
+      firstFocusableElement.focus();
+    }
+
+    function closeSettings() {
+      settingsSession++;
+      pendingLocation = null;
+      modal.classList.remove('active');
+      document.removeEventListener('keydown', trapFocus);
+    }
+
+    function trapFocus(e) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === firstFocusableElement) {
+          lastFocusableElement.focus();
+          e.preventDefault();
+        }
+      } else {
+        if (document.activeElement === lastFocusableElement) {
+          firstFocusableElement.focus();
+          e.preventDefault();
+        }
+      }
+    }
+
+    async function detectLocation() {
+      const status = document.getElementById('location-status');
+      if (!navigator.geolocation) { status.textContent = "Geolocation is not supported by this browser."; return; }
+      status.textContent = "Requesting location permission…";
+      const session = settingsSession;
+      navigator.geolocation.getCurrentPosition(async position => {
+        if (session !== settingsSession) return;
+        const { latitude, longitude } = position.coords;
+        status.textContent = "Location found. Resolving city…";
+        try {
+          const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`);
+          if (!response.ok) throw new Error('Reverse geocoding failed');
+          const data = await response.json();
+          if (session !== settingsSession) return;
+          const cityName = data.city || data.locality || data.principalSubdivision || "Detected location";
+          const city = [cityName, data.countryName].filter(Boolean).join(", ");
+          document.getElementById('set-city').value = city;
+          pendingLocation = { city, lat: latitude, lon: longitude };
+          status.textContent = `Detected: ${city}. Save settings to apply.`;
+        } catch (error) {
+          if (session !== settingsSession) return;
+          document.getElementById('set-city').value = "Detected location";
+          pendingLocation = { city: "Detected location", lat: latitude, lon: longitude };
+          status.textContent = "Coordinates detected. Save settings to apply.";
+        }
+      }, error => {
+        if (session !== settingsSession) return;
+        status.textContent = error.code === 1 ? "Location permission was denied. Enter a city manually." : "Could not detect location. Enter a city manually.";
+      }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+    }
+
+    async function saveSettings() {
+      const saveBtn = document.getElementById('saveSettingsBtn');
+      const status = document.getElementById('location-status');
+      const originalText = saveBtn.textContent;
+      const newCity = document.getElementById('set-city').value.trim();
+      const session = settingsSession;
+      let newLocation = null;
+
+      if (pendingLocation && newCity === pendingLocation.city) {
+        newLocation = pendingLocation;
+      } else if (newCity && newCity !== currentConfig.location.city) {
+        saveBtn.textContent = "Searching city...";
+        saveBtn.disabled = true;
+        let problem = '';
+
+        try {
+          // The geocoder matches place names, so "Paris, France" is searched
+          // as "Paris" and the rest is used to pick the right result.
+          const [placeName, ...rest] = newCity.split(',').map(part => part.trim());
+          const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(placeName)}&count=10&language=en&format=json`);
+          if (!geoRes.ok) throw new Error(`Geocoding failed (${geoRes.status})`);
+          const geoData = await geoRes.json();
+          const qualifiers = rest.filter(Boolean).map(part => part.toLowerCase());
+          const match = (geoData.results || []).find(result => qualifiers.every(wanted =>
+            [result.country, result.country_code, result.admin1, result.admin2]
+              .some(field => String(field || '').toLowerCase() === wanted)
+          ));
+          if (match) {
+            newLocation = { city: newCity, lat: match.latitude, lon: match.longitude };
+          } else {
+            problem = `Couldn't find "${newCity}". Check the spelling or try just the city name. Nothing has been saved.`;
+          }
+        } catch (error) {
+          console.warn("Geocoding failed:", error);
+          problem = "Couldn't reach the city search. Nothing has been saved. Try again, or restore the previous city to save other changes.";
+        }
+
+        if (session !== settingsSession) return; // window was closed while searching
+        saveBtn.textContent = originalText;
+        saveBtn.disabled = false;
+        if (problem) {
+          status.textContent = problem;
+          status.scrollIntoView({ block: 'nearest' });
+          return;
+        }
+      }
+
+      if (newLocation) currentConfig.location = newLocation;
+      currentConfig.preferences = {
+        temperatureUnit: document.getElementById('temperature-unit').value,
+        clockFormat: document.getElementById('clock-format').value
+      };
+
+      for (const key of Object.keys(currentConfig.links)) {
+        const nameInput = document.getElementById('name-' + key);
+        const urlInput = document.getElementById('url-' + key);
+        if (nameInput && urlInput) {
+          if (nameInput.value.trim() !== '') currentConfig.links[key].name = nameInput.value.trim();
+          if (urlInput.value.trim() !== '') currentConfig.links[key].url = urlInput.value.trim();
+        }
+      }
+
+      try { localStorage.setItem('aesthetic_newtab_config', JSON.stringify(currentConfig)); } catch (error) {}
+      applyConfig();
+      updateClock();
+
+      closeSettings();
+    }
+
+    // ---------- SEARCH & SLASH COMMANDS ----------
+    let activeSearchUrl = ENGINES[0].url;
+    let slashIndex = -1;
+
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('engineDropdown').classList.toggle('active');
+      document.getElementById('slashMenu').classList.remove('active');
+    }
+
+    function setEngine(name, url) {
+      document.getElementById('engineName').textContent = name;
+      activeSearchUrl = url;
+      document.getElementById('searchInput').placeholder = `Search ${name}...`;
+      document.getElementById('engineDropdown').classList.remove('active');
+      document.getElementById('searchInput').focus();
+      // Only dropdown picks come through here; slash commands stay temporary.
+      try { localStorage.setItem('nu_tab_engine', name); } catch (error) {}
+    }
+
+    function restoreEngine() {
+      let savedName = null;
+      try { savedName = localStorage.getItem('nu_tab_engine'); } catch (error) {}
+      const engine = ENGINES.find(item => item.name === savedName);
+      if (engine) setEngine(engine.name, engine.url);
+    }
+
+    function handleInput(val) {
+      const slashMenu = document.getElementById('slashMenu');
+      if (val.startsWith('@')) {
+        const prefix = val.slice(1).toLowerCase();
+        const matches = Object.entries(QUICK_SHORTCUTS).filter(([key]) => key.startsWith(prefix));
+        slashMenu.innerHTML = "";
+        matches.forEach(([key, url]) => {
+          const item = document.createElement('div');
+          item.className = 'slash-item';
+          item.innerHTML = `<span class="cmd">@${key}</span> Open ${key}`;
+          item.addEventListener('click', () => { window.open(url, '_blank', 'noopener'); document.getElementById('searchInput').value = ''; slashMenu.classList.remove('active'); });
+          slashMenu.appendChild(item);
+        });
+        slashMenu.classList.toggle('active', matches.length > 0);
+        slashIndex = -1;
+      } else if (val.startsWith('/') || val.startsWith('>')) {
+        // Filter while the command is being typed; hide once its query starts.
+        const typed = val.slice(1).toLowerCase();
+        const isTypingCommand = !/\s/.test(typed);
+        if (isTypingCommand) populateSlashMenu(typed);
+        slashMenu.classList.toggle('active', isTypingCommand && slashMenu.children.length > 0);
+        slashIndex = -1;
+      } else {
+        slashMenu.classList.remove('active');
+      }
+    }
+
+    function runSlashCommand(cmd, engineName, url, action) {
+      const searchInput = document.getElementById('searchInput');
+      document.getElementById('slashMenu').classList.remove('active');
+      searchInput.value = '';
+      if (action === 'clear' || cmd === 'clear') { searchInput.focus(); return; }
+      if (action === 'weather' || cmd === 'weather') { updateWeather(); return; }
+      if (action === 'calc' || cmd === 'calc') {
+        searchInput.dataset.mode = 'calc'; searchInput.placeholder = 'Enter a calculation, e.g. 12*(4+3)…'; searchInput.focus(); return;
+      }
+      if (action === 'time' || cmd === 'time') {
+        searchInput.dataset.mode = 'time'; searchInput.placeholder = 'Enter a timezone, e.g. Tokyo…'; searchInput.focus(); return;
+      }
+      if (cmd === 'black') {
+        enterBlackout();
+        return;
+      }
+
+      activeSearchUrl = url;
+      document.getElementById('engineName').textContent = engineName;
+      searchInput.placeholder = `Search ${engineName}...`;
+      searchInput.focus();
+    }
+
+    function triggerSearch() {
+      const input = document.getElementById('searchInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      if (input.dataset.mode === 'calc') {
+        try {
+          if (!/^[0-9+\-*/().%\s]+$/.test(raw)) throw new Error("Invalid expression");
+          const result = Function(`"use strict"; return (${raw})`)();
+          if (!Number.isFinite(result)) throw new Error("Invalid result");
+          input.value = String(result); input.dataset.mode = ""; input.placeholder = "Search the web…";
+        } catch { input.value = "Invalid calculation"; }
+        return;
+      }
+      if (input.dataset.mode === 'time') {
+        const zone = raw.toLowerCase().includes('tokyo') ? 'Asia/Tokyo' : raw.toLowerCase().includes('london') ? 'Europe/London' : raw.toLowerCase().includes('new york') ? 'America/New_York' : raw.toLowerCase().includes('sydney') ? 'Australia/Sydney' : raw;
+        try { input.value = new Intl.DateTimeFormat([], { timeZone: zone, dateStyle: 'medium', timeStyle: 'long' }).format(new Date()); }
+        catch { input.value = "Unknown timezone. Try Tokyo, Sydney, London or New York."; }
+        input.dataset.mode = ""; input.placeholder = "Search the web…"; return;
+      }
+      const typedCommand = raw.match(/^[\/>]\s*(\S+)\s*([\s\S]*)$/);
+      if (typedCommand) {
+        const command = typedCommand[1].toLowerCase();
+        const query = typedCommand[2].trim();
+        document.getElementById('slashMenu').classList.remove('active');
+        if (command === 'blackout') { input.value = ''; enterBlackout(); return; }
+        if (command === 'help') { input.value = SLASH_COMMANDS.map(item => '/' + item.cmd).join('  '); return; }
+        const found = SLASH_COMMANDS.find(item => item.cmd === command);
+        if (found) {
+          if (query && found.url) { window.location.href = found.url + encodeURIComponent(query); return; }
+          runSlashCommand(found.cmd, found.name, found.url, found.action);
+          if (query && (found.action === 'calc' || found.action === 'time')) { input.value = query; triggerSearch(); }
+          return;
+        }
+      }
+      if (raw.startsWith('@')) {
+        const target = QUICK_SHORTCUTS[raw.slice(1).toLowerCase()];
+        if (target) { window.open(target, '_blank', 'noopener'); input.value = ''; return; }
+      }
+      window.location.href = activeSearchUrl + encodeURIComponent(raw);
+    }
+
+    function handleSearchKeydown(e) {
+      const slashMenu = document.getElementById('slashMenu');
+      const items = slashMenu.querySelectorAll('.slash-item');
+      
+      if (slashMenu.classList.contains('active')) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          slashIndex = (slashIndex + 1) % items.length;
+          updateSlashSelection(items);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          slashIndex = (slashIndex - 1 + items.length) % items.length;
+          updateSlashSelection(items);
+        } else if (e.key === 'Enter' && slashIndex >= 0) {
+          e.preventDefault();
+          items[slashIndex].click();
+        } else if (e.key === 'Escape') {
+          slashMenu.classList.remove('active');
+          slashIndex = -1;
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        triggerSearch();
+      }
+    }
+
+    function updateSlashSelection(items) {
+      items.forEach((item, i) => {
+        item.classList.toggle('selected', i === slashIndex);
+        if (i === slashIndex) {
+          item.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    // ---------- STEALTH WIDGET ----------
+    const stealthWidget = document.getElementById('stealth-widget');
+    const stealthList = document.getElementById('stealth-list');
+    const stealthCount = document.getElementById('stealth-count');
+    const FALLBACK_STEALTH_MODELS = [
+       { name: 'Iceman Contributor', description: 'Free tokens on OpenCode Go. Reasoning, tool calls, 262K context.', platform: 'OpenCode Go' },
+      { name: 'Glyph Cluster', description: '256K context, function calling and streamed replies.', platform: 'Vercel & Command Code' }
+    ];
+
+    window.currentStealthModels = FALLBACK_STEALTH_MODELS;
+
+    function getSeenModels() {
+      try {
+        const stored = localStorage.getItem('stealth_seen');
+        const parsed = stored ? JSON.parse(stored) : [];
+        return Array.isArray(parsed) ? parsed.filter(name => typeof name === 'string') : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function saveSeenModels(models) {
+      try {
+        localStorage.setItem('stealth_seen', JSON.stringify(models.map(model => model.name)));
+      } catch (error) {}
+    }
+
+    function renderStealthModels(models) {
+      const fragment = document.createDocumentFragment();
+      models.forEach(model => {
+        const item = document.createElement('div');
+        item.className = 'stealth-item';
+        // textContent keeps remote data as plain text, never as HTML.
+        [
+          ['stealth-name', model.name ?? 'Unnamed model'],
+          ['stealth-desc', model.description ?? ''],
+          ['stealth-platform', model.platform ?? 'Unknown platform']
+        ].forEach(([className, text]) => {
+          const span = document.createElement('span');
+          span.className = className;
+          span.textContent = String(text);
+          item.appendChild(span);
+        });
+        fragment.appendChild(item);
+      });
+
+      const siteLink = document.createElement('a');
+      siteLink.className = 'stealth-site-link';
+      siteLink.href = 'https://stealthmodels.com/models';
+      siteLink.target = '_blank';
+      siteLink.rel = 'noopener noreferrer';
+      siteLink.setAttribute('aria-label', 'Visit Stealth Models website');
+      siteLink.innerHTML = '<span>Visit Stealth Models</span><svg viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M6 3h7v7M13 3 6 10M11 9v4H3V5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      fragment.appendChild(siteLink);
+
+      stealthList.replaceChildren(fragment);
+      stealthCount.textContent = `(${models.length})`;
+    }
+
+    function toggleWidget(e) {
+      if (e) e.stopPropagation();
+      stealthWidget.classList.toggle('expanded');
+      if (stealthWidget.classList.contains('expanded')) {
+        stealthWidget.classList.remove('has-new');
+        saveSeenModels(window.currentStealthModels || []);
+      }
+    }
+
+    async function checkStealthModels() {
+      const WORKER_URL = 'https://stealth.ayanzahnon.workers.dev/';
+      try {
+        const controller = new AbortController();
+       const timeoutId = setTimeout(() => controller.abort(), 12000);
+       let response;
+       try {
+         response = await fetch(`${WORKER_URL}?_=${Date.now()}`, { cache: 'no-store', signal: controller.signal });
+       } finally {
+         clearTimeout(timeoutId);
+       }
+        if (!response.ok) throw new Error(`Worker request failed (${response.status})`);
+        const models = await response.json();
+        if (!Array.isArray(models) || models.length === 0) throw new Error('Worker returned no models');
+        
+        const safeModels = models.filter(model => model && typeof model === 'object').map(model => ({
+          name: String(model.name ?? 'Unnamed model'),
+          description: String(model.description ?? ''),
+          platform: String(model.platform ?? 'Unknown platform')
+        }));
+
+        if (safeModels.length === 0) throw new Error('Worker returned no usable models');
+
+        window.currentStealthModels = safeModels;
+        renderStealthModels(safeModels);
+
+        const seenModels = getSeenModels();
+        const hasNewModel = safeModels.some(model => !seenModels.includes(model.name));
+
+        if (hasNewModel && !stealthWidget.classList.contains('expanded')) {
+          stealthWidget.classList.add('has-new');
+        }
+      } catch (error) {
+        console.warn('Stealth model refresh failed; keeping existing models:', error);
+      }
+    }
+
+    // ---------- BLACKOUT MODE ----------
+    let isBlackout = false;
+    const body = document.body;
+
+    function enterBlackout() {
+      if (isBlackout) return;
+      isBlackout = true;
+      body.classList.add('blackout-mode');
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen().catch(() => {});
+      }
+    }
+
+    function exitBlackout() {
+      if (!isBlackout) return;
+      isBlackout = false;
+      body.classList.remove('blackout-mode');
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.webkitFullscreenElement) {
+        document.webkitExitFullscreen().catch(() => {});
+      }
+    }
+
+    // ---------- IMAGE FALLBACKS ----------
+    function setupImageFallbacks() {
+      document.querySelectorAll('img.custom-brand-icon').forEach(img => {
+        img.addEventListener('error', function() {
+          if (this.dataset.proxyTried) {
+            this.style.display = 'none';
+            this.parentElement.classList.add('fallback-text');
+          } else {
+            this.dataset.proxyTried = '1';
+            this.src = `https://images.weserv.nl/?url=${encodeURIComponent(this.src)}`;
+          }
+        });
+      });
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    function setupEventListeners() {
+      // Settings Buttons
+      document.getElementById('settings-btn').addEventListener('click', openSettings);
+      document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+      document.getElementById('cancelSettingsBtn').addEventListener('click', closeSettings);
+      document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+      document.getElementById('detectLocationBtn').addEventListener('click', detectLocation);
+      
+      // Theme Controls
+      document.getElementById('theme-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('theme-controls').classList.toggle('active');
+        document.getElementById('theme-btn').classList.toggle('active');
+      });
+
+      document.getElementById('hue-slider').addEventListener('input', applyTheme);
+      document.getElementById('sat-slider').addEventListener('input', applyTheme);
+      document.getElementById('contrast-slider').addEventListener('input', applyTheme);
+      
+      // Modal Overlay Click
+      modal.addEventListener('click', (e) => {
+        if (e.target.id === 'settings-modal') closeSettings();
+      });
+
+      // Search & Input
+      document.getElementById('searchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        triggerSearch();
+      });
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => handleInput(e.target.value));
+      searchInput.addEventListener('keydown', handleSearchKeydown);
+      
+      // Search Engine Dropdown
+      document.getElementById('engineBtn').addEventListener('click', toggleDropdown);
+      
+      // Global Click to close menus
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.top-controls')) {
+          document.getElementById('theme-controls').classList.remove('active');
+          document.getElementById('theme-btn').classList.remove('active');
+        }
+        if (!e.target.closest('.dropdown-container')) {
+          document.getElementById('engineDropdown').classList.remove('active');
+        }
+        if (!e.target.closest('.search-wrapper')) {
+          document.getElementById('slashMenu').classList.remove('active');
+        }
+        if (!e.target.closest('#stealth-widget') && stealthWidget.classList.contains('expanded')) {
+          stealthWidget.classList.remove('expanded');
+        }
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' || (e.metaKey && e.key === 'k') || (e.ctrlKey && e.key === 'k')) {
+          if (document.activeElement.tagName !== 'INPUT' && !modal.classList.contains('active')) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        }
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeSettings();
+          document.getElementById('settings-btn').focus();
+        }
+        if (e.key === 'Escape' && isBlackout) exitBlackout();
+      });
+
+      // Stealth Widget
+      document.getElementById('widgetHeader').addEventListener('click', toggleWidget);
+
+      // Blackout
+      document.getElementById('blackoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        enterBlackout();
+      });
+      document.getElementById('blackoutExit').addEventListener('dblclick', exitBlackout);
+      document.getElementById('blackoutHint').addEventListener('click', exitBlackout);
+      document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement && isBlackout) exitBlackout();
+      });
+      document.addEventListener('webkitfullscreenchange', () => {
+        if (!document.webkitFullscreenElement && isBlackout) exitBlackout();
+      });
+    }
+  </script>
 </body>
 </html>
