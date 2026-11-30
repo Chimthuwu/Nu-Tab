@@ -1974,9 +1974,199 @@
     body.blackout-mode #weather-atmosphere { opacity:0 !important; }
     @media (prefers-reduced-motion:reduce) { #weather-atmosphere,#weather-atmosphere::before,#weather-atmosphere::after { animation:none !important; transition:none !important; } }
 
+
+    /* ----- AMBIENT WALLPAPERS & LIGHTING ----- */
+    #ambient-wallpaper {
+      position: fixed; inset: 0; z-index: 0; overflow: hidden;
+      pointer-events: none; isolation: isolate; background: transparent;
+    }
+    #ambient-wallpaper::before {
+      content: ""; position: absolute; inset: -12%; opacity: .34;
+      background:
+        radial-gradient(ellipse at 18% 28%, rgba(130,104,255,.18), transparent 36%),
+        radial-gradient(ellipse at 80% 76%, rgba(54,198,190,.13), transparent 40%);
+      filter: blur(28px);
+      transform: translate3d(var(--ambient-drift-x,0),var(--ambient-drift-y,0),0) scale(1.04);
+      transition: opacity 700ms ease, background 700ms ease;
+    }
+    #ambient-wallpaper::after {
+      content: ""; position: absolute; inset: 0; opacity: .12;
+      background-image: radial-gradient(rgba(230,238,255,.34) .55px, transparent .7px);
+      background-size: 4px 4px; mix-blend-mode: soft-light;
+      mask-image: linear-gradient(to bottom,rgba(0,0,0,.55),transparent 92%);
+    }
+    .wallpaper-scene {
+      position: absolute; inset: 0; opacity: 0;
+      transform: scale(1.025);
+      transition: opacity 900ms ease, transform 1800ms cubic-bezier(.2,.7,.2,1);
+      will-change: opacity, transform;
+    }
+    body[data-wallpaper="city"] .wallpaper-city-scene,
+    body[data-wallpaper="mountains"] .wallpaper-mountain-scene,
+    body[data-wallpaper="forest"] .wallpaper-forest-scene,
+    body[data-wallpaper="ocean"] .wallpaper-ocean-scene,
+    body[data-wallpaper="stars"] .wallpaper-star-scene {
+      opacity: 1; transform: scale(1);
+    }
+    .wallpaper-city-scene {
+      background:
+        radial-gradient(ellipse at 73% 28%,rgba(238,67,155,.19),transparent 25%),
+        radial-gradient(ellipse at 26% 38%,rgba(32,203,224,.17),transparent 28%),
+        linear-gradient(180deg,#080d1c 0%,#11182a 52%,#101423 72%,#080b12 100%);
+    }
+    .wallpaper-city-scene::before {
+      content: ""; position: absolute; left: -2%; right: -2%; bottom: -1%; height: 50%; opacity: .82;
+      background:
+        repeating-linear-gradient(90deg,transparent 0 2.2%,rgba(47,216,227,.34) 2.25% 2.34%,transparent 2.4% 3.1%),
+        repeating-linear-gradient(0deg,transparent 0 22px,rgba(111,184,225,.15) 23px 24px,transparent 25px 38px),
+        linear-gradient(180deg,rgba(17,38,59,.98),rgba(3,8,17,.99));
+      clip-path: polygon(0 32%,4% 32%,4% 12%,8% 12%,8% 38%,12% 38%,12% 2%,16% 2%,16% 28%,20% 28%,20% 18%,23% 18%,23% 40%,28% 40%,28% 8%,32% 8%,32% 31%,36% 31%,36% 0,40% 0,40% 36%,44% 36%,44% 17%,48% 17%,48% 42%,53% 42%,53% 7%,57% 7%,57% 31%,62% 31%,62% 15%,66% 15%,66% 40%,70% 40%,70% 4%,74% 4%,74% 34%,78% 34%,78% 19%,82% 19%,82% 42%,87% 42%,87% 9%,91% 9%,91% 32%,95% 32%,95% 21%,100% 21%,100% 100%,0 100%);
+      filter: drop-shadow(0 -12px 24px rgba(34,183,209,.08));
+    }
+    .wallpaper-city-scene::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
+      background: linear-gradient(180deg,transparent,rgba(4,7,14,.8)),repeating-linear-gradient(90deg,transparent 0 5.8%,rgba(247,79,160,.16) 5.9% 6%,transparent 6.1% 8.5%);
+      mask-image: linear-gradient(to top,#000,transparent);
+    }
+    .wallpaper-mountain-scene {
+      background: radial-gradient(ellipse at 70% 31%,rgba(255,160,111,.22),transparent 26%),linear-gradient(180deg,#11152a 0%,#35304e 45%,#182334 73%,#0a1218 100%);
+    }
+    .wallpaper-mountain-scene::before {
+      content: ""; position: absolute; inset: 20% -5% 0;
+      background: linear-gradient(145deg,#26314a,#101b2a 68%);
+      clip-path: polygon(0 75%,15% 28%,24% 52%,42% 4%,56% 52%,68% 22%,81% 57%,92% 28%,100% 64%,100% 100%,0 100%);
+      opacity: .9;
+    }
+    .wallpaper-mountain-scene::after {
+      content: ""; position: absolute; inset: 36% -5% -2%;
+      background: linear-gradient(150deg,#34415a,#172c38 72%);
+      clip-path: polygon(0 48%,18% 12%,31% 55%,51% 4%,66% 44%,82% 18%,100% 51%,100% 100%,0 100%);
+      opacity: .82; filter: drop-shadow(0 -8px 24px rgba(159,132,199,.12));
+    }
+    .wallpaper-forest-scene {
+      background: radial-gradient(ellipse at 50% 22%,rgba(178,190,134,.13),transparent 35%),linear-gradient(180deg,#111d1a 0%,#21342c 48%,#102019 77%,#070e0d 100%);
+    }
+    .wallpaper-forest-scene::before {
+      content: ""; position: absolute; inset: 25% -5% 0; opacity: .72;
+      background: repeating-linear-gradient(90deg,transparent 0 3.2%,rgba(5,17,13,.9) 3.3% 4.1%,transparent 4.2% 6.6%),linear-gradient(180deg,transparent,rgba(5,14,11,.94));
+      clip-path: polygon(0 55%,2% 22%,5% 55%,8% 9%,12% 57%,16% 27%,19% 62%,23% 4%,27% 59%,31% 20%,35% 60%,39% 8%,43% 56%,47% 24%,51% 61%,55% 3%,59% 57%,63% 18%,67% 61%,71% 10%,75% 59%,79% 22%,83% 63%,87% 5%,91% 57%,95% 25%,100% 60%,100% 100%,0 100%);
+      filter: blur(1px);
+    }
+    .wallpaper-forest-scene::after {
+      content: ""; position: absolute; inset: 45% -10% -5%;
+      background: radial-gradient(ellipse at 50% 0%,rgba(167,197,159,.18),transparent 64%),linear-gradient(180deg,transparent,rgba(1,8,6,.7));
+      filter: blur(20px);
+    }
+    .wallpaper-ocean-scene {
+      background: radial-gradient(ellipse at 53% 18%,rgba(126,222,241,.24),transparent 30%),linear-gradient(180deg,#071626 0%,#0b2b40 42%,#0c4054 62%,#061622 100%);
+    }
+    .wallpaper-ocean-scene::before {
+      content: ""; position: absolute; inset: 43% -10% -12%;
+      background: repeating-radial-gradient(ellipse at 50% 0%,transparent 0 26px,rgba(150,228,235,.12) 27px 29px,transparent 30px 48px),linear-gradient(180deg,rgba(9,54,72,.28),rgba(2,14,25,.92));
+      transform: perspective(500px) rotateX(12deg) scale(1.2); transform-origin: top center;
+    }
+    .wallpaper-ocean-scene::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg,transparent 38%,rgba(172,234,255,.08) 49%,transparent 58%);
+      animation: oceanLightSweep 18s ease-in-out infinite alternate;
+    }
+    .wallpaper-star-scene {
+      background: radial-gradient(ellipse at 65% 24%,rgba(76,113,185,.22),transparent 35%),radial-gradient(ellipse at 22% 66%,rgba(104,80,167,.14),transparent 32%),linear-gradient(180deg,#050914,#0b1325 60%,#080b15);
+    }
+    .wallpaper-star-scene::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle,rgba(255,255,255,.78) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(150,194,255,.54) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.32) 0 .7px,transparent 1.4px);
+      background-size: 97px 103px,151px 173px,53px 61px;
+      background-position: 0 0,27px 49px,14px 31px; opacity: .46;
+    }
+    .wallpaper-star-scene::after {
+      content: ""; position: absolute; inset: 10% 20% 28%; border-radius: 50%;
+      background: radial-gradient(ellipse,rgba(111,142,214,.11),transparent 68%); filter: blur(24px);
+    }
+    @keyframes oceanLightSweep {
+      from { transform: translateX(-3%) skewX(-7deg); opacity: .45; }
+      to { transform: translateX(3%) skewX(7deg); opacity: .9; }
+    }
+
+    /* Premium depth without changing Bento geometry. */
+    .weather,.world-clock,.search-form,.category-group,.tile,#stealth-widget,#theme-controls,.dropdown-menu,.slash-menu {
+      -webkit-backdrop-filter: blur(22px) saturate(1.18);
+      backdrop-filter: blur(22px) saturate(1.18);
+    }
+    .weather {
+      position: relative; isolation: isolate; border-color: rgba(215,225,255,.16);
+      box-shadow: 0 24px 65px -28px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.12) inset,0 0 38px rgba(130,166,255,.07);
+    }
+    .weather::after {
+      content: ""; position: absolute; inset: 1px; border-radius: inherit;
+      pointer-events: none; opacity: .8;
+      background: linear-gradient(125deg,rgba(255,255,255,.09),transparent 24% 72%,rgba(255,255,255,.025));
+      mask-image: linear-gradient(#000,transparent 72%);
+    }
+    .world-clock { border-color: rgba(215,225,255,.12); box-shadow: 0 12px 30px -20px rgba(0,0,0,.92),0 1px 0 rgba(255,255,255,.07) inset; }
+    .search-form { border-color: rgba(215,225,255,.16); box-shadow: 0 18px 44px -25px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.09) inset; }
+    .category-group { border-color: rgba(215,225,255,.1); box-shadow: 0 22px 50px -34px rgba(0,0,0,.96),0 1px 0 rgba(255,255,255,.06) inset; }
+    .tile {
+      border-color: rgba(215,225,255,.13);
+      box-shadow: 0 15px 30px -22px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.18) inset;
+      transform: translateZ(0);
+    }
+    .tile::before {
+      background:
+        radial-gradient(230px circle at var(--tile-light-x,50%) var(--tile-light-y,0%),rgba(255,255,255,.115),transparent 62%),
+        radial-gradient(ellipse at 50% 0%,var(--theme-hover-glow),transparent 68%),
+        linear-gradient(135deg,rgba(255,255,255,.055),transparent 48%);
+    }
+    .tile:hover {
+      border-color: rgba(225,234,255,.25);
+      box-shadow: 0 22px 40px -20px rgba(0,0,0,.98),0 1px 0 rgba(255,255,255,.13) inset,0 0 28px var(--theme-hover-glow);
+    }
+    .tile .icon { box-shadow: 0 9px 22px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(255,255,255,.035); }
+    .tile:hover .icon { box-shadow: 0 12px 24px rgba(0,0,0,.38),0 0 18px var(--theme-hover-glow),0 1px 0 rgba(255,255,255,.18) inset; }
+    .category-title { text-shadow: 0 2px 14px rgba(0,0,0,.5); }
+    .clock { filter: drop-shadow(0 5px 18px rgba(110,165,255,.12)); }
+    #theme-controls { border-color: rgba(220,230,255,.16); box-shadow: 0 28px 80px -28px rgba(0,0,0,.94),0 1px 0 rgba(255,255,255,.08) inset; }
+    .theme-preset,.wallpaper-preset { min-height: 54px; border-color: rgba(220,230,255,.1); background: linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); }
+
+    /* Wallpaper picker */
+    .wallpaper-heading { display:flex; justify-content:space-between; align-items:center; gap:.6rem; color:var(--skin-text); font-size:.63rem; font-weight:750; letter-spacing:.12em; }
+    .wallpaper-heading small { color:var(--skin-muted); font-size:.56rem; font-weight:500; letter-spacing:0; }
+    .wallpaper-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.42rem; }
+    .wallpaper-preset { display:flex; align-items:center; gap:.52rem; min-width:0; padding:.48rem .5rem; border:1px solid var(--skin-border); border-radius:10px; color:var(--skin-text); cursor:pointer; text-align:left; transition:transform 160ms ease,border-color 160ms ease,background 160ms ease,box-shadow 160ms ease; }
+    .wallpaper-preset:hover { transform:translateY(-1px); border-color:var(--theme-hover-border); background:rgba(255,255,255,.075); }
+    .wallpaper-preset span { display:flex; flex-direction:column; min-width:0; gap:.15rem; }
+    .wallpaper-preset b { font-size:.64rem; font-weight:650; line-height:1.1; }
+    .wallpaper-preset small { color:var(--skin-muted); font-size:.55rem; line-height:1.1; }
+    .wallpaper-swatch { display:block; flex:0 0 42px; width:42px; height:32px; border:1px solid rgba(255,255,255,.17); border-radius:7px; box-shadow:inset 0 1px rgba(255,255,255,.17),0 4px 12px rgba(0,0,0,.24); overflow:hidden; }
+    .wallpaper-ambient { background:radial-gradient(ellipse at 70% 20%,#62d1d0,transparent 40%),linear-gradient(135deg,#16172c,#6353a5 60%,#0b2935); }
+    .wallpaper-city { background:linear-gradient(180deg,#11162b 0%,#332344 65%,#07101b 66%); position:relative; }
+    .wallpaper-city::after { content:""; display:block; width:100%; height:52%; margin-top:15px; background:repeating-linear-gradient(90deg,#091725 0 6px,#132e42 7px 9px,#08121d 10px 15px); clip-path:polygon(0 35%,15% 35%,15% 0,27% 0,27% 50%,44% 50%,44% 13%,57% 13%,57% 0,69% 0,69% 35%,84% 35%,84% 12%,100% 12%,100% 100%,0 100%); }
+    .wallpaper-mountains { background:linear-gradient(180deg,#1a1c38,#9b6877 58%,#15202b 59%); position:relative; }
+    .wallpaper-mountains::after { content:""; display:block; height:78%; margin-top:7px; background:linear-gradient(145deg,#56617c,#1a2939); clip-path:polygon(0 85%,22% 18%,42% 65%,61% 0,82% 69%,100% 26%,100% 100%,0 100%); }
+    .wallpaper-forest { background:linear-gradient(180deg,#243c37,#8a9b75 52%,#07150f 53%); position:relative; }
+    .wallpaper-forest::after { content:""; display:block; height:60%; margin-top:13px; background:repeating-linear-gradient(90deg,#07150f 0 4px,transparent 5px 10px); clip-path:polygon(0 48%,8% 0,15% 54%,25% 9%,34% 55%,43% 0,53% 52%,65% 8%,74% 56%,84% 0,93% 49%,100% 10%,100% 100%,0 100%); }
+    .wallpaper-ocean { background:radial-gradient(ellipse at 50% 15%,#75cbd4,transparent 30%),linear-gradient(180deg,#0d2940,#0d6172 58%,#061624); }
+    .wallpaper-stars { background:radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 78% 48%,#a9d4ff 0 1px,transparent 1.5px),linear-gradient(135deg,#090f22,#25264d 65%,#070b17); }
+    @media (prefers-reduced-motion:reduce) {
+      .wallpaper-scene,.wallpaper-ocean-scene::after { transition:none; animation:none; }
+      .tile::before { transition:none; }
+    }
+    @media (max-width:560px) {
+      .wallpaper-grid { gap:.32rem; }
+      .wallpaper-preset { gap:.38rem; padding:.42rem; }
+      .wallpaper-swatch { flex-basis:34px; width:34px; height:28px; }
+    }
+
   </style>
 </head>
 <body>
+  <div id="ambient-wallpaper" aria-hidden="true">
+    <div class="wallpaper-scene wallpaper-city-scene"></div>
+    <div class="wallpaper-scene wallpaper-mountain-scene"></div>
+    <div class="wallpaper-scene wallpaper-forest-scene"></div>
+    <div class="wallpaper-scene wallpaper-ocean-scene"></div>
+    <div class="wallpaper-scene wallpaper-star-scene"></div>
+  </div>
   <div id="weather-atmosphere" aria-hidden="true"></div>
 
   <!-- SVG SPRITES -->
@@ -2025,6 +2215,15 @@
         <button type="button" class="theme-preset" data-preset="ocean" aria-pressed="false"><i class="swatch swatch-ocean"></i><span><b>Deep Ocean</b><small>Cool blue depth</small></span></button>
         <button type="button" class="theme-preset" data-preset="mono" aria-pressed="false"><i class="swatch swatch-mono"></i><span><b>Mono Studio</b><small>Minimal grayscale</small></span></button>
         <button type="button" class="theme-preset" data-preset="crt" aria-pressed="false"><i class="swatch swatch-crt"></i><span><b>CRT Arcade</b><small>Phosphor terminal</small></span></button>
+      </div>
+      <div class="wallpaper-heading"><span>WALLPAPER ATMOSPHERE</span><small>Mix with any skin</small></div>
+      <div class="wallpaper-grid" id="wallpaperGrid">
+        <button type="button" class="wallpaper-preset" data-wallpaper="ambient" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ambient"></i><span><b>Ambient</b><small>Soft aurora glow</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="city" aria-pressed="false"><i class="wallpaper-swatch wallpaper-city"></i><span><b>Neon skyline</b><small>After-dark city</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="mountains" aria-pressed="false"><i class="wallpaper-swatch wallpaper-mountains"></i><span><b>Mountain dusk</b><small>Layered peaks</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="forest" aria-pressed="false"><i class="wallpaper-swatch wallpaper-forest"></i><span><b>Forest haze</b><small>Deep woodland</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="ocean" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ocean"></i><span><b>Ocean depth</b><small>Blue-hour water</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="stars" aria-pressed="false"><i class="wallpaper-swatch wallpaper-stars"></i><span><b>Starlight</b><small>Quiet night sky</small></span></button>
       </div>
       <label class="weather-ambience-toggle">
         <input type="checkbox" id="weatherAmbienceToggle" checked>
@@ -2505,6 +2704,19 @@
       }
     }
 
+    const WALLPAPER_PRESETS = ['ambient','city','mountains','forest','ocean','stars'];
+
+    function applyWallpaper(name, save = true) {
+      const selected = WALLPAPER_PRESETS.includes(name) ? name : 'ambient';
+      document.body.dataset.wallpaper = selected;
+      document.querySelectorAll('.wallpaper-preset').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.wallpaper === selected));
+      });
+      if (save) {
+        try { localStorage.setItem('nu_tab_wallpaper', selected); } catch (error) {}
+      }
+    }
+
     // ---------- THEME ENGINE ----------
     function applyTheme() {
       const h = parseInt(document.getElementById('hue-slider').value);
@@ -2598,6 +2810,7 @@
       applyTheme();
       applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false, false);
       document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
+      applyWallpaper(localStorage.getItem('nu_tab_wallpaper') || 'ambient', false);
 
       applyConfig();
       populateSettingsModal();
@@ -3581,6 +3794,46 @@
         const button = event.target.closest('.theme-preset');
         if (button) applyAesthetic(button.dataset.preset);
       });
+      document.getElementById('wallpaperGrid').addEventListener('click', (event) => {
+        const button = event.target.closest('.wallpaper-preset');
+        if (button) applyWallpaper(button.dataset.wallpaper);
+      });
+      const canUsePointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (canUsePointerMotion) {
+        let parallaxFrame = 0;
+        let pointerX = 0.5;
+        let pointerY = 0.5;
+        window.addEventListener('pointermove', (event) => {
+          pointerX = event.clientX / Math.max(1, window.innerWidth);
+          pointerY = event.clientY / Math.max(1, window.innerHeight);
+          if (parallaxFrame) return;
+          parallaxFrame = requestAnimationFrame(() => {
+            document.documentElement.style.setProperty('--ambient-drift-x', `${((pointerX - 0.5) * -16).toFixed(1)}px`);
+            document.documentElement.style.setProperty('--ambient-drift-y', `${((pointerY - 0.5) * -12).toFixed(1)}px`);
+            parallaxFrame = 0;
+          });
+        }, { passive: true });
+      }
+      const dashboardTiles = document.querySelector('.dashboard-container');
+      if (dashboardTiles && canUsePointerMotion) {
+        dashboardTiles.addEventListener('pointermove', (event) => {
+          const tile = event.target.closest('.tile');
+          if (!tile) return;
+          const rect = tile.getBoundingClientRect();
+          const x = ((event.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+          const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+          tile.style.setProperty('--tile-light-x', `${x.toFixed(1)}%`);
+          tile.style.setProperty('--tile-light-y', `${y.toFixed(1)}%`);
+        }, { passive: true });
+        dashboardTiles.addEventListener('pointerout', (event) => {
+          const tile = event.target.closest('.tile');
+          if (tile && !tile.contains(event.relatedTarget)) {
+            tile.style.removeProperty('--tile-light-x');
+            tile.style.removeProperty('--tile-light-y');
+          }
+        });
+      }
       document.getElementById('weatherAmbienceToggle').addEventListener('change', (event) => {
         try { localStorage.setItem('nu_tab_weather_ambience', String(event.target.checked)); } catch (error) {}
         setWeatherAtmosphere(lastWeatherData);
