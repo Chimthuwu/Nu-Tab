@@ -2049,7 +2049,9 @@
       if ('ResizeObserver' in window) {
         const fitObserver = new ResizeObserver(scheduleDashboardFit);
         fitObserver.observe(document.querySelector('.container'));
-        fitObserver.observe(document.querySelector('.dashboard-container'));
+      }
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', scheduleDashboardFit, { passive: true });
       }
       if (document.fonts?.ready) document.fonts.ready.then(scheduleDashboardFit);
 
