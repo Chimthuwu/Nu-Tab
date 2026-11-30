@@ -1822,9 +1822,162 @@
       }
     }
 
+
+    /* Alternate aesthetic palettes */
+    :root {
+      --skin-background: radial-gradient(ellipse at 16% 42%,rgba(86,59,151,.18),transparent 38%),radial-gradient(ellipse at 86% 58%,rgba(24,137,144,.13),transparent 36%),radial-gradient(ellipse at 50% -10%,#292449 0%,transparent 62%),#080b12;
+      --skin-weather: linear-gradient(135deg,rgba(30,34,54,.84),rgba(14,18,30,.78));
+      --skin-clock: linear-gradient(145deg,rgba(29,34,53,.78),rgba(15,19,31,.76));
+      --skin-search: linear-gradient(115deg,rgba(20,23,39,.92),rgba(14,19,31,.88));
+      --skin-panel: linear-gradient(145deg,rgba(27,31,49,.82),rgba(13,16,27,.8));
+      --skin-tile: linear-gradient(145deg,rgba(36,41,63,.86),rgba(17,20,33,.96));
+      --skin-icon: linear-gradient(145deg,rgba(54,60,91,.82),rgba(26,30,49,.92));
+      --skin-border: rgba(205,214,255,.11);
+      --skin-text: #f0f2fa;
+      --skin-muted: #9299b1;
+      --skin-font: 'Inter',sans-serif;
+    }
+    :root[data-aesthetic="tokyo"] {
+      --skin-background: radial-gradient(ellipse at 12% 22%,rgba(0,218,235,.2),transparent 36%),radial-gradient(ellipse at 90% 70%,rgba(233,48,142,.18),transparent 38%),linear-gradient(135deg,#070d18,#111327 52%,#090b16);
+      --skin-weather: linear-gradient(135deg,rgba(8,35,49,.92),rgba(24,16,39,.9));
+      --skin-clock: linear-gradient(145deg,rgba(8,38,52,.86),rgba(23,17,39,.86));
+      --skin-search: linear-gradient(115deg,rgba(7,27,40,.96),rgba(27,13,35,.94));
+      --skin-panel: linear-gradient(145deg,rgba(8,29,42,.9),rgba(25,15,36,.88));
+      --skin-tile: linear-gradient(145deg,rgba(13,39,55,.92),rgba(22,17,38,.98));
+      --skin-icon: linear-gradient(145deg,rgba(20,67,80,.9),rgba(47,25,60,.92));
+      --skin-border: rgba(83,226,239,.18);
+    }
+    :root[data-aesthetic="sunset"] {
+      --skin-background: radial-gradient(ellipse at 18% 20%,rgba(250,118,91,.2),transparent 40%),radial-gradient(ellipse at 85% 80%,rgba(228,143,73,.17),transparent 38%),linear-gradient(145deg,#160e1b,#21131d 48%,#0c1018);
+      --skin-weather: linear-gradient(135deg,rgba(57,29,39,.92),rgba(29,19,29,.9));
+      --skin-clock: linear-gradient(145deg,rgba(64,34,43,.86),rgba(30,20,30,.86));
+      --skin-search: linear-gradient(115deg,rgba(42,26,35,.96),rgba(25,19,28,.94));
+      --skin-panel: linear-gradient(145deg,rgba(49,29,38,.9),rgba(24,18,27,.88));
+      --skin-tile: linear-gradient(145deg,rgba(62,36,46,.9),rgba(27,20,29,.98));
+      --skin-icon: linear-gradient(145deg,rgba(98,52,59,.86),rgba(43,27,37,.94));
+      --skin-border: rgba(255,184,143,.16);
+    }
+    :root[data-aesthetic="moss"] {
+      --skin-background: radial-gradient(ellipse at 18% 28%,rgba(99,139,83,.2),transparent 40%),radial-gradient(ellipse at 84% 80%,rgba(164,145,91,.13),transparent 38%),linear-gradient(145deg,#0b1511,#111b17 50%,#0a100f);
+      --skin-weather: linear-gradient(135deg,rgba(27,48,38,.92),rgba(15,27,24,.9));
+      --skin-clock: linear-gradient(145deg,rgba(32,54,42,.86),rgba(15,29,24,.86));
+      --skin-search: linear-gradient(115deg,rgba(24,42,34,.96),rgba(13,26,22,.94));
+      --skin-panel: linear-gradient(145deg,rgba(28,46,37,.9),rgba(13,24,20,.88));
+      --skin-tile: linear-gradient(145deg,rgba(39,59,46,.9),rgba(15,27,23,.98));
+      --skin-icon: linear-gradient(145deg,rgba(66,91,65,.86),rgba(25,41,32,.94));
+      --skin-border: rgba(181,205,141,.15);
+    }
+    :root[data-aesthetic="ocean"] {
+      --skin-background: radial-gradient(ellipse at 18% 24%,rgba(27,133,174,.22),transparent 40%),radial-gradient(ellipse at 85% 78%,rgba(31,96,149,.18),transparent 40%),linear-gradient(145deg,#06121d,#0a1d2a 55%,#060d17);
+      --skin-weather: linear-gradient(135deg,rgba(12,46,65,.92),rgba(8,25,40,.92));
+      --skin-clock: linear-gradient(145deg,rgba(13,51,70,.86),rgba(7,29,46,.86));
+      --skin-search: linear-gradient(115deg,rgba(9,38,55,.96),rgba(7,25,41,.94));
+      --skin-panel: linear-gradient(145deg,rgba(12,43,60,.9),rgba(7,24,39,.9));
+      --skin-tile: linear-gradient(145deg,rgba(16,54,72,.9),rgba(7,27,43,.98));
+      --skin-icon: linear-gradient(145deg,rgba(27,87,111,.88),rgba(10,39,58,.96));
+      --skin-border: rgba(115,211,231,.16);
+    }
+    :root[data-aesthetic="mono"] {
+      --skin-background: radial-gradient(ellipse at 50% 0%,rgba(160,170,185,.13),transparent 55%),linear-gradient(145deg,#08090c,#171a20 55%,#090a0d);
+      --skin-weather: linear-gradient(135deg,rgba(39,42,49,.94),rgba(18,20,25,.94));
+      --skin-clock: linear-gradient(145deg,rgba(42,45,52,.88),rgba(19,21,26,.9));
+      --skin-search: linear-gradient(115deg,rgba(34,37,44,.98),rgba(17,19,24,.96));
+      --skin-panel: linear-gradient(145deg,rgba(37,40,47,.92),rgba(17,19,24,.92));
+      --skin-tile: linear-gradient(145deg,rgba(49,52,60,.92),rgba(21,23,28,.98));
+      --skin-icon: linear-gradient(145deg,rgba(73,77,86,.88),rgba(30,32,38,.96));
+      --skin-border: rgba(220,225,235,.15);
+      --skin-text: #f2f3f5;
+      --skin-muted: #a2a7b0;
+    }
+    :root[data-aesthetic="crt"] {
+      --skin-background: radial-gradient(ellipse at 50% 42%,rgba(10,75,31,.27),transparent 62%),repeating-linear-gradient(0deg,rgba(14,52,27,.15) 0 1px,transparent 1px 4px),#030905;
+      --skin-weather: linear-gradient(135deg,rgba(7,34,17,.96),rgba(3,15,8,.97));
+      --skin-clock: linear-gradient(145deg,rgba(8,38,19,.92),rgba(3,17,9,.94));
+      --skin-search: linear-gradient(115deg,rgba(5,27,12,.98),rgba(2,13,7,.98));
+      --skin-panel: linear-gradient(145deg,rgba(7,31,14,.94),rgba(2,13,6,.96));
+      --skin-tile: linear-gradient(145deg,rgba(9,39,18,.94),rgba(2,16,8,.99));
+      --skin-icon: linear-gradient(145deg,rgba(15,62,27,.92),rgba(3,22,10,.98));
+      --skin-border: rgba(96,255,132,.23);
+      --skin-text: #c8ffd2;
+      --skin-muted: #73b783;
+      --skin-font: 'Consolas','Courier New',monospace;
+    }
+    body { background:var(--skin-background); color:var(--skin-text); font-family:var(--skin-font); }
+    .weather { background:var(--skin-weather); border-color:var(--skin-border); }
+    .world-clock { background:var(--skin-clock); border-color:var(--skin-border); }
+    .search-form { background:var(--skin-search); border-color:var(--skin-border); }
+    .category-group { background:var(--skin-panel); border-color:var(--skin-border); }
+    .tile { background:var(--skin-tile); border-color:var(--skin-border); }
+    .icon { background:var(--skin-icon); border-color:var(--skin-border); }
+    .tile span { color:var(--skin-text); }
+    .category-title,.wc-zone { color:var(--skin-muted); }
+    .dropdown-menu,.slash-menu,#theme-controls { background:var(--skin-panel); border-color:var(--skin-border); }
+    :root[data-aesthetic="crt"] body::after {
+      opacity:.28;
+      background-image:repeating-linear-gradient(to bottom,rgba(99,255,139,.1) 0 1px,transparent 1px 4px),radial-gradient(rgba(92,255,133,.3) .6px,transparent .7px);
+      background-size:auto,22px 22px;
+      mask-image:none;
+      -webkit-mask-image:none;
+    }
+    :root[data-aesthetic="crt"] .tile { border-radius:.55vmin; box-shadow:0 0 14px rgba(40,255,90,.08),inset 0 0 0 1px rgba(98,255,140,.06); }
+    :root[data-aesthetic="crt"] .category-group { border-radius:.8vmin; }
+    :root[data-aesthetic="crt"] .icon { border-radius:.4vmin; }
+
+    /* Preset picker */
+    #theme-controls { width:min(340px,calc(100vw - 24px)); max-height:min(78dvh,720px); overflow-y:auto; gap:.85rem; padding:1rem; }
+    .theme-panel-heading { display:flex; align-items:center; justify-content:space-between; gap:.6rem; color:var(--skin-text); font-size:.65rem; font-weight:750; letter-spacing:.13em; }
+    .theme-panel-heading small { color:var(--skin-muted); font-size:.58rem; font-weight:500; letter-spacing:.02em; }
+    .theme-preset-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem; }
+    .theme-preset { display:flex; align-items:center; gap:.58rem; min-width:0; padding:.58rem .55rem; border:1px solid var(--skin-border); border-radius:10px; color:var(--skin-text); background:rgba(255,255,255,.035); text-align:left; cursor:pointer; transition:background 160ms ease,border-color 160ms ease,transform 160ms ease,box-shadow 160ms ease; }
+    .theme-preset:hover { transform:translateY(-1px); background:rgba(255,255,255,.075); border-color:var(--theme-hover-border); }
+    .theme-preset[aria-pressed="true"] { background:var(--theme-hover-bg); border-color:var(--theme-hover-border); box-shadow:0 0 14px var(--theme-hover-glow),inset 0 1px rgba(255,255,255,.07); }
+    .theme-swatch,.swatch { display:block; flex:0 0 34px; width:34px; height:30px; border-radius:8px; border:1px solid rgba(255,255,255,.18); box-shadow:inset 0 1px rgba(255,255,255,.2),0 4px 10px rgba(0,0,0,.24); }
+    .swatch-aurora { background:radial-gradient(circle at 75% 20%,#83dcff,transparent 38%),linear-gradient(135deg,#17172c,#5f53a8 58%,#142e3a); }
+    .swatch-tokyo { background:linear-gradient(135deg,#07101d 18%,#08c8d8 50%,#db4b9c 78%,#101226); }
+    .swatch-sunset { background:linear-gradient(135deg,#241629,#9a4650 52%,#f2a35f); }
+    .swatch-moss { background:linear-gradient(135deg,#101c18,#536d4c 55%,#c0ad78); }
+    .swatch-ocean { background:linear-gradient(135deg,#061522,#126a91 55%,#72cde0); }
+    .swatch-mono { background:linear-gradient(135deg,#090a0d,#555b63 55%,#e0e2e4); }
+    .swatch-crt { background:repeating-linear-gradient(0deg,#031209 0 4px,#0a3219 4px 6px); box-shadow:inset 0 0 12px #45ff79; }
+    .theme-preset span:last-child { display:flex; flex-direction:column; min-width:0; gap:.16rem; }
+    .theme-preset b { font-size:.66rem; font-weight:650; line-height:1.1; }
+    .theme-preset small { color:var(--skin-muted); font-size:.56rem; line-height:1.1; }
+    .weather-ambience-toggle { display:flex; align-items:center; gap:.65rem; padding:.45rem .1rem .1rem; cursor:pointer; user-select:none; }
+    .weather-ambience-toggle input { position:absolute; opacity:0; width:1px; height:1px; }
+    .toggle-track { position:relative; flex:0 0 34px; width:34px; height:19px; border-radius:99px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.12); transition:background 160ms ease; }
+    .toggle-track::after { content:""; position:absolute; top:2px; left:2px; width:13px; height:13px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.24); transition:transform 160ms ease; }
+    .weather-ambience-toggle input:checked + .toggle-track { background:var(--theme-hover-border); }
+    .weather-ambience-toggle input:checked + .toggle-track::after { transform:translateX(15px); }
+    .weather-ambience-toggle input:focus-visible + .toggle-track { outline:2px solid var(--accent-soft); outline-offset:3px; }
+    .weather-ambience-toggle span:last-child { display:flex; flex-direction:column; gap:.14rem; }
+    .weather-ambience-toggle b { color:var(--skin-text); font-size:.68rem; font-weight:650; }
+    .weather-ambience-toggle small { color:var(--skin-muted); font-size:.57rem; }
+    .theme-divider { height:1px; background:var(--skin-border); margin:.1rem 0; }
+    @media (max-width:560px) { #theme-controls { width:min(330px,calc(100vw - 16px)); right:-3px; } }
+
+    /* Weather-reactive background layer */
+    #weather-atmosphere { position:fixed; inset:0; z-index:1; overflow:hidden; pointer-events:none; opacity:0; transition:opacity 900ms ease; background:radial-gradient(ellipse at 50% -10%,rgba(115,164,201,.12),transparent 62%),linear-gradient(180deg,rgba(7,16,28,.04),rgba(5,12,22,.3)); }
+    #weather-atmosphere::before,#weather-atmosphere::after { content:""; position:absolute; inset:-40%; pointer-events:none; opacity:0; }
+    body[data-weather-scene="rain"] #weather-atmosphere,body[data-weather-scene="storm"] #weather-atmosphere,body[data-weather-scene="snow"] #weather-atmosphere,body[data-weather-scene="fog"] #weather-atmosphere,body[data-weather-scene="sun"] #weather-atmosphere { opacity:1; }
+    body[data-weather-scene="rain"] #weather-atmosphere::before,body[data-weather-scene="storm"] #weather-atmosphere::before { opacity:.44; background-image:repeating-linear-gradient(105deg,transparent 0 13px,rgba(170,211,245,.24) 14px,transparent 15px 33px),repeating-linear-gradient(105deg,transparent 0 31px,rgba(205,231,255,.14) 32px,transparent 33px 68px); animation:weatherRainFall 1.2s linear infinite; }
+    body[data-weather-scene="rain"] #weather-atmosphere::after,body[data-weather-scene="storm"] #weather-atmosphere::after { opacity:.72; background:radial-gradient(ellipse at 20% 22%,rgba(109,154,190,.14),transparent 38%),radial-gradient(ellipse at 80% 60%,rgba(68,101,139,.18),transparent 44%),linear-gradient(180deg,transparent 40%,rgba(4,12,22,.26)); animation:weatherCloudDrift 22s ease-in-out infinite alternate; }
+    body[data-weather-scene="storm"] #weather-atmosphere::after { animation:weatherLightning 14s ease-in-out infinite,weatherCloudDrift 22s ease-in-out infinite alternate; }
+    body[data-weather-scene="snow"] #weather-atmosphere::before { opacity:.78; background-image:radial-gradient(circle,rgba(239,249,255,.78) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(220,241,255,.55) 0 1.5px,transparent 2.2px),radial-gradient(circle,rgba(255,255,255,.4) 0 1px,transparent 1.8px); background-size:110px 120px,170px 190px,230px 210px; background-position:0 0,40px 30px,90px 10px; animation:weatherSnowFall 12s linear infinite; }
+    body[data-weather-scene="snow"] #weather-atmosphere::after { opacity:.42; background:radial-gradient(ellipse at 50% 0%,rgba(171,213,239,.2),transparent 66%); }
+    body[data-weather-scene="fog"] #weather-atmosphere::before { opacity:.5; background:radial-gradient(ellipse at 10% 55%,rgba(195,207,218,.17),transparent 48%),radial-gradient(ellipse at 78% 45%,rgba(155,178,196,.15),transparent 52%); filter:blur(35px); animation:weatherCloudDrift 28s ease-in-out infinite alternate; }
+    body[data-weather-scene="sun"] #weather-atmosphere::before { opacity:.62; background:radial-gradient(ellipse at 76% 4%,rgba(255,211,137,.21),transparent 42%); animation:weatherSunPulse 12s ease-in-out infinite alternate; }
+    @keyframes weatherRainFall { from { transform:translate3d(0,-3%,0); } to { transform:translate3d(-8%,3%,0); } }
+    @keyframes weatherSnowFall { from { transform:translate3d(0,-5%,0); } to { transform:translate3d(-3%,5%,0); } }
+    @keyframes weatherCloudDrift { from { transform:translate3d(-2%,0,0) scale(1); } to { transform:translate3d(3%,1%,0) scale(1.08); } }
+    @keyframes weatherSunPulse { from { opacity:.34; } to { opacity:.76; } }
+    @keyframes weatherLightning { 0%,38%,40%,73%,75%,100% { filter:brightness(1); } 39%,74% { filter:brightness(1.7); } }
+    body.blackout-mode #weather-atmosphere { opacity:0 !important; }
+    @media (prefers-reduced-motion:reduce) { #weather-atmosphere,#weather-atmosphere::before,#weather-atmosphere::after { animation:none !important; transition:none !important; } }
+
   </style>
 </head>
 <body>
+  <div id="weather-atmosphere" aria-hidden="true"></div>
 
   <!-- SVG SPRITES -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -1863,6 +2016,23 @@
     </button>
     
     <div id="theme-controls">
+      <div class="theme-panel-heading"><span>VISUAL AESTHETIC</span><small>Choose a skin</small></div>
+      <div class="theme-preset-grid" id="themePresetGrid">
+        <button type="button" class="theme-preset" data-preset="aurora" aria-pressed="false"><i class="swatch swatch-aurora"></i><span><b>Aurora Glass</b><small>Original ambient</small></span></button>
+        <button type="button" class="theme-preset" data-preset="tokyo" aria-pressed="false"><i class="swatch swatch-tokyo"></i><span><b>Tokyo Nights</b><small>Neon city glow</small></span></button>
+        <button type="button" class="theme-preset" data-preset="sunset" aria-pressed="false"><i class="swatch swatch-sunset"></i><span><b>Sunset Film</b><small>Warm cinematic</small></span></button>
+        <button type="button" class="theme-preset" data-preset="moss" aria-pressed="false"><i class="swatch swatch-moss"></i><span><b>Moss & Stone</b><small>Earthy and calm</small></span></button>
+        <button type="button" class="theme-preset" data-preset="ocean" aria-pressed="false"><i class="swatch swatch-ocean"></i><span><b>Deep Ocean</b><small>Cool blue depth</small></span></button>
+        <button type="button" class="theme-preset" data-preset="mono" aria-pressed="false"><i class="swatch swatch-mono"></i><span><b>Mono Studio</b><small>Minimal grayscale</small></span></button>
+        <button type="button" class="theme-preset" data-preset="crt" aria-pressed="false"><i class="swatch swatch-crt"></i><span><b>CRT Arcade</b><small>Phosphor terminal</small></span></button>
+      </div>
+      <label class="weather-ambience-toggle">
+        <input type="checkbox" id="weatherAmbienceToggle" checked>
+        <i class="toggle-track"></i>
+        <span><b>Weather atmosphere</b><small>Let local conditions shape the background</small></span>
+      </label>
+      <div class="theme-divider"></div>
+      <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
       <div class="slider-row">
         <label>Hue</label>
         <input type="range" id="hue-slider" min="0" max="360" value="250">
@@ -2307,6 +2477,32 @@
    try { localStorage.setItem('aesthetic_newtab_config', JSON.stringify(currentConfig)); } catch (error) {}
 
 
+    const AESTHETIC_PRESETS = {
+      aurora: { hue: 250, saturation: 100, contrast: 100 },
+      tokyo: { hue: 183, saturation: 100, contrast: 108 },
+      sunset: { hue: 17, saturation: 82, contrast: 105 },
+      moss: { hue: 104, saturation: 45, contrast: 100 },
+      ocean: { hue: 195, saturation: 85, contrast: 100 },
+      mono: { hue: 215, saturation: 6, contrast: 100 },
+      crt: { hue: 125, saturation: 95, contrast: 112 }
+    };
+
+    function applyAesthetic(name, save = true) {
+      const preset = AESTHETIC_PRESETS[name] || AESTHETIC_PRESETS.aurora;
+      const root = document.documentElement;
+      root.dataset.aesthetic = AESTHETIC_PRESETS[name] ? name : 'aurora';
+      document.getElementById('hue-slider').value = preset.hue;
+      document.getElementById('sat-slider').value = preset.saturation;
+      document.getElementById('contrast-slider').value = preset.contrast;
+      applyTheme();
+      document.querySelectorAll('.theme-preset').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.preset === root.dataset.aesthetic));
+      });
+      if (save) {
+        try { localStorage.setItem('nu_tab_aesthetic', root.dataset.aesthetic); } catch (error) {}
+      }
+    }
+
     // ---------- THEME ENGINE ----------
     function applyTheme() {
       const h = parseInt(document.getElementById('hue-slider').value);
@@ -2398,6 +2594,8 @@
       document.getElementById('sat-slider').value = savedS;
       document.getElementById('contrast-slider').value = savedC;
       applyTheme();
+      applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false);
+      document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
 
       applyConfig();
       populateSettingsModal();
@@ -2773,7 +2971,53 @@
     const WEATHER_CACHE_MAX_AGE = 3 * 60 * 60 * 1000;
     let weatherRequestId = 0;
 
+    let lastWeatherData = null;
+
+    function setWeatherAtmosphere(data) {
+      const enabled = document.getElementById('weatherAmbienceToggle')?.checked !== false;
+      if (!enabled || !data?.current) {
+        document.body.dataset.weatherScene = 'off';
+        return;
+      }
+      const currentCode = Number(data.current.weather_code);
+      const isRainCode = code => [51,53,55,56,57,61,63,65,66,67,80,81,82].includes(Number(code));
+      const isSnowCode = code => [71,73,75,77,85,86].includes(Number(code));
+      const isStormCode = code => [95,96,99].includes(Number(code));
+      let scene = 'cloud';
+
+      if (isStormCode(currentCode)) scene = 'storm';
+      else if (isSnowCode(currentCode)) scene = 'snow';
+      else if (isRainCode(currentCode)) scene = 'rain';
+      else if ([45,48].includes(currentCode)) scene = 'fog';
+      else {
+        const hourly = data.hourly;
+        if (hourly?.time?.length) {
+          // Compare the API's local wall-clock strings directly: manual locations
+          // may be in a different timezone from the browser.
+          let startIndex = data.current.time ? hourly.time.findIndex(value => value >= data.current.time) : 0;
+          if (startIndex < 0) startIndex = 0;
+          let rainExpected = false, snowExpected = false, stormExpected = false, fogExpected = false;
+          for (let i = startIndex; i < Math.min(startIndex + 6, hourly.time.length); i++) {
+            const probability = Number(hourly.precipitation_probability?.[i]);
+            const code = Number(hourly.weather_code?.[i]);
+            if (isStormCode(code) && probability >= 25) stormExpected = true;
+            else if (isSnowCode(code) && probability >= 25) snowExpected = true;
+            else if (isRainCode(code) || probability >= 60) rainExpected = true;
+            else if ([45,48].includes(code)) fogExpected = true;
+          }
+          if (stormExpected) scene = 'storm';
+          else if (snowExpected) scene = 'snow';
+          else if (rainExpected) scene = 'rain';
+          else if (fogExpected) scene = 'fog';
+        }
+        if (scene === 'cloud' && [0,1].includes(currentCode)) scene = 'sun';
+      }
+      document.body.dataset.weatherScene = scene;
+    }
+
     function renderWeather(data) {
+      lastWeatherData = data;
+      setWeatherAtmosphere(data);
       const current = data.current;
       const [emoji, conditionText] = WEATHER_CODES[current.weather_code] || ['🌡️','Current conditions'];
       const useMph = currentConfig.preferences?.temperatureUnit === 'fahrenheit';
@@ -2801,6 +3045,8 @@
     }
 
     function showWeatherUnavailable() {
+      lastWeatherData = null;
+      setWeatherAtmosphere(null);
       document.getElementById('weatherIcon').textContent = '🌡️';
       document.getElementById('temperature').textContent = '--°';
       document.getElementById('conditions').textContent = 'Weather unavailable';
@@ -2814,7 +3060,7 @@
       const requestId = ++weatherRequestId;
       const { lat, lon } = currentConfig.location;
       const place = `${lat},${lon}`;
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=auto`;
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=auto`;
 
       // Show the saved forecast straight away, then refresh it.
       let cached = readWeatherCache(place);
@@ -3329,6 +3575,14 @@
       document.getElementById('hue-slider').addEventListener('input', applyTheme);
       document.getElementById('sat-slider').addEventListener('input', applyTheme);
       document.getElementById('contrast-slider').addEventListener('input', applyTheme);
+      document.getElementById('themePresetGrid').addEventListener('click', (event) => {
+        const button = event.target.closest('.theme-preset');
+        if (button) applyAesthetic(button.dataset.preset);
+      });
+      document.getElementById('weatherAmbienceToggle').addEventListener('change', (event) => {
+        try { localStorage.setItem('nu_tab_weather_ambience', String(event.target.checked)); } catch (error) {}
+        setWeatherAtmosphere(lastWeatherData);
+      });
       
       // Modal Overlay Click
       modal.addEventListener('click', (e) => {
