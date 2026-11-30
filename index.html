@@ -2244,12 +2244,12 @@
     // Default world clocks. IANA zones handle DST automatically, so
     // Europe/Warsaw stays correct in both CET and CEST.
     const DEFAULT_WORLD_CLOCKS = [
-      { label: "NZ", zone: "Pacific/Auckland" },
-      { label: "Toronto", zone: "America/Toronto" },
-      { label: "Zimbabwe", zone: "Africa/Harare" },
-      { label: "UK", zone: "Europe/London" },
-      { label: "Japan", zone: "Asia/Tokyo" },
-      { label: "Poland", zone: "Europe/Warsaw" }
+      { label: "NZ", city: "Auckland", zone: "Pacific/Auckland" },
+      { label: "Toronto", city: "Toronto", zone: "America/Toronto" },
+      { label: "Zimbabwe", city: "Harare", zone: "Africa/Harare" },
+      { label: "UK", city: "London", zone: "Europe/London" },
+      { label: "Japan", city: "Tokyo", zone: "Asia/Tokyo" },
+      { label: "Poland", city: "Warsaw", zone: "Europe/Warsaw" }
     ];
 
     // Load saved settings safely. Saved values are layered over the defaults, so
