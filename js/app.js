@@ -95,13 +95,13 @@
     }
     const fragment = document.createDocumentFragment();
     daily.time.slice(0, 3).forEach((dateString, index) => {
-      const date = new Date(dateString + "T12:00:00");
+      const date = new Date(Number(dateString) * 1000);
       const [icon, condition] = weatherIcon(daily.weather_code?.[index]);
       const card = document.createElement("div");
       card.className = "forecast-day";
       const name = document.createElement("p");
       name.className = "forecast-name";
-      name.textContent = index === 0 ? "Today" : new Intl.DateTimeFormat(undefined, { weekday: "short" }).format(date);
+      name.textContent = index === 0 ? "Today" : new Intl.DateTimeFormat(undefined, { timeZone: data.timezone || "UTC", weekday: "short" }).format(date);
       const symbol = document.createElement("p");
       symbol.className = "forecast-icon";
       symbol.textContent = icon;
@@ -131,7 +131,7 @@
     if (!hourly || !Array.isArray(hourly.time) || !Array.isArray(hourly.precipitation_probability)) return null;
     const threshold = 45;
     for (let i = 0; i < hourly.time.length; i++) {
-      const timestamp = Date.parse(hourly.time[i]);
+      const timestamp = Number(hourly.time[i]) * 1000;
       if (!Number.isFinite(timestamp) || timestamp <= now.getTime()) continue;
       const probability = hourly.precipitation_probability[i];
       const amount = hourly.precipitation?.[i];
@@ -182,7 +182,7 @@
       latitude: String(location.latitude), longitude: String(location.longitude),
       current: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code",
       daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
-      hourly: "precipitation_probability,precipitation", forecast_days: "3", timezone: "auto"
+      hourly: "precipitation_probability,precipitation", forecast_days: "3", timezone: "auto", timeformat: "unixtime"
     });
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
