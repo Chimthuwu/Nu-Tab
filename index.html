@@ -468,6 +468,67 @@
       .weather-forecast { transition: none; }
     }
 
+    /* ----- WORLD CLOCKS ----- */
+    .world-clocks {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8vmin;
+      max-width: 95vmin;
+      margin: 0 auto;
+      animation: fadeUp 1s 0.18s ease both;
+      flex: 0 0 auto;
+    }
+
+    .world-clock {
+      display: flex;
+      align-items: center;
+      gap: 1vmin;
+      padding: 0.7vmin 1.4vmin;
+      background: rgba(20, 24, 38, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 1.2vmin;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.4);
+      transition: border-color 0.2s, box-shadow 0.25s;
+    }
+
+    .world-clock:hover {
+      border-color: var(--theme-hover-border);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5), 0 0 14px var(--theme-hover-glow);
+    }
+
+    .wc-zone {
+      color: var(--text-muted);
+      font-size: clamp(0.55rem, 1.1vmin, 0.72rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .wc-time {
+      color: var(--text-primary);
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: clamp(0.82rem, 1.7vmin, 1.05rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    @media (max-width: 560px) {
+      .world-clocks { gap: 0.5vmin; max-width: 100%; padding: 0 0.5rem; }
+      .world-clock { padding: 0.5vmin 1vmin; gap: 0.6vmin; }
+      .wc-zone { font-size: 0.55rem; }
+      .wc-time { font-size: 0.75rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .world-clocks { animation: none; }
+      .world-clock { transition: none; }
+    }
+
     /* ----- ADVANCED SEARCH BAR & DROPDOWN ----- */
     .search-row {
       display: flex;
@@ -1552,6 +1613,9 @@
       </div>
     </div>
 
+    <!-- WORLD CLOCKS -->
+    <div class="world-clocks" id="worldClocks" aria-label="World clocks"></div>
+
     <!-- SEARCH ROW -->
     <div class="search-row">
       <div class="search-wrapper">
@@ -1820,6 +1884,17 @@
       chatgpt: 'https://chatgpt.com/', claude: 'https://claude.ai/'
     };
 
+    // Default world clocks. IANA zones handle DST automatically, so
+    // Europe/Warsaw stays correct in both CET and CEST.
+    const DEFAULT_WORLD_CLOCKS = [
+      { label: "NZ", zone: "Pacific/Auckland" },
+      { label: "Toronto", zone: "America/Toronto" },
+      { label: "Zimbabwe", zone: "Africa/Harare" },
+      { label: "UK", zone: "Europe/London" },
+      { label: "Japan", zone: "Asia/Tokyo" },
+      { label: "Poland", zone: "Europe/Warsaw" }
+    ];
+
     // Load saved settings safely. Saved values are layered over the defaults, so
     // damaged data can't break the page and new default tiles appear automatically.
     // Links that no longer exist in the defaults (e.g. Vercel) are dropped.
@@ -1926,6 +2001,7 @@
       setupEventListeners();
       setupImageFallbacks();
       
+      renderWorldClocks();
       updateClock();
       setInterval(updateClock, 1000);
       
@@ -2015,6 +2091,55 @@
       document.getElementById('date').textContent = now.toLocaleDateString([], {
         weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
       }).toUpperCase();
+      updateWorldClocks();
+    }
+
+    // ---------- WORLD CLOCKS ----------
+    const worldClockFormatters = new Map();
+
+    function getWorldClockFormatter(zone, use12Hour) {
+      const key = `${zone}|${use12Hour ? '12' : '24'}`;
+      if (!worldClockFormatters.has(key)) {
+        worldClockFormatters.set(key, new Intl.DateTimeFormat([], {
+          timeZone: zone,
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: use12Hour
+        }));
+      }
+      return worldClockFormatters.get(key);
+    }
+
+    function renderWorldClocks() {
+      const container = document.getElementById('worldClocks');
+      if (!container) return;
+      const fragment = document.createDocumentFragment();
+      for (const clock of DEFAULT_WORLD_CLOCKS) {
+        const el = document.createElement('div');
+        el.className = 'world-clock';
+        el.title = clock.zone;
+        const label = document.createElement('span');
+        label.className = 'wc-zone';
+        label.textContent = clock.label;
+        const time = document.createElement('span');
+        time.className = 'wc-time';
+        time.dataset.zone = clock.zone;
+        el.append(label, time);
+        fragment.appendChild(el);
+      }
+      container.replaceChildren(fragment);
+    }
+
+    function updateWorldClocks() {
+      const use12Hour = currentConfig.preferences?.clockFormat === '12';
+      const now = new Date();
+      document.querySelectorAll('#worldClocks .wc-time').forEach(el => {
+        try {
+          el.textContent = getWorldClockFormatter(el.dataset.zone, use12Hour).format(now);
+        } catch (error) {
+          el.textContent = '--:--';
+        }
+      });
     }
 
     // ---------- WEATHER + FIVE-DAY FORECAST ----------
