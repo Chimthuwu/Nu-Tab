@@ -2006,7 +2006,10 @@
     body[data-wallpaper="forest"] .wallpaper-forest-scene,
     body[data-wallpaper="ocean"] .wallpaper-ocean-scene,
     body[data-wallpaper="stars"] .wallpaper-star-scene {
-      opacity: 1; transform: scale(1);
+      opacity: 1;
+      /* The existing pointer drift now gives photographic scenes gentle depth,
+         while the overscan keeps the viewport edges covered. */
+      transform: translate3d(var(--ambient-drift-x, 0px), var(--ambient-drift-y, 0px), 0) scale(1.035);
     }
     .wallpaper-city-scene {
       background:
