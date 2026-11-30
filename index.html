@@ -2137,7 +2137,12 @@
     .wallpaper-preset span { display:flex; flex-direction:column; min-width:0; gap:.15rem; }
     .wallpaper-preset b { font-size:.64rem; font-weight:650; line-height:1.1; }
     .wallpaper-preset small { color:var(--skin-muted); font-size:.55rem; line-height:1.1; }
-    .wallpaper-swatch { display:block; flex:0 0 42px; width:42px; height:32px; border:1px solid rgba(255,255,255,.17); border-radius:7px; box-shadow:inset 0 1px rgba(255,255,255,.17),0 4px 12px rgba(0,0,0,.24); overflow:hidden; }
+    .wallpaper-swatch { display:block; position:relative; flex:0 0 42px; width:42px; height:32px; border:1px solid rgba(255,255,255,.17); border-radius:7px; box-shadow:inset 0 1px rgba(255,255,255,.17),0 4px 12px rgba(0,0,0,.24); overflow:hidden; }
+    .wallpaper-swatch-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 260ms ease; }
+    .wallpaper-swatch-photo.is-loaded { opacity:1; }
+    .wallpaper-swatch-photo.is-error { display:none; }
+    .wallpaper-preset[aria-pressed="true"] { background:var(--theme-hover-bg); border-color:var(--theme-hover-border); box-shadow:0 0 0 1px var(--theme-hover-border),0 0 18px var(--theme-hover-glow),inset 0 1px rgba(255,255,255,.09); }
+    .wallpaper-preset[aria-pressed="true"] .wallpaper-swatch { border-color:rgba(255,255,255,.42); box-shadow:0 0 0 1px rgba(255,255,255,.1),0 5px 16px rgba(0,0,0,.35); }
     .wallpaper-credit { color:var(--skin-muted); font-size:.54rem; line-height:1.35; text-align:right; }
     .wallpaper-credit a { color:var(--accent-soft); text-decoration:none; }
     .wallpaper-credit a:hover { text-decoration:underline; }
@@ -2171,7 +2176,7 @@
       background-position: center;
     }
     @media (prefers-reduced-motion:reduce) {
-      .wallpaper-scene,.wallpaper-ocean-scene::after { transition:none; animation:none; }
+      .wallpaper-scene,.wallpaper-ocean-scene::after,.wallpaper-swatch-photo { transition:none; animation:none; }
       .tile::before { transition:none; }
     }
     @media (max-width:560px) {
@@ -2242,11 +2247,11 @@
       <div class="wallpaper-heading"><span>WALLPAPER ATMOSPHERE</span><small>Mix with any skin</small></div>
       <div class="wallpaper-grid" id="wallpaperGrid">
         <button type="button" class="wallpaper-preset" data-wallpaper="ambient" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ambient"></i><span><b>Ambient</b><small>Soft aurora glow</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="city" aria-pressed="false"><i class="wallpaper-swatch wallpaper-city"></i><span><b>Neon skyline</b><small>After-dark city</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="mountains" aria-pressed="false"><i class="wallpaper-swatch wallpaper-mountains"></i><span><b>Mountain dusk</b><small>Layered peaks</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="forest" aria-pressed="false"><i class="wallpaper-swatch wallpaper-forest"></i><span><b>Forest haze</b><small>Deep woodland</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="ocean" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ocean"></i><span><b>Ocean depth</b><small>Blue-hour water</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="stars" aria-pressed="false"><i class="wallpaper-swatch wallpaper-stars"></i><span><b>Starlight</b><small>Quiet night sky</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="city" aria-pressed="false"><i class="wallpaper-swatch wallpaper-city"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1644919070369-c0d17244fd88?auto=format&fit=crop&w=240&q=48" loading="lazy" decoding="async" alt=""></i><span><b>Neon skyline</b><small>After-dark city</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="mountains" aria-pressed="false"><i class="wallpaper-swatch wallpaper-mountains"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1768420012926-5ace22eb5bec?auto=format&fit=crop&w=240&q=48" loading="lazy" decoding="async" alt=""></i><span><b>Mountain dusk</b><small>Layered peaks</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="forest" aria-pressed="false"><i class="wallpaper-swatch wallpaper-forest"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1769006352025-1a429e69398f?auto=format&fit=crop&w=240&q=48" loading="lazy" decoding="async" alt=""></i><span><b>Forest haze</b><small>Deep woodland</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="ocean" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ocean"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1654067859734-8a3a67d21e10?auto=format&fit=crop&w=240&q=48" loading="lazy" decoding="async" alt=""></i><span><b>Ocean depth</b><small>Blue-hour water</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="stars" aria-pressed="false"><i class="wallpaper-swatch wallpaper-stars"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1630952737370-74f97d6d9847?auto=format&fit=crop&w=240&q=48" loading="lazy" decoding="async" alt=""></i><span><b>Starlight</b><small>Quiet night sky</small></span></button>
       </div>
       <div class="wallpaper-credit">Photo scenes load on demand from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.</div>
       <label class="weather-ambience-toggle">
@@ -2743,6 +2748,21 @@
       ocean: '.wallpaper-ocean-scene',
       stars: '.wallpaper-star-scene'
     };
+
+    let wallpaperPreviewsRequested = false;
+    function loadWallpaperPreviews() {
+      if (wallpaperPreviewsRequested) return;
+      const previews = document.querySelectorAll('.wallpaper-swatch-photo[data-preview-src]');
+      if (!previews.length) return;
+      wallpaperPreviewsRequested = true;
+      previews.forEach(image => {
+        image.addEventListener('load', () => image.classList.add('is-loaded'), { once: true });
+        image.addEventListener('error', () => image.classList.add('is-error'), { once: true });
+        image.src = image.dataset.previewSrc;
+        image.removeAttribute('data-preview-src');
+        if (image.complete && image.naturalWidth > 0) image.classList.add('is-loaded');
+      });
+    }
 
     function applyWallpaper(name, save = true) {
       const selected = WALLPAPER_PRESETS.includes(name) ? name : 'ambient';
@@ -3842,8 +3862,10 @@
       // Theme Controls
       document.getElementById('theme-btn').addEventListener('click', (e) => {
         e.stopPropagation();
-        document.getElementById('theme-controls').classList.toggle('active');
+        const themeControls = document.getElementById('theme-controls');
+        themeControls.classList.toggle('active');
         document.getElementById('theme-btn').classList.toggle('active');
+        if (themeControls.classList.contains('active')) loadWallpaperPreviews();
       });
 
       document.getElementById('hue-slider').addEventListener('input', applyTheme);
