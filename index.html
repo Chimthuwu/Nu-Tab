@@ -3798,8 +3798,25 @@
         const button = event.target.closest('.wallpaper-preset');
         if (button) applyWallpaper(button.dataset.wallpaper);
       });
+      const canUsePointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (canUsePointerMotion) {
+        let parallaxFrame = 0;
+        let pointerX = 0.5;
+        let pointerY = 0.5;
+        window.addEventListener('pointermove', (event) => {
+          pointerX = event.clientX / Math.max(1, window.innerWidth);
+          pointerY = event.clientY / Math.max(1, window.innerHeight);
+          if (parallaxFrame) return;
+          parallaxFrame = requestAnimationFrame(() => {
+            document.documentElement.style.setProperty('--ambient-drift-x', `${((pointerX - 0.5) * -16).toFixed(1)}px`);
+            document.documentElement.style.setProperty('--ambient-drift-y', `${((pointerY - 0.5) * -12).toFixed(1)}px`);
+            parallaxFrame = 0;
+          });
+        }, { passive: true });
+      }
       const dashboardTiles = document.querySelector('.dashboard-container');
-      if (dashboardTiles && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      if (dashboardTiles && canUsePointerMotion) {
         dashboardTiles.addEventListener('pointermove', (event) => {
           const tile = event.target.closest('.tile');
           if (!tile) return;
