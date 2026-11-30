@@ -1981,6 +1981,48 @@
     // Remove legacy task data from earlier builds.
     try { localStorage.removeItem('nu_tab_tasks'); } catch {}
 
+    // ---------- BENTO VIEWPORT FIT ----------
+    // Keep the complete shortcut dashboard visible when browser zoom or a short
+    // viewport reduces the available height. Only the Bento grid is scaled;
+    // the weather, clocks, search and controls retain their normal size.
+    function fitDashboardToViewport() {
+      const container = document.querySelector('.container');
+      const dashboard = document.querySelector('.dashboard-container');
+      if (!container || !dashboard || !('zoom' in dashboard.style)) return;
+
+      // Reset before measuring so repeated resize events never compound scaling.
+      dashboard.style.zoom = '1';
+
+      const containerStyle = getComputedStyle(container);
+      const children = Array.from(container.children);
+      const dashboardHeight = dashboard.getBoundingClientRect().height;
+      if (!dashboardHeight || !container.clientHeight) return;
+
+      const rowGap = parseFloat(containerStyle.rowGap) || 0;
+      const verticalPadding = (parseFloat(containerStyle.paddingTop) || 0) +
+        (parseFloat(containerStyle.paddingBottom) || 0);
+      let occupiedHeight = verticalPadding + rowGap * Math.max(0, children.length - 1);
+
+      for (const child of children) {
+        if (child === dashboard) continue;
+        const style = getComputedStyle(child);
+        occupiedHeight += child.getBoundingClientRect().height;
+        occupiedHeight += (parseFloat(style.marginTop) || 0) +
+          (parseFloat(style.marginBottom) || 0);
+      }
+
+      // Leave a small breathing gap so the last tile never touches the viewport edge.
+      const availableHeight = Math.max(0, container.clientHeight - occupiedHeight - 12);
+      const fitScale = Math.min(1, availableHeight / dashboardHeight);
+      dashboard.style.zoom = String(Math.max(0.1, fitScale));
+    }
+
+    let dashboardFitFrame = 0;
+    function scheduleDashboardFit() {
+      cancelAnimationFrame(dashboardFitFrame);
+      dashboardFitFrame = requestAnimationFrame(fitDashboardToViewport);
+    }
+
     // ---------- INITIALIZATION ----------
     document.addEventListener('DOMContentLoaded', () => {
       // Load Theme
@@ -2000,7 +2042,19 @@
       populateSlashMenu();
       setupEventListeners();
       setupImageFallbacks();
-      
+
+      // Recalculate on browser zoom, viewport changes and content/font layout changes.
+      scheduleDashboardFit();
+      window.addEventListener('resize', scheduleDashboardFit, { passive: true });
+      if ('ResizeObserver' in window) {
+        const fitObserver = new ResizeObserver(scheduleDashboardFit);
+        fitObserver.observe(document.querySelector('.container'));
+      }
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', scheduleDashboardFit, { passive: true });
+      }
+      if (document.fonts?.ready) document.fonts.ready.then(scheduleDashboardFit);
+
       renderWorldClocks();
       updateClock();
       setInterval(updateClock, 1000);
