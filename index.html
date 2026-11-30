@@ -482,6 +482,7 @@
     }
 
     .world-clock {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 1vmin;
@@ -498,6 +499,123 @@
     .world-clock:hover {
       border-color: var(--theme-hover-border);
       box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.5), 0 0 14px var(--theme-hover-glow);
+    }
+
+
+    .world-clock { cursor: pointer; }
+    .world-clock:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    .world-clock.forecast-open { z-index: 90; }
+    .world-forecast {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      width: min(560px, calc(100vw - 28px));
+      padding: 0.9rem 1rem 0.75rem;
+      border: 1px solid var(--theme-hover-border);
+      border-radius: 16px;
+      background: rgba(13, 17, 29, 0.97);
+      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(24px);
+      box-shadow: 0 22px 55px rgba(0,0,0,0.58), 0 0 26px var(--theme-hover-glow), inset 0 1px rgba(255,255,255,0.06);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(-50%, 8px) scale(0.985);
+      transform-origin: top center;
+      transition: opacity 170ms ease, transform 200ms cubic-bezier(0.2,0.9,0.3,1), visibility 170ms;
+      z-index: 100;
+      cursor: default;
+      text-align: left;
+    }
+    .world-clock:hover .world-forecast,
+    .world-clock:focus-within .world-forecast,
+    .world-clock.forecast-open .world-forecast {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .world-forecast-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+      color: var(--accent-soft);
+      font-size: 0.62rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .world-forecast-subtitle {
+      color: var(--text-muted);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-align: right;
+    }
+    .world-forecast-days {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.4rem;
+    }
+    .world-forecast-day {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.6rem 0.2rem;
+      border: 1px solid rgba(255,255,255,0.055);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.035);
+    }
+    .world-forecast-day:first-child {
+      background: var(--theme-hover-bg);
+      border-color: var(--theme-hover-border);
+    }
+    .world-forecast-day-name {
+      color: var(--text-muted);
+      font-size: 0.58rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .world-forecast-icon { font-size: 1.35rem; line-height: 1.1; }
+    .world-forecast-condition {
+      min-height: 2em;
+      color: var(--text-muted);
+      font-size: 0.52rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .world-forecast-temps {
+      display: flex;
+      gap: 0.35rem;
+      white-space: nowrap;
+      font-size: 0.66rem;
+      font-weight: 700;
+    }
+    .world-forecast-high { color: var(--text-primary); }
+    .world-forecast-low { color: var(--text-muted); }
+    .world-forecast-rain { color: #8bd8ff; font-size: 0.54rem; white-space: nowrap; }
+    .world-forecast-message {
+      grid-column: 1 / -1;
+      padding: 1rem 0.3rem;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      text-align: center;
+    }
+    @media (max-width: 560px) {
+      .world-forecast { width: min(460px, calc(100vw - 20px)); padding: 0.7rem 0.55rem; }
+      .world-forecast-days { gap: 0.22rem; }
+      .world-forecast-day { padding: 0.5rem 0.08rem; gap: 0.28rem; }
+      .world-forecast-icon { font-size: 1.1rem; }
+      .world-forecast-condition { font-size: 0.46rem; }
+      .world-forecast-temps { gap: 0.18rem; font-size: 0.58rem; }
+      .world-forecast-rain { font-size: 0.48rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .world-forecast { transition: none; }
     }
 
     .wc-zone {
@@ -2126,12 +2244,12 @@
     // Default world clocks. IANA zones handle DST automatically, so
     // Europe/Warsaw stays correct in both CET and CEST.
     const DEFAULT_WORLD_CLOCKS = [
-      { label: "NZ", zone: "Pacific/Auckland" },
-      { label: "Toronto", zone: "America/Toronto" },
-      { label: "Zimbabwe", zone: "Africa/Harare" },
-      { label: "UK", zone: "Europe/London" },
-      { label: "Japan", zone: "Asia/Tokyo" },
-      { label: "Poland", zone: "Europe/Warsaw" }
+      { label: "NZ", city: "Auckland", zone: "Pacific/Auckland" },
+      { label: "Toronto", city: "Toronto", zone: "America/Toronto" },
+      { label: "Zimbabwe", city: "Harare", zone: "Africa/Harare" },
+      { label: "UK", city: "London", zone: "Europe/London" },
+      { label: "Japan", city: "Tokyo", zone: "Asia/Tokyo" },
+      { label: "Poland", city: "Warsaw", zone: "Europe/Warsaw" }
     ];
 
     // Load saved settings safely. Saved values are layered over the defaults, so
@@ -2410,14 +2528,42 @@
       for (const clock of DEFAULT_WORLD_CLOCKS) {
         const el = document.createElement('div');
         el.className = 'world-clock';
-        el.title = clock.zone;
+        el.title = `Five-day forecast for ${clock.city}`;
+        el.tabIndex = 0;
+        el.setAttribute('role', 'button');
+        el.setAttribute('aria-label', `${clock.label} local time. Hover or activate for the five-day forecast.`);
+        el.setAttribute('aria-expanded', 'false');
+        el.dataset.forecastCity = clock.city;
         const label = document.createElement('span');
         label.className = 'wc-zone';
         label.textContent = clock.label;
         const time = document.createElement('span');
         time.className = 'wc-time';
         time.dataset.zone = clock.zone;
-        el.append(label, time);
+        const forecast = document.createElement('div');
+        forecast.className = 'world-forecast';
+        forecast.setAttribute('role', 'region');
+        forecast.setAttribute('aria-label', `${clock.city} five-day forecast`);
+        forecast.innerHTML = `<div class="world-forecast-heading"><span>5-DAY FORECAST</span><span class="world-forecast-subtitle">${clock.city}</span></div><div class="world-forecast-days"><div class="world-forecast-message">Hover to load forecast…</div></div>`;
+        el.append(label, time, forecast);
+        el.addEventListener('pointerenter', () => loadWorldClockForecast(clock, forecast));
+        el.addEventListener('focus', () => loadWorldClockForecast(clock, forecast));
+        el.addEventListener('click', (event) => {
+          if (event.target.closest('.world-forecast')) return;
+          const isOpen = el.classList.toggle('forecast-open');
+          el.setAttribute('aria-expanded', String(isOpen));
+          if (isOpen) loadWorldClockForecast(clock, forecast);
+        });
+        el.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape') {
+            el.classList.remove('forecast-open');
+            el.setAttribute('aria-expanded', 'false');
+          }
+          if ((event.key === 'Enter' || event.key === ' ') && event.target === el) {
+            event.preventDefault();
+            el.click();
+          }
+        });
         fragment.appendChild(el);
       }
       container.replaceChildren(fragment);
@@ -2434,6 +2580,107 @@
         }
       });
     }
+
+    // ---------- WORLD CLOCK WEATHER FORECASTS ----------
+    const WORLD_CLOCK_FORECASTS = {
+      "NZ": { city: "Auckland", lat: -36.8509, lon: 174.7645 },
+      "Toronto": { city: "Toronto", lat: 43.6532, lon: -79.3832 },
+      "Zimbabwe": { city: "Harare", lat: -17.8252, lon: 31.0335 },
+      "UK": { city: "London", lat: 51.5072, lon: -0.1276 },
+      "Japan": { city: "Tokyo", lat: 35.6762, lon: 139.6503 },
+      "Poland": { city: "Warsaw", lat: 52.2297, lon: 21.0122 }
+    };
+    const WORLD_FORECAST_CACHE_KEY = 'nu_tab_world_forecasts_v1';
+    const WORLD_FORECAST_CACHE_AGE = 3 * 60 * 60 * 1000;
+    const worldForecastRequests = new Map();
+
+    function renderWorldClockForecast(daily, panel) {
+      const days = panel.querySelector('.world-forecast-days');
+      if (!daily || !Array.isArray(daily.time) || !daily.time.length) {
+        days.innerHTML = '<div class="world-forecast-message">Forecast unavailable right now.</div>';
+        return;
+      }
+      const formatter = new Intl.DateTimeFormat(undefined, { weekday: 'short', timeZone: 'UTC' });
+      days.replaceChildren();
+      daily.time.slice(0, 5).forEach((dateString, index) => {
+        const [year, month, day] = dateString.split('-').map(Number);
+        const date = new Date(Date.UTC(year, month - 1, day));
+        const code = daily.weather_code?.[index];
+        const [icon, condition] = WEATHER_CODES[code] || ['🌡️', 'Conditions'];
+        const high = daily.temperature_2m_max?.[index];
+        const low = daily.temperature_2m_min?.[index];
+        const rain = daily.precipitation_probability_max?.[index];
+        const card = document.createElement('div');
+        card.className = 'world-forecast-day';
+        const name = document.createElement('div');
+        name.className = 'world-forecast-day-name';
+        name.textContent = index === 0 ? 'Today' : formatter.format(date);
+        const weatherIcon = document.createElement('div');
+        weatherIcon.className = 'world-forecast-icon';
+        weatherIcon.textContent = icon;
+        weatherIcon.setAttribute('aria-hidden', 'true');
+        const description = document.createElement('div');
+        description.className = 'world-forecast-condition';
+        description.textContent = condition;
+        const temps = document.createElement('div');
+        temps.className = 'world-forecast-temps';
+        const highEl = document.createElement('span');
+        highEl.className = 'world-forecast-high';
+        highEl.textContent = Number.isFinite(high) ? displayTemperature(high) : '--°';
+        const lowEl = document.createElement('span');
+        lowEl.className = 'world-forecast-low';
+        lowEl.textContent = Number.isFinite(low) ? displayTemperature(low) : '--°';
+        temps.append(highEl, lowEl);
+        const rainEl = document.createElement('div');
+        rainEl.className = 'world-forecast-rain';
+        rainEl.textContent = Number.isFinite(rain) ? `💧 ${rain}%` : 'Rain —';
+        card.append(name, weatherIcon, description, temps, rainEl);
+        days.appendChild(card);
+      });
+    }
+
+    async function loadWorldClockForecast(clock, panel) {
+      const place = WORLD_CLOCK_FORECASTS[clock.label];
+      if (!place) return;
+      const days = panel.querySelector('.world-forecast-days');
+      let cache = {};
+      try { cache = JSON.parse(localStorage.getItem(WORLD_FORECAST_CACHE_KEY)) || {}; } catch (error) {}
+      const cached = cache[clock.label];
+      if (cached && Date.now() - cached.savedAt < WORLD_FORECAST_CACHE_AGE) {
+        renderWorldClockForecast(cached.data.daily, panel);
+        return;
+      }
+      if (worldForecastRequests.has(clock.label)) {
+        worldForecastRequests.get(clock.label).then(data => renderWorldClockForecast(data.daily, panel)).catch(() => {});
+        return;
+      }
+      days.innerHTML = '<div class="world-forecast-message">Loading forecast…</div>';
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=5&timezone=auto`;
+      const request = fetch(url).then(response => {
+        if (!response.ok) throw new Error('Forecast request failed');
+        return response.json();
+      }).then(data => {
+        cache[clock.label] = { savedAt: Date.now(), data };
+        try { localStorage.setItem(WORLD_FORECAST_CACHE_KEY, JSON.stringify(cache)); } catch (error) {}
+        return data;
+      }).finally(() => worldForecastRequests.delete(clock.label));
+      worldForecastRequests.set(clock.label, request);
+      try {
+        const data = await request;
+        renderWorldClockForecast(data.daily, panel);
+      } catch (error) {
+        days.innerHTML = '<div class="world-forecast-message">Could not load this forecast. Check your connection.</div>';
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      document.querySelectorAll('#worldClocks .world-clock.forecast-open').forEach(clock => {
+        if (!clock.contains(event.target)) {
+          clock.classList.remove('forecast-open');
+          clock.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
 
     // ---------- WEATHER + FIVE-DAY FORECAST ----------
     const WEATHER_CODES = {
