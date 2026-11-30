@@ -479,6 +479,9 @@
       margin: 0 auto;
       animation: fadeUp 1s 0.18s ease both;
       flex: 0 0 auto;
+      /* Keep forecast popovers above the positioned search row below. */
+      position: relative;
+      z-index: 35;
     }
 
     .world-clock {
@@ -504,6 +507,8 @@
 
     .world-clock { cursor: pointer; }
     .world-clock:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 3px; }
+    .world-clock:hover,
+    .world-clock:focus-within,
     .world-clock.forecast-open { z-index: 90; }
     .world-forecast {
       position: absolute;
@@ -2528,7 +2533,6 @@
       for (const clock of DEFAULT_WORLD_CLOCKS) {
         const el = document.createElement('div');
         el.className = 'world-clock';
-        el.title = `Five-day forecast for ${clock.city}`;
         el.tabIndex = 0;
         el.setAttribute('role', 'button');
         el.setAttribute('aria-label', `${clock.label} local time. Hover or activate for the five-day forecast.`);
