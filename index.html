@@ -2803,7 +2803,7 @@
       const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return null;
 
-      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='city',drops=[],bubbles=[],stars=[],cars=[],fish=[],plankton=[];
+      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='city',drops=[],bubbles=[],stars=[],cityStars=[],cars=[],fish=[],plankton=[];
       let nextLightning=18,lightningUntil=0,nextShootingStar=4,shootingStart=-1000;
       const motionEnabled=()=>document.getElementById('weatherAmbienceToggle')?.checked!==false;
       const rand=(min,max)=>min+Math.random()*(max-min);
@@ -2816,6 +2816,7 @@
         drops=Array.from({length:Math.round(width*.2)},()=>({x:rand(0,width),y:rand(0,height),speed:rand(45,145),length:rand(5,13),alpha:rand(.16,.46),drift:rand(8,32)}));
         bubbles=Array.from({length:Math.max(32,Math.round(width/18))},()=>({x:rand(0,width),y:rand(0,height),r:rand(1.2,5.2),speed:rand(12,30),drift:rand(-9,9),phase:rand(0,Math.PI*2)}));
         stars=Array.from({length:Math.max(110,Math.round(width*height/1500))},()=>({x:rand(0,width),y:rand(0,height),r:rand(.55,1.8),alpha:rand(.45,1),twinkle:rand(.2,1),target:rand(.2,1),nextTwinkle:rand(0,1.8)}));
+        cityStars=Array.from({length:Math.max(48,Math.round(width/7))},()=>({x:rand(0,width),y:rand(0,height*.58),r:rand(.45,1.35),alpha:rand(.28,.8),twinkle:rand(.25,1),target:rand(.2,1),nextTwinkle:rand(0,2.4)}));
         cars=Array.from({length:Math.max(9,Math.round(width/95))},(_,i)=>({x:rand(0,width),y:height*rand(.76,.91),speed:rand(24,62)*(Math.random()<.5?-1:1),length:rand(5,14),color:['#67eaff','#ff4f9a','#ffd17a','#b8a3ff'][i%4],alpha:rand(.5,.95)}));
         fish=Array.from({length:Math.max(7,Math.round(width/210))},()=>({x:rand(0,width),y:rand(height*.3,height*.82),speed:rand(10,24)*(Math.random()<.5?-1:1),size:rand(.65,1.5),phase:rand(0,Math.PI*2),tone:rand(0,1)}));
         plankton=Array.from({length:Math.max(100,Math.round(width*height/5000))},()=>({x:rand(0,width),y:rand(0,height),speed:rand(3,13),drift:rand(-4,4),r:rand(.45,1.4),phase:rand(0,Math.PI*2)}));
@@ -2829,6 +2830,23 @@
       }
 
       function drawCity(t) {
+        const time=motionEnabled()?t:0;
+        // A sparse city-sky layer: individual stars pulse in place above the skyline.
+        for(const s of cityStars) {
+          if(time>=s.nextTwinkle){s.target=rand(.08,1);s.nextTwinkle=time+rand(.5,2.8);}
+          s.twinkle+=(s.target-s.twinkle)*.11;
+          const brightness=.12+.88*s.twinkle;
+          const radius=s.r*(.7+s.twinkle*.55);
+          ctx.globalAlpha=s.alpha*brightness;
+          ctx.fillStyle='#dcecff';
+          ctx.fillRect(s.x-radius/2,s.y-radius/2,radius,radius);
+          if(s.twinkle>.82&&s.r>.9) {
+            ctx.globalAlpha=s.alpha*(s.twinkle-.7)*.2;
+            ctx.fillRect(s.x-radius*1.4,s.y-.25,radius*2.8,.5);
+            ctx.fillRect(s.x-.25,s.y-radius*1.4,.5,radius*2.8);
+          }
+        }
+        ctx.globalAlpha=1;
         if (motionEnabled()) {
           for (const car of cars) {
             const x=((car.x+t*car.speed)%(width+40)+width+40)%(width+40)-20;
@@ -2960,19 +2978,20 @@
         ctx.fillRect(0,0,width,height);
         ctx.globalCompositeOperation='source-over';
         for(const s of stars) {
-          // Each star brightens and fades on its own schedule; stars stay fixed in place.
+          // Stars retain their independent twinkle while the whole field slowly scrolls.
           if(time>=s.nextTwinkle){s.target=rand(.04,1);s.nextTwinkle=time+rand(.45,2.1);}
           s.twinkle+=(s.target-s.twinkle)*.13;
           const brightness=.07+.93*s.twinkle;
           const radius=s.r*(.65+s.twinkle*.8);
+          const x=((s.x-time*s.depth*14)%width+width)%width;
           ctx.globalAlpha=Math.max(.025,s.alpha*brightness);
           ctx.fillStyle='#e5f1ff';
-          ctx.fillRect(s.x-radius/2,s.y-radius/2,radius,radius);
+          ctx.fillRect(x-radius/2,s.y-radius/2,radius,radius);
           // Brighter stars briefly get a soft cross-shaped glint.
           if(s.twinkle>.72&&s.r>1.05) {
             ctx.globalAlpha=s.alpha*(s.twinkle-.55)*.32;
-            ctx.fillRect(s.x-radius*1.7,s.y-.35,radius*3.4,.7);
-            ctx.fillRect(s.x-.35,s.y-radius*1.7,.7,radius*3.4);
+            ctx.fillRect(x-radius*1.7,s.y-.35,radius*3.4,.7);
+            ctx.fillRect(x-.35,s.y-radius*1.7,.7,radius*3.4);
           }
         }
         ctx.globalAlpha=1;
