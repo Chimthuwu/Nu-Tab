@@ -2748,21 +2748,22 @@
       function drawBuildings(p,layer,count,baseY,color,seed) {
         const step=width/count;
         for(let i=0;i<count;i++){
-          const x=Math.floor(i*step), w=Math.ceil(step+1);
-          const h=Math.floor(height*(.13+rand(seed+i)*.29)*(layer===0?.72:layer===1?1:1.18));
-          const y=baseY-h;
+          const x=Math.floor(i*step),w=Math.ceil(step+1);
+          const h=Math.floor(height*(.15+rand(seed+i)*.34)*(layer===0?.7:layer===1?1:1.2));
+          const y=baseY-h,style=Math.floor(rand(seed+i*29)*4);
           rect(x,y,w,h,color);
-          if(layer>0) rect(x,y,w,1,'rgba(122,164,190,.22)');
-          const cols=Math.max(1,Math.floor(w/5)), rows=Math.max(1,Math.floor(h/7));
-          for(let row=0;row<rows;row++) for(let col=0;col<cols;col++){
-            const lit=rand(seed+i*97+row*17+col*31)>.56;
-            if(lit) rect(x+2+col*5,y+3+row*7,2,3,rand(seed+i+row+col)>.82?p.glow:p.window);
+          rect(x,y,w,1,'rgba(145,190,210,.2)');
+          if(style===0){rect(x+w*.2,y-5,w*.55,5,color);rect(x+w*.43,y-9,2,4,p.neon);}
+          if(style===1){rect(x+w*.12,y+3,w*.76,2,'rgba(135,177,196,.22)');rect(x+w*.12,y+3,2,h-4,'rgba(135,177,196,.14)');}
+          if(style===2){rect(x+w*.35,y-3,w*.3,3,'#25394b');rect(x+w*.46,y-7,2,4,p.glow);}
+          const cols=Math.max(1,Math.floor((w-4)/5)),rows=Math.max(1,Math.floor((h-5)/7));
+          for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+            const lit=rand(seed+i*97+row*17+col*31)>.48;
+            if(lit){const wx=x+2+col*5,wy=y+4+row*7;rect(wx,wy,2,3,rand(seed+i+row+col)>.78?p.glow:p.window);if(layer===2&&rand(seed+i+row*3+col)>.88)rect(wx-1,wy+3,4,1,'rgba(255,191,128,.18)');}
           }
-          if(rand(seed+i*19)>.55) rect(x+w*.48,y-3,2,3,p.neon);
+          if(style===3&&layer>0){rect(x+w*.15,y+Math.min(16,h*.4),w*.7,Math.min(10,h*.18),'rgba(83,142,162,.18)');}
         }
-      }
-
-      function drawRain(p) {
+      }      function drawRain(p) {
         const enabled=document.getElementById('weatherAmbienceToggle')?.checked!==false;
         if(!enabled) return;
         const horizon=Math.floor(height*.73);
@@ -2805,82 +2806,118 @@
       function drawRoad(p) {
         const horizon=Math.floor(height*.73);
         rect(0,horizon,width,height-horizon,p.road);
-        for(let i=0;i<width;i+=Math.max(5,Math.floor(width/70))){
-          const wave=Math.floor((frame*.45+i*1.7)%13);
-          const alpha=rand(i+Math.floor(frame/7));
-          if(alpha>.42) rect(i,horizon+wave,width/80+1,1,p.reflection);
-        }
-        // Broken neon reflections stretch down the wet street.
-        for(let i=0;i<16;i++){
-          const x=Math.floor(rand(i+40)*width);
-          const y=horizon+Math.floor(rand(i+90)*(height-horizon));
-          const len=2+Math.floor(rand(i+130)*Math.max(3,width*.045));
-          rect(x,y,len,1,i%3===0?p.glow:'rgba(63,180,196,.45)');
-        }
-        // Small animated puddle ripples.
+        // Perspective lane seams converge at the skyline.
         for(let i=0;i<7;i++){
-          const x=Math.floor(rand(i+frame*.04)*width);
-          const y=horizon+Math.floor(rand(i+180)*(height-horizon));
-          const radius=1+Math.floor((frame+i*11)%8/3);
-          rect(x-radius,y,radius*2+1,1,'rgba(112,205,220,.35)');
+          const x=width*(.08+i*.14);
+          ctx.strokeStyle='rgba(84,137,158,.18)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(width*.5,horizon);ctx.lineTo(x,height);ctx.stroke();
         }
-      }
-
-      function drawWindowScene(p) {
+        for(let i=0;i<22;i++){
+          const x=Math.floor(rand(i+40)*width),y=horizon+Math.floor(rand(i+90)*(height-horizon));
+          const len=2+Math.floor(rand(i+130)*Math.max(3,width*.055));
+          rect(x,y,len,1,i%4===0?'rgba(255,100,151,.5)':i%3===0?'rgba(255,197,125,.36)':'rgba(63,190,204,.42)');
+        }
+        for(let i=0;i<8;i++){
+          const x=Math.floor(rand(i+220)*width),y=horizon+((frame*.42+i*13)%(height-horizon)),r=1+Math.floor((frame+i*11)%9/3);
+          rect(x-r,y,r*2+1,1,'rgba(137,220,227,.32)');
+        }
+      }      function drawWindowScene(p) {
         const horizon=Math.floor(height*.73);
-        // Warm interior framing around the rainy city view.
-        rect(0,0,5,height,'#171523'); rect(width-5,0,5,height,'#171523');
-        rect(0,0,width,5,'#171523'); rect(0,height-8,width,8,'#211c28');
-        rect(Math.floor(width*.5)-2,5,4,horizon-5,'#242337');
-        rect(5,Math.floor(horizon*.54),width-10,4,'#242337');
-        rect(7,horizon+5,width-14,2,'#7a5260');
-        rect(8,height-17,width-16,8,'#372637');
-        // Soft warm lamp in the room, kept pixelated.
-        rect(Math.floor(width*.08),Math.floor(height*.22),4,17,'#d99b64');
-        rect(Math.floor(width*.05),Math.floor(height*.21),10,2,'#eac18a');
-      }
-
-      function drawAlley(p) {
-        const horizon=Math.floor(height*.7);
-        rect(0,horizon,width,height-horizon,p.road);
-        // Perspective walls form a narrow, deep alley.
-        for(let y=0;y<horizon;y+=Math.max(3,Math.floor(height/28))){
-          const t=y/horizon;
-          const inset=Math.floor((1-t)*width*.22);
-          rect(0,y,inset,Math.ceil(height/28)+1,'#10172a');
-          rect(width-inset,y,inset,Math.ceil(height/28)+1,'#111329');
+        // This scene is a room looking out through one large rain-streaked window.
+        rect(0,0,width,height,'#171725');
+        rect(7,7,width-14,height-14,'#28394b');
+        rect(12,12,width-24,horizon-15,'rgba(31,54,73,.32)');
+        for(let i=0;i<16;i++){
+          const x=12+rand(i+411)*(width-24),y=18+rand(i+511)*(horizon-24);
+          rect(x,y,2+rand(i+611)*7,1,i%3===0?'rgba(255,185,125,.48)':'rgba(111,191,214,.36)');
         }
-        const signs=[
-          {x:.07,y:.31,w:.12,h:.055,c:p.glow},
-          {x:.78,y:.23,w:.13,h:.05,c:p.neon},
-          {x:.12,y:.49,w:.1,h:.04,c:p.neon},
-          {x:.8,y:.43,w:.1,h:.04,c:p.glow}
-        ];
+        // Heavy wooden frame and crossbars.
+        rect(0,0,width,7,'#47353a');rect(0,height-15,width,15,'#332630');
+        rect(0,0,7,height,'#332b34');rect(width-7,0,7,height,'#332b34');
+        rect(Math.floor(width*.5)-3,7,6,horizon-7,'#49383d');
+        rect(7,Math.floor(horizon*.56),width-14,4,'#49383d');
+        // Warm sill, lamp and plant silhouette make the foreground read as indoors.
+        rect(7,horizon+2,width-14,5,'#866052');rect(7,horizon+7,width-14,3,'#4c3540');
+        const lx=Math.floor(width*.09),ly=Math.floor(height*.25);
+        rect(lx+3,ly,7,3,'#ffd18a');rect(lx+5,ly+3,3,18,'#b47a57');rect(lx,ly+20,14,2,'#6b4a45');
+        rect(width*.82,height*.79,3,9,'#4b765d');rect(width*.79,height*.82,9,4,'#365c4b');
+        // Water beads crawl down the glass; no generic street overlay in this scene.
+        if(document.getElementById('weatherAmbienceToggle')?.checked!==false){
+          for(let i=0;i<26;i++){
+            const x=12+rand(i+711)*(width-24),y=12+((rand(i+811)*height+frame*(.25+rand(i+911)*.22))%(horizon-18));
+            rect(x,y,1,3+rand(i+1011)*5,'rgba(190,225,237,.58)');
+          }
+        }
+      }      function drawAlley(p) {
+        const horizon=Math.floor(height*.7),vanish=width*.5;
+        rect(0,0,width,height,'#111126');
+        // Strong converging walls with separate shopfront planes.
+        for(let y=0;y<horizon;y+=Math.max(3,Math.floor(height/28))){
+          const t=y/horizon,inset=Math.floor((1-t)*width*.31);
+          rect(0,y,inset,Math.ceil(height/28)+1,y%2?'#17182d':'#12172a');
+          rect(width-inset,y,inset,Math.ceil(height/28)+1,y%2?'#20172f':'#17162b');
+        }
+        for(let i=0;i<10;i++){
+          const y=height*(.12+i*.052),inset=(1-y/horizon)*width*.31;
+          rect(0,y,inset,1,'rgba(129,125,159,.22)');rect(width-inset,y,width*.0+inset,1,'rgba(129,105,150,.2)');
+        }
+        const signs=[{x:.06,y:.25,w:.16,h:.065,c:p.glow},{x:.78,y:.2,w:.15,h:.06,c:p.neon},{x:.12,y:.46,w:.11,h:.045,c:p.neon},{x:.82,y:.43,w:.1,h:.04,c:p.glow}];
         signs.forEach((a,i)=>{
           const x=width*a.x,y=height*a.y,w=width*a.w,h=height*a.h;
-          rect(x-2,y-2,w+4,h+4,'#11101e'); rect(x,y,w,h,a.c);
-          rect(x+2,y+2,Math.max(1,w-4),Math.max(1,h-4),i%2?'#9bf1e8':'#ffb4d0');
+          ctx.save();ctx.shadowColor=a.c;ctx.shadowBlur=12;rect(x-2,y-2,w+4,h+4,'#11101e');rect(x,y,w,h,a.c);ctx.restore();
+          rect(x+3,y+2,w-6,h-4,i%2?'#a8fff0':'#ffc1d7');
+          for(let k=0;k<3;k++)rect(x+4+k*4,y+h+2,1,Math.max(2,height*.025),'rgba(255,190,218,.3)');
         });
-        rect(width*.46,horizon-2,width*.08,2,p.neon);
-      }
-
-      function draw() {
+        // Shop windows, doorways, drainpipes and street furniture.
+        rect(width*.05,horizon-34,width*.17,34,'#090f1d');rect(width*.07,horizon-29,width*.13,18,'rgba(255,177,116,.25)');
+        rect(width*.79,horizon-42,width*.15,42,'#090f1d');rect(width*.81,horizon-36,width*.11,23,'rgba(61,219,199,.25)');
+        rect(width*.025,horizon-13,width*.045,13,'#393044');rect(width*.91,horizon-18,width*.05,18,'#2b2939');
+        rect(vanish-4,horizon-10,8,10,'#080f1b');rect(vanish-1,horizon-8,2,8,p.window);
+        drawRoad(p);
+        // Reflections stay aligned to the neon sources and stretch toward camera.
+        for(let i=0;i<18;i++){
+          const side=i%2,x=side?width*(.68+rand(i+840)*.25):width*(.07+rand(i+940)*.25);
+          const y=horizon+rand(i+1040)*(height-horizon),len=3+rand(i+1140)*18;
+          rect(x,y,len,1,i%3===0?'rgba(255,78,157,.55)':'rgba(57,225,207,.45)');
+        }
+        if(document.getElementById('weatherAmbienceToggle')?.checked!==false){
+          for(let i=0;i<Math.floor(width*.2);i++){const x=rand(i+1200)*width,y=(rand(i+1300)*height+frame*(1+rand(i+1400)*2))%(height+8);rect(x,y,1,3,'rgba(177,216,234,.46)');}
+        }
+      }      function draw() {
         const p=palettes[scene]||palettes['rain-city'];
         ctx.clearRect(0,0,width,height);
-        drawSky(p);
-        drawBuildings(p,0,18,Math.floor(height*.73),p.far,11);
-        drawBuildings(p,1,13,Math.floor(height*.78),p.mid,71);
-        drawBuildings(p,2,9,Math.floor(height*.82),p.near,131);
-        if(scene==='rain-window') drawWindowScene(p);
-        if(scene==='neon-alley') drawAlley(p);
-        drawRoad(p);
-        drawRain(p);
-        drawLightning(p);
-        // Thin scanline texture, subtle enough not to obscure dashboard text.
-        for(let y=0;y<height;y+=4) rect(0,y,width,1,'rgba(0,0,0,.10)');
-      }
-
-      function tick(now) {
+        if(scene==='rain-window') {
+          drawSky(p);
+          drawBuildings(p,0,18,Math.floor(height*.7),p.far,41);
+          drawWindowScene(p);
+        } else if(scene==='neon-alley') {
+          drawSky(p);
+          drawAlley(p);
+        } else {
+          drawSky(p);
+          drawBuildings(p,0,22,Math.floor(height*.73),p.far,11);
+          drawBuildings(p,1,15,Math.floor(height*.78),p.mid,71);
+          drawBuildings(p,2,10,Math.floor(height*.82),p.near,131);
+          drawRoad(p);
+          // Animated traffic with headlights, taillights and wet-road trails.
+          const cars=Array.from({length:Math.max(3,Math.floor(width/150))},(_,i)=>i);
+          cars.forEach(i=>{
+            const direction=i%2?1:-1,speed=.55+(i%3)*.22;
+            const x=((rand(i+1600)*width+frame*speed*direction+width*2)%(width+30))-15;
+            const y=Math.floor(height*(.79+(i%3)*.045)),w=11+(i%2)*4;
+            rect(x+2,y-4,w*.55,2,'#263c4b');rect(x,y-2,w,3,i%3===0?'#e35c78':i%3===1?'#d5a86c':'#54bfc6');
+            rect(x+3,y-4,w*.48,2,'#9bcbd0');rect(x+2,y+1,2,2,'#101722');rect(x+w-3,y+1,2,2,'#101722');
+            const front=direction>0?x+w:x-1;rect(front,y-2,2,2,'#fff0bd');
+            rect(direction>0?x:x+w-1,y-2,2,2,'#ff5277');
+            rect(x-2,y+4,w+4,1,'rgba(73,190,203,.3)');
+          });
+          if(document.getElementById('weatherAmbienceToggle')?.checked!==false){
+            for(let i=0;i<drops.length;i++){const d=drops[i],x=(d.x+frame*.24*d.layer)%width,y=(d.y+frame*d.speed)%(height+10);rect(x-d.layer,y,1,d.length,d.layer>.65?'rgba(190,226,241,.58)':'rgba(107,167,198,.36)');}
+            for(let i=0;i<7;i++){const x=rand(i+300)*width,y=height*.73+((frame*.4+i*17)%(height*.27));rect(x-2,y,5,1,'rgba(149,222,230,.4)');}
+          }
+          drawLightning(p);
+        }
+        for(let y=0;y<height;y+=4)rect(0,y,width,1,'rgba(0,0,0,.10)');
+      }      function tick(now) {
         if(document.hidden) { raf=0; return; }
         if(now-lastFrame>=33) { frame++; draw(); lastFrame=now; }
         raf=requestAnimationFrame(tick);
