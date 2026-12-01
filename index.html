@@ -1981,286 +1981,24 @@
     .theme-divider { height:1px; background:var(--skin-border); margin:.1rem 0; }
     @media (max-width:560px) { #theme-controls { width:min(330px,calc(100vw - 16px)); right:-3px; } }
 
-    /* Weather-reactive background layer */
-    #weather-atmosphere { position:fixed; inset:0; z-index:1; overflow:hidden; pointer-events:none; opacity:0; transition:opacity 900ms ease; background:radial-gradient(ellipse at 50% -10%,rgba(115,164,201,.12),transparent 62%),linear-gradient(180deg,rgba(7,16,28,.04),rgba(5,12,22,.3)); }
-    #weather-atmosphere::before,#weather-atmosphere::after { content:""; position:absolute; inset:-40%; pointer-events:none; opacity:0; }
-    body[data-weather-scene="rain"] #weather-atmosphere,body[data-weather-scene="storm"] #weather-atmosphere,body[data-weather-scene="snow"] #weather-atmosphere,body[data-weather-scene="fog"] #weather-atmosphere,body[data-weather-scene="sun"] #weather-atmosphere { opacity:1; }
-    body[data-weather-scene="rain"] #weather-atmosphere::before,body[data-weather-scene="storm"] #weather-atmosphere::before { opacity:.44; background-image:repeating-linear-gradient(105deg,transparent 0 13px,rgba(170,211,245,.24) 14px,transparent 15px 33px),repeating-linear-gradient(105deg,transparent 0 31px,rgba(205,231,255,.14) 32px,transparent 33px 68px); animation:weatherRainFall 1.2s linear infinite; }
-    body[data-weather-scene="rain"] #weather-atmosphere::after,body[data-weather-scene="storm"] #weather-atmosphere::after { opacity:.72; background:radial-gradient(ellipse at 20% 22%,rgba(109,154,190,.14),transparent 38%),radial-gradient(ellipse at 80% 60%,rgba(68,101,139,.18),transparent 44%),linear-gradient(180deg,transparent 40%,rgba(4,12,22,.26)); animation:weatherCloudDrift 22s ease-in-out infinite alternate; }
-    body[data-weather-scene="storm"] #weather-atmosphere::after { animation:weatherLightning 14s ease-in-out infinite,weatherCloudDrift 22s ease-in-out infinite alternate; }
-    body[data-weather-scene="snow"] #weather-atmosphere::before { opacity:.78; background-image:radial-gradient(circle,rgba(239,249,255,.78) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(220,241,255,.55) 0 1.5px,transparent 2.2px),radial-gradient(circle,rgba(255,255,255,.4) 0 1px,transparent 1.8px); background-size:110px 120px,170px 190px,230px 210px; background-position:0 0,40px 30px,90px 10px; animation:weatherSnowFall 12s linear infinite; }
-    body[data-weather-scene="snow"] #weather-atmosphere::after { opacity:.42; background:radial-gradient(ellipse at 50% 0%,rgba(171,213,239,.2),transparent 66%); }
-    body[data-weather-scene="fog"] #weather-atmosphere::before { opacity:.5; background:radial-gradient(ellipse at 10% 55%,rgba(195,207,218,.17),transparent 48%),radial-gradient(ellipse at 78% 45%,rgba(155,178,196,.15),transparent 52%); filter:blur(35px); animation:weatherCloudDrift 28s ease-in-out infinite alternate; }
-    body[data-weather-scene="sun"] #weather-atmosphere::before { opacity:.62; background:radial-gradient(ellipse at 76% 4%,rgba(255,211,137,.21),transparent 42%); animation:weatherSunPulse 12s ease-in-out infinite alternate; }
-    @keyframes weatherRainFall { from { transform:translate3d(0,-3%,0); } to { transform:translate3d(-8%,3%,0); } }
-    @keyframes weatherSnowFall { from { transform:translate3d(0,-5%,0); } to { transform:translate3d(-3%,5%,0); } }
-    @keyframes weatherCloudDrift { from { transform:translate3d(-2%,0,0) scale(1); } to { transform:translate3d(3%,1%,0) scale(1.08); } }
-    @keyframes weatherSunPulse { from { opacity:.34; } to { opacity:.76; } }
-    @keyframes weatherLightning { 0%,38%,40%,73%,75%,100% { filter:brightness(1); } 39%,74% { filter:brightness(1.7); } }
-    body.blackout-mode #weather-atmosphere { opacity:0 !important; }
-    @media (prefers-reduced-motion:reduce) { #weather-atmosphere,#weather-atmosphere::before,#weather-atmosphere::after { animation:none !important; transition:none !important; } }
-
-
-    /* ----- AMBIENT WALLPAPERS & LIGHTING ----- */
+    /* ----- PIXEL WORLD BACKGROUND ----- */
     #ambient-wallpaper {
-      position: fixed; inset: 0; z-index: 0; overflow: hidden;
-      pointer-events: none; isolation: isolate; background: transparent;
+      position:fixed; inset:0; z-index:0; overflow:hidden;
+      pointer-events:none; isolation:isolate; background:#050812;
     }
-    #ambient-wallpaper::before {
-      content: ""; position: absolute; inset: -12%; opacity: .34;
-      background:
-        radial-gradient(ellipse at 18% 28%, rgba(130,104,255,.18), transparent 36%),
-        radial-gradient(ellipse at 80% 76%, rgba(54,198,190,.13), transparent 40%);
-      filter: blur(28px);
-      transform: translate3d(var(--ambient-drift-x,0),var(--ambient-drift-y,0),0) scale(1.04);
-      transition: opacity 700ms ease, background 700ms ease;
+    #pixel-world {
+      position:absolute; inset:0; display:block; width:100%; height:100%;
+      image-rendering:pixelated; image-rendering:crisp-edges;
+      filter:hue-rotate(var(--pixel-hue,250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      opacity:1;
     }
-    #ambient-wallpaper::after {
-      content: ""; position: absolute; inset: 0; opacity: .12;
-      background-image: radial-gradient(rgba(230,238,255,.34) .55px, transparent .7px);
-      background-size: 4px 4px; mix-blend-mode: soft-light;
-      mask-image: linear-gradient(to bottom,rgba(0,0,0,.55),transparent 92%);
-    }
-    .wallpaper-scene {
-      position: absolute; inset: 0; opacity: 0;
-      transform: scale(1.025);
-      transition: opacity 900ms ease, transform 1800ms cubic-bezier(.2,.7,.2,1);
-      will-change: opacity, transform;
-    }
-    body[data-wallpaper="city"] .wallpaper-city-scene,
-    body[data-wallpaper="mountains"] .wallpaper-mountain-scene,
-    body[data-wallpaper="forest"] .wallpaper-forest-scene,
-    body[data-wallpaper="ocean"] .wallpaper-ocean-scene,
-    body[data-wallpaper="stars"] .wallpaper-star-scene {
-      opacity: 1;
-      /* Keep the selected photograph moving independently of pointer parallax.
-         Oversized backgrounds let the image itself drift without exposing edges. */
-      transform: translate3d(var(--ambient-drift-x, 0px), var(--ambient-drift-y, 0px), 0) scale(1.035);
-      background-size: 112% 112% !important;
-      animation: wallpaperLivingDrift 32s ease-in-out infinite alternate;
-      will-change: background-position, background-size;
-    }
-    @keyframes wallpaperLivingDrift {
-      0% { background-position: 46% 44%, 46% 44%; background-size: 112% 112%; }
-      50% { background-position: 54% 48%, 54% 48%; background-size: 118% 118%; }
-      100% { background-position: 48% 56%, 48% 56%; background-size: 114% 114%; }
-    }
-    .wallpaper-city-scene {
-      background:
-        radial-gradient(ellipse at 73% 28%,rgba(238,67,155,.19),transparent 25%),
-        radial-gradient(ellipse at 26% 38%,rgba(32,203,224,.17),transparent 28%),
-        linear-gradient(180deg,#080d1c 0%,#11182a 52%,#101423 72%,#080b12 100%);
-    }
-    .wallpaper-city-scene::before {
-      content: ""; position: absolute; left: -2%; right: -2%; bottom: -1%; height: 50%; opacity: .82;
-      background:
-        repeating-linear-gradient(90deg,transparent 0 2.2%,rgba(47,216,227,.34) 2.25% 2.34%,transparent 2.4% 3.1%),
-        repeating-linear-gradient(0deg,transparent 0 22px,rgba(111,184,225,.15) 23px 24px,transparent 25px 38px),
-        linear-gradient(180deg,rgba(17,38,59,.98),rgba(3,8,17,.99));
-      clip-path: polygon(0 32%,4% 32%,4% 12%,8% 12%,8% 38%,12% 38%,12% 2%,16% 2%,16% 28%,20% 28%,20% 18%,23% 18%,23% 40%,28% 40%,28% 8%,32% 8%,32% 31%,36% 31%,36% 0,40% 0,40% 36%,44% 36%,44% 17%,48% 17%,48% 42%,53% 42%,53% 7%,57% 7%,57% 31%,62% 31%,62% 15%,66% 15%,66% 40%,70% 40%,70% 4%,74% 4%,74% 34%,78% 34%,78% 19%,82% 19%,82% 42%,87% 42%,87% 9%,91% 9%,91% 32%,95% 32%,95% 21%,100% 21%,100% 100%,0 100%);
-      filter: drop-shadow(0 -12px 24px rgba(34,183,209,.08));
-    }
-    .wallpaper-city-scene::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%;
-      background: linear-gradient(180deg,transparent,rgba(4,7,14,.8)),repeating-linear-gradient(90deg,transparent 0 5.8%,rgba(247,79,160,.16) 5.9% 6%,transparent 6.1% 8.5%);
-      mask-image: linear-gradient(to top,#000,transparent);
-    }
-    .wallpaper-mountain-scene {
-      background: radial-gradient(ellipse at 70% 31%,rgba(255,160,111,.22),transparent 26%),linear-gradient(180deg,#11152a 0%,#35304e 45%,#182334 73%,#0a1218 100%);
-    }
-    .wallpaper-mountain-scene::before {
-      content: ""; position: absolute; inset: 20% -5% 0;
-      background: linear-gradient(145deg,#26314a,#101b2a 68%);
-      clip-path: polygon(0 75%,15% 28%,24% 52%,42% 4%,56% 52%,68% 22%,81% 57%,92% 28%,100% 64%,100% 100%,0 100%);
-      opacity: .9;
-    }
-    .wallpaper-mountain-scene::after {
-      content: ""; position: absolute; inset: 36% -5% -2%;
-      background: linear-gradient(150deg,#34415a,#172c38 72%);
-      clip-path: polygon(0 48%,18% 12%,31% 55%,51% 4%,66% 44%,82% 18%,100% 51%,100% 100%,0 100%);
-      opacity: .82; filter: drop-shadow(0 -8px 24px rgba(159,132,199,.12));
-    }
-    .wallpaper-forest-scene {
-      background: radial-gradient(ellipse at 50% 22%,rgba(178,190,134,.13),transparent 35%),linear-gradient(180deg,#111d1a 0%,#21342c 48%,#102019 77%,#070e0d 100%);
-    }
-    .wallpaper-forest-scene::before {
-      content: ""; position: absolute; inset: 25% -5% 0; opacity: .72;
-      background: repeating-linear-gradient(90deg,transparent 0 3.2%,rgba(5,17,13,.9) 3.3% 4.1%,transparent 4.2% 6.6%),linear-gradient(180deg,transparent,rgba(5,14,11,.94));
-      clip-path: polygon(0 55%,2% 22%,5% 55%,8% 9%,12% 57%,16% 27%,19% 62%,23% 4%,27% 59%,31% 20%,35% 60%,39% 8%,43% 56%,47% 24%,51% 61%,55% 3%,59% 57%,63% 18%,67% 61%,71% 10%,75% 59%,79% 22%,83% 63%,87% 5%,91% 57%,95% 25%,100% 60%,100% 100%,0 100%);
-      filter: blur(1px);
-    }
-    .wallpaper-forest-scene::after {
-      content: ""; position: absolute; inset: 45% -10% -5%;
-      background: radial-gradient(ellipse at 50% 0%,rgba(167,197,159,.18),transparent 64%),linear-gradient(180deg,transparent,rgba(1,8,6,.7));
-      filter: blur(20px);
-    }
-    .wallpaper-ocean-scene {
-      background: radial-gradient(ellipse at 53% 18%,rgba(126,222,241,.24),transparent 30%),linear-gradient(180deg,#071626 0%,#0b2b40 42%,#0c4054 62%,#061622 100%);
-    }
-    .wallpaper-ocean-scene::before {
-      content: ""; position: absolute; inset: 43% -10% -12%;
-      background: repeating-radial-gradient(ellipse at 50% 0%,transparent 0 26px,rgba(150,228,235,.12) 27px 29px,transparent 30px 48px),linear-gradient(180deg,rgba(9,54,72,.28),rgba(2,14,25,.92));
-      transform: perspective(500px) rotateX(12deg) scale(1.2); transform-origin: top center;
-    }
-    .wallpaper-ocean-scene::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(110deg,transparent 38%,rgba(172,234,255,.08) 49%,transparent 58%);
-      animation: oceanLightSweep 18s ease-in-out infinite alternate;
-    }
-    /* Give the ocean its own visible underwater motion, rather than relying
-       only on the shared ambient layer. */
-    .ocean-light-rays {
-      position: absolute;
-      z-index: 2;
-      inset: -35% -18% 4%;
-      pointer-events: none;
-      opacity: .48;
-      background: repeating-conic-gradient(from 8deg at 48% -8%,
-        transparent 0deg 5deg,
-        rgba(177,239,255,.16) 6deg 7deg,
-        transparent 9deg 15deg);
-      filter: blur(13px);
-      mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.7) 40%, transparent 94%);
-      transform: rotate(-8deg) scale(1.15);
-      transform-origin: 50% 0;
-      animation: oceanRaySway 24s ease-in-out infinite alternate;
-      will-change: transform, opacity;
-    }
-    .ocean-caustic-shimmer {
-      position: absolute;
-      z-index: 3;
-      inset: 18% -20% -18%;
-      pointer-events: none;
-      opacity: .52;
-      background:
-        repeating-radial-gradient(ellipse at 42% 28%, transparent 0 19px, rgba(174,239,245,.17) 20px 22px, transparent 24px 39px),
-        repeating-radial-gradient(ellipse at 74% 52%, transparent 0 27px, rgba(113,219,228,.12) 28px 30px, transparent 32px 54px);
-      background-size: 115% 130%, 130% 145%;
-      filter: blur(5px);
-      mix-blend-mode: screen;
-      animation: oceanCaustics 28s ease-in-out infinite alternate;
-      will-change: background-position, transform;
-    }
-    .ocean-drift-particles {
-      position: absolute;
-      z-index: 4;
-      inset: 0;
-      pointer-events: none;
-      opacity: .72;
-      background-image:
-        radial-gradient(circle, rgba(222,250,255,.95) 0 1px, transparent 2px),
-        radial-gradient(circle, rgba(145,226,238,.78) 0 1.4px, transparent 2.4px),
-        radial-gradient(circle, rgba(255,255,255,.62) 0 .7px, transparent 1.7px);
-      background-size: 137px 181px, 223px 257px, 89px 113px;
-      background-position: 14px 20px, 87px 112px, 42px 57px;
-      mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
-      animation: oceanParticlesRise 36s linear infinite;
-    }
-    @keyframes oceanRaySway {
-      from { transform: translate3d(-2%, 0, 0) rotate(-11deg) scale(1.12); opacity: .2; }
-      to { transform: translate3d(3%, 1%, 0) rotate(5deg) scale(1.2); opacity: .36; }
-    }
-    @keyframes oceanCaustics {
-      from { background-position: 0% 0%, 100% 100%; transform: translate3d(-1%, -1%, 0) scale(1); }
-      to { background-position: 100% 65%, 0% 15%; transform: translate3d(2%, 2%, 0) scale(1.08); }
-    }
-    @keyframes oceanParticlesRise {
-      from { background-position: 14px 20px, 87px 112px, 42px 57px; transform: translateY(1%); }
-      to { background-position: 74px -190px, 12px -145px, 103px -225px; transform: translateY(-1%); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ocean-light-rays, .ocean-caustic-shimmer, .ocean-drift-particles {
-        animation: none !important;
-        will-change: auto;
-      }
-    }
-    .wallpaper-star-scene {
-      background: radial-gradient(ellipse at 65% 24%,rgba(76,113,185,.22),transparent 35%),radial-gradient(ellipse at 22% 66%,rgba(104,80,167,.14),transparent 32%),linear-gradient(180deg,#050914,#0b1325 60%,#080b15);
-    }
-    .wallpaper-star-scene::before {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(circle,rgba(255,255,255,.78) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(150,194,255,.54) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.32) 0 .7px,transparent 1.4px);
-      background-size: 97px 103px,151px 173px,53px 61px;
-      background-position: 0 0,27px 49px,14px 31px; opacity: .46;
-    }
-    .wallpaper-star-scene::after {
-      content: ""; position: absolute; inset: 10% 20% 28%; border-radius: 50%;
-      background: radial-gradient(ellipse,rgba(111,142,214,.11),transparent 68%); filter: blur(24px);
-    }
-    @keyframes oceanLightSweep {
-      from { transform: translateX(-3%) skewX(-7deg); opacity: .45; }
-      to { transform: translateX(3%) skewX(7deg); opacity: .9; }
-    }
-
-    /* Living atmosphere: slow caustic light and drifting suspended particles. */
-    .ambient-caustics {
-      position: absolute;
-      z-index: 3;
-      inset: -22%;
-      pointer-events: none;
-      opacity: .34;
-      mix-blend-mode: screen;
-      background:
-        radial-gradient(ellipse at 18% 28%, color-mix(in srgb, var(--accent-soft) 48%, transparent) 0 2%, transparent 29%),
-        radial-gradient(ellipse at 72% 62%, rgba(65,220,207,.2) 0 3%, transparent 34%),
-        conic-gradient(from 35deg at 32% 42%, transparent 0 12%, rgba(166,238,255,.12) 16%, transparent 22% 46%, rgba(129,214,232,.1) 52%, transparent 59%),
-        conic-gradient(from 210deg at 78% 28%, transparent 0 15%, rgba(255,255,255,.08) 20%, transparent 27% 58%, rgba(94,213,224,.1) 64%, transparent 72%);
-      background-size: 125% 135%, 140% 150%, 115% 125%, 130% 145%;
-      filter: blur(15px) saturate(1.25);
-      transform: translate3d(-2%, -1%, 0) rotate(-3deg);
-      animation: causticDrift 22s ease-in-out infinite alternate;
-      will-change: transform, background-position;
-    }
-    .ambient-particles {
-      position: absolute;
-      z-index: 4;
-      inset: -8% 0;
-      pointer-events: none;
-      opacity: .52;
-      background-image:
-        radial-gradient(circle, rgba(220,250,255,.9) 0 1px, transparent 1.8px),
-        radial-gradient(circle, rgba(133,229,226,.72) 0 1.2px, transparent 2px),
-        radial-gradient(circle, rgba(255,255,255,.5) 0 .7px, transparent 1.5px);
-      background-size: 173px 191px, 257px 233px, 113px 127px;
-      background-position: 12px 18px, 79px 104px, 37px 63px;
-      mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
-      animation: particleDrift 28s linear infinite;
-    }
-    .ambient-particles::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: .48;
-      background-image:
-        radial-gradient(circle, rgba(191,245,255,.65) 0 .8px, transparent 1.7px),
-        radial-gradient(circle, rgba(255,255,255,.42) 0 .6px, transparent 1.4px);
-      background-size: 311px 283px, 197px 223px;
-      background-position: 133px 41px, 23px 119px;
-      animation: particleRise 58s linear infinite;
-    }
-    @keyframes causticDrift {
-      0% { background-position: 0% 0%, 100% 100%, 0% 50%, 100% 0%; transform: translate3d(-2%, -1%, 0) rotate(-3deg) scale(1); }
-      50% { background-position: 45% 35%, 55% 60%, 55% 15%, 35% 75%; }
-      100% { background-position: 100% 80%, 0% 10%, 100% 55%, 0% 100%; transform: translate3d(2%, 2%, 0) rotate(3deg) scale(1.08); }
-    }
-    @keyframes particleDrift {
-      from { background-position: 12px 18px, 79px 104px, 37px 63px; transform: translate3d(-.5%, 1%, 0); }
-      to { background-position: 62px -180px, 9px -120px, 91px -210px; transform: translate3d(.5%, -1%, 0); }
-    }
-    @keyframes particleRise {
-      from { transform: translate3d(0, 2%, 0); }
-      to { transform: translate3d(1%, -3%, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .wallpaper-scene {
-        animation: none !important;
-        background-size: cover !important;
-        will-change: auto;
-      }
-      .ambient-caustics, .ambient-particles, .ambient-particles::after {
-        animation: none !important;
-        will-change: auto;
-      }
+    body::before { opacity:0 !important; }
+    body { background:#050812 !important; }
+    body.blackout-mode #ambient-wallpaper { opacity:0 !important; }
+    .wallpaper-scene,.ambient-caustics,.ambient-particles,
+    #weather-atmosphere,.ocean-light-rays,.ocean-caustic-shimmer,.ocean-drift-particles { display:none !important; }
+    @media (prefers-reduced-motion:reduce) {
+      #pixel-world { filter:hue-rotate(var(--pixel-hue,250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1)); }
     }
 
     /* Premium depth without changing Bento geometry. */
@@ -2331,6 +2069,13 @@
     .wallpaper-swatch-photo.is-error { display:none; }
     .wallpaper-preset[aria-pressed="true"] { background:var(--theme-hover-bg); border-color:var(--theme-hover-border); box-shadow:0 0 0 1px var(--theme-hover-border),0 0 18px var(--theme-hover-glow),inset 0 1px rgba(255,255,255,.09); }
     .wallpaper-preset[aria-pressed="true"] .wallpaper-swatch { border-color:rgba(255,255,255,.42); box-shadow:0 0 0 1px rgba(255,255,255,.1),0 5px 16px rgba(0,0,0,.35); }
+    .pixel-swatch { image-rendering:pixelated; }
+    .pixel-swatch-city { background:linear-gradient(180deg,#10172b 0 48%,#17243a 49% 68%,#07101c 69%); position:relative; }
+    .pixel-swatch-city::after { content:""; position:absolute; inset:35% 0 0; background:repeating-linear-gradient(90deg,#091321 0 5px,#29445a 6px 8px,#08111c 9px 13px); }
+    .pixel-swatch-window { background:linear-gradient(180deg,#22243a 0 70%,#38283a 71%); position:relative; }
+    .pixel-swatch-window::after { content:""; position:absolute; inset:3px 8px; border:2px solid #8a6472; background:repeating-linear-gradient(110deg,transparent 0 5px,rgba(155,210,226,.6) 6px 7px); }
+    .pixel-swatch-alley { background:linear-gradient(180deg,#100d24,#251638 65%,#070b18); position:relative; }
+    .pixel-swatch-alley::after { content:""; position:absolute; inset:8px 5px 2px; background:linear-gradient(90deg,#10172a 0 25%,#ff4f9a 26% 31%,transparent 32% 67%,#36e1d1 68% 73%,#111329 74%); }
     .wallpaper-credit { color:var(--skin-muted); font-size:.54rem; line-height:1.35; text-align:right; }
     .wallpaper-credit a { color:var(--accent-soft); text-decoration:none; }
     .wallpaper-credit a:hover { text-decoration:underline; }
@@ -2377,19 +2122,8 @@
 </head>
 <body>
   <div id="ambient-wallpaper" aria-hidden="true">
-    <div class="wallpaper-scene wallpaper-city-scene"></div>
-    <div class="wallpaper-scene wallpaper-mountain-scene"></div>
-    <div class="wallpaper-scene wallpaper-forest-scene"></div>
-    <div class="wallpaper-scene wallpaper-ocean-scene">
-      <div class="ocean-light-rays"></div>
-      <div class="ocean-caustic-shimmer"></div>
-      <div class="ocean-drift-particles"></div>
-    </div>
-    <div class="wallpaper-scene wallpaper-star-scene"></div>
-    <div class="ambient-caustics"></div>
-    <div class="ambient-particles"></div>
+    <canvas id="pixel-world"></canvas>
   </div>
-  <div id="weather-atmosphere" aria-hidden="true"></div>
 
   <!-- SVG SPRITES -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -2440,18 +2174,15 @@
       </div>
       <div class="wallpaper-heading"><span>WALLPAPER ATMOSPHERE</span><small>Mix with any skin</small></div>
       <div class="wallpaper-grid" id="wallpaperGrid">
-        <button type="button" class="wallpaper-preset" data-wallpaper="ambient" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ambient"></i><span><b>Ambient</b><small>Soft aurora glow</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="city" aria-pressed="false"><i class="wallpaper-swatch wallpaper-city"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1644919070369-c0d17244fd88?auto=format&fit=crop&w=240&amp;q=48" loading="lazy" decoding="async" alt=""></i><span><b>Neon skyline</b><small>After-dark city</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="mountains" aria-pressed="false"><i class="wallpaper-swatch wallpaper-mountains"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1768420012926-5ace22eb5bec?auto=format&fit=crop&w=240&amp;q=48" loading="lazy" decoding="async" alt=""></i><span><b>Mountain dusk</b><small>Layered peaks</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="forest" aria-pressed="false"><i class="wallpaper-swatch wallpaper-forest"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1769006352025-1a429e69398f?auto=format&fit=crop&w=240&amp;q=48" loading="lazy" decoding="async" alt=""></i><span><b>Forest haze</b><small>Deep woodland</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="ocean" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ocean"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1654067859734-8a3a67d21e10?auto=format&fit=crop&w=240&amp;q=48" loading="lazy" decoding="async" alt=""></i><span><b>Ocean depth</b><small>Blue-hour water</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="stars" aria-pressed="false"><i class="wallpaper-swatch wallpaper-stars"><img class="wallpaper-swatch-photo" data-preview-src="https://images.unsplash.com/photo-1630952737370-74f97d6d9847?auto=format&fit=crop&w=240&amp;q=48" loading="lazy" decoding="async" alt=""></i><span><b>Starlight</b><small>Quiet night sky</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="rain-city" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-city"></i><span><b>Pixel Rain</b><small>Rain-soaked city skyline</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="rain-window" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-window"></i><span><b>Rainy Window</b><small>Warm room, rainy night</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="neon-alley" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-alley"></i><span><b>Neon Alley</b><small>Glowing signs and wet streets</small></span></button>
       </div>
-      <div class="wallpaper-credit">Photo scenes load on demand from <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a>.</div>
+      <div class="wallpaper-credit">Procedural pixel-art scenes with continuously animated rain and reflections.</div>
       <label class="weather-ambience-toggle">
         <input type="checkbox" id="weatherAmbienceToggle" checked>
         <i class="toggle-track"></i>
-        <span><b>Weather atmosphere</b><small>Let local conditions shape the background</small></span>
+        <span><b>Rain animation</b><small>Toggle falling rain and animated droplets</small></span>
       </label>
       <div class="theme-divider"></div>
       <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
@@ -2927,69 +2658,214 @@
       }
     }
 
-    const WALLPAPER_PRESETS = ['ambient','city','mountains','forest','ocean','stars'];
-    const WALLPAPER_IMAGE_URLS = {
-      city: 'https://images.unsplash.com/photo-1644919070369-c0d17244fd88?auto=format&fit=crop&w=2200&q=82',
-      mountains: 'https://images.unsplash.com/photo-1768420012926-5ace22eb5bec?auto=format&fit=crop&w=2200&q=82',
-      forest: 'https://images.unsplash.com/photo-1769006352025-1a429e69398f?auto=format&fit=crop&w=2200&q=82',
-      ocean: 'https://images.unsplash.com/photo-1654067859734-8a3a67d21e10?auto=format&fit=crop&w=2200&q=82',
-      stars: 'https://images.unsplash.com/photo-1630952737370-74f97d6d9847?auto=format&fit=crop&w=2200&q=82'
+    const WALLPAPER_PRESETS = ['rain-city','rain-window','neon-alley'];
+    const WALLPAPER_LABELS = {
+      'rain-city': 'Pixel Rain',
+      'rain-window': 'Rainy Window',
+      'neon-alley': 'Neon Alley'
     };
-    const WALLPAPER_SCENE_CLASSES = {
-      city: '.wallpaper-city-scene',
-      mountains: '.wallpaper-mountain-scene',
-      forest: '.wallpaper-forest-scene',
-      ocean: '.wallpaper-ocean-scene',
-      stars: '.wallpaper-star-scene'
-    };
-
-    let wallpaperPreviewsRequested = false;
-    function loadWallpaperPreviews() {
-      if (wallpaperPreviewsRequested) return;
-      const previews = document.querySelectorAll('.wallpaper-swatch-photo[data-preview-src]');
-      if (!previews.length) return;
-      wallpaperPreviewsRequested = true;
-      previews.forEach(image => {
-        image.addEventListener('load', () => image.classList.add('is-loaded'), { once: true });
-        image.addEventListener('error', () => image.classList.add('is-error'), { once: true });
-        image.src = image.dataset.previewSrc;
-        image.removeAttribute('data-preview-src');
-        if (image.complete && image.naturalWidth > 0) image.classList.add('is-loaded');
-      });
-    }
 
     function applyWallpaper(name, save = true) {
-      const selected = WALLPAPER_PRESETS.includes(name) ? name : 'ambient';
+      const selected = WALLPAPER_PRESETS.includes(name) ? name : 'rain-city';
       document.body.dataset.wallpaper = selected;
-
-      // Only fetch the selected full-size photo. The CSS scene remains as a
-      // graceful fallback when the image host is unavailable or offline.
-      document.querySelectorAll('.wallpaper-scene').forEach(scene => {
-        scene.style.removeProperty('background-image');
-        scene.style.removeProperty('background-size');
-        scene.style.removeProperty('background-position');
-        scene.style.removeProperty('background-repeat');
-      });
-      const imageUrl = WALLPAPER_IMAGE_URLS[selected];
-      const sceneSelector = WALLPAPER_SCENE_CLASSES[selected];
-      if (imageUrl && sceneSelector) {
-        const scene = document.querySelector(sceneSelector);
-        if (scene) {
-          scene.style.backgroundImage = `linear-gradient(180deg, rgba(5,9,18,.20) 0%, rgba(5,9,18,.34) 48%, rgba(5,9,18,.68) 100%), url("${imageUrl}")`;
-          scene.style.backgroundSize = 'cover, cover';
-          scene.style.backgroundPosition = 'center, center';
-          scene.style.backgroundRepeat = 'no-repeat, no-repeat';
-        }
-      }
-
       document.querySelectorAll('.wallpaper-preset').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.wallpaper === selected));
       });
       if (save) {
         try { localStorage.setItem('nu_tab_wallpaper', selected); } catch (error) {}
       }
+      if (window.pixelWorld) window.pixelWorld.setScene(selected);
     }
 
+    // A small, deliberately low-resolution canvas gives the entire scene a
+    // consistent pixel-art grid. All scenery is drawn locally; no remote GIFs
+    // or large wallpaper downloads are required.
+    function createPixelWorld() {
+      const canvas = document.getElementById('pixel-world');
+      if (!canvas) return null;
+      const ctx = canvas.getContext('2d', { alpha: false });
+      if (!ctx) return null;
+
+      const palettes = {
+        'rain-city': {
+          sky:['#080f20','#111b31','#17263b'], far:'#17243a', mid:'#101c2d',
+          near:'#091321', window:'#79c8d8', glow:'#e45f9a', neon:'#55dce2',
+          road:'#070d17', reflection:'#2c9cae', moon:'#b8d5df'
+        },
+        'rain-window': {
+          sky:['#101326','#20233b','#27374a'], far:'#273248', mid:'#172338',
+          near:'#0d1725', window:'#f3bd78', glow:'#e78d9e', neon:'#78b9d2',
+          road:'#0b1420', reflection:'#477d9b', moon:'#d9c5a4'
+        },
+        'neon-alley': {
+          sky:['#090a1c','#17132d','#251b3a'], far:'#25203b', mid:'#17172d',
+          near:'#0b1020', window:'#f3c16f', glow:'#ff4f9a', neon:'#36e1d1',
+          road:'#070a14', reflection:'#b23f9c', moon:'#a4c6e5'
+        }
+      };
+
+      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[];
+      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+      const rand=(seed)=>{let x=Math.sin(seed*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+
+      function resize() {
+        const scale= Math.max(2, Math.min(4, Math.round(Math.max(window.innerWidth,window.innerHeight)/520)));
+        width=Math.max(240,Math.ceil(window.innerWidth/scale));
+        height=Math.max(150,Math.ceil(window.innerHeight/scale));
+        canvas.width=width; canvas.height=height;
+        drops=Array.from({length:Math.round(width*0.23)},(_,i)=>({
+          x:rand(i+11)*width,y:rand(i+91)*height,
+          speed:0.8+rand(i+171)*1.9,length:2+Math.floor(rand(i+251)*5),
+          layer:rand(i+331)
+        }));
+        draw();
+      }
+
+      function rect(x,y,w,h,color) {
+        ctx.fillStyle=color; ctx.fillRect(Math.round(x),Math.round(y),Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
+      }
+
+      function drawSky(p) {
+        const bands=p.sky;
+        for(let y=0;y<height;y+=Math.max(2,Math.floor(height/22))) {
+          const t=y/height, index=Math.min(2,Math.floor(t*3));
+          rect(0,y,width,Math.ceil(height/22)+1,bands[index]);
+        }
+        const moonX=Math.floor(width*.79), moonY=Math.floor(height*.17);
+        rect(moonX,moonY,7,7,p.moon); rect(moonX+2,moonY-2,4,2,p.moon);
+        rect(moonX+5,moonY+2,2,4,p.sky[0]);
+        // Pixel clouds drift slowly across the upper skyline.
+        const cloudOffset=(frame*.12)%(width+70);
+        for(let i=0;i<4;i++){
+          const x=((i*width*.31+cloudOffset)%(width+65))-32;
+          const y=height*(.13+(i%3)*.075);
+          rect(x,y,22,3,'rgba(96,130,163,.12)');
+          rect(x+5,y-2,12,2,'rgba(96,130,163,.10)');
+        }
+      }
+
+      function drawBuildings(p,layer,count,baseY,color,seed) {
+        const step=width/count;
+        for(let i=0;i<count;i++){
+          const x=Math.floor(i*step), w=Math.ceil(step+1);
+          const h=Math.floor(height*(.13+rand(seed+i)*.29)*(layer===0?.72:layer===1?1:1.18));
+          const y=baseY-h;
+          rect(x,y,w,h,color);
+          if(layer>0) rect(x,y,w,1,'rgba(122,164,190,.22)');
+          const cols=Math.max(1,Math.floor(w/5)), rows=Math.max(1,Math.floor(h/7));
+          for(let row=0;row<rows;row++) for(let col=0;col<cols;col++){
+            const lit=rand(seed+i*97+row*17+col*31)>.56;
+            if(lit) rect(x+2+col*5,y+3+row*7,2,3,rand(seed+i+row+col)>.82?p.glow:p.window);
+          }
+          if(rand(seed+i*19)>.55) rect(x+w*.48,y-3,2,3,p.neon);
+        }
+      }
+
+      function drawRain(p) {
+        const enabled=document.getElementById('weatherAmbienceToggle')?.checked!==false;
+        if(!enabled) return;
+        for(const d of drops){
+          const x=d.x+(frame*.18*d.layer), y=(d.y+frame*d.speed)%(height+12);
+          rect(x-(d.layer*1.2),y,1,d.length,d.layer>.65?'rgba(174,224,240,.55)':'rgba(107,167,198,.36)');
+        }
+      }
+
+      function drawRoad(p) {
+        const horizon=Math.floor(height*.73);
+        rect(0,horizon,width,height-horizon,p.road);
+        for(let i=0;i<width;i+=Math.max(5,Math.floor(width/70))){
+          const wave=Math.floor((frame*.45+i*1.7)%13);
+          const alpha=rand(i+Math.floor(frame/7));
+          if(alpha>.42) rect(i,horizon+wave,width/80+1,1,p.reflection);
+        }
+        // Broken neon reflections stretch down the wet street.
+        for(let i=0;i<16;i++){
+          const x=Math.floor(rand(i+40)*width);
+          const y=horizon+Math.floor(rand(i+90)*(height-horizon));
+          const len=2+Math.floor(rand(i+130)*Math.max(3,width*.045));
+          rect(x,y,len,1,i%3===0?p.glow:'rgba(63,180,196,.45)');
+        }
+        // Small animated puddle ripples.
+        for(let i=0;i<7;i++){
+          const x=Math.floor(rand(i+frame*.04)*width);
+          const y=horizon+Math.floor(rand(i+180)*(height-horizon));
+          const radius=1+Math.floor((frame+i*11)%8/3);
+          rect(x-radius,y,radius*2+1,1,'rgba(112,205,220,.35)');
+        }
+      }
+
+      function drawWindowScene(p) {
+        const horizon=Math.floor(height*.73);
+        // Warm interior framing around the rainy city view.
+        rect(0,0,5,height,'#171523'); rect(width-5,0,5,height,'#171523');
+        rect(0,0,width,5,'#171523'); rect(0,height-8,width,8,'#211c28');
+        rect(Math.floor(width*.5)-2,5,4,horizon-5,'#242337');
+        rect(5,Math.floor(horizon*.54),width-10,4,'#242337');
+        rect(7,horizon+5,width-14,2,'#7a5260');
+        rect(8,height-17,width-16,8,'#372637');
+        // Soft warm lamp in the room, kept pixelated.
+        rect(Math.floor(width*.08),Math.floor(height*.22),4,17,'#d99b64');
+        rect(Math.floor(width*.05),Math.floor(height*.21),10,2,'#eac18a');
+      }
+
+      function drawAlley(p) {
+        const horizon=Math.floor(height*.7);
+        rect(0,horizon,width,height-horizon,p.road);
+        // Perspective walls form a narrow, deep alley.
+        for(let y=0;y<horizon;y+=Math.max(3,Math.floor(height/28))){
+          const t=y/horizon;
+          const inset=Math.floor((1-t)*width*.22);
+          rect(0,y,inset,Math.ceil(height/28)+1,'#10172a');
+          rect(width-inset,y,inset,Math.ceil(height/28)+1,'#111329');
+        }
+        const signs=[
+          {x:.07,y:.31,w:.12,h:.055,c:p.glow},
+          {x:.78,y:.23,w:.13,h:.05,c:p.neon},
+          {x:.12,y:.49,w:.1,h:.04,c:p.neon},
+          {x:.8,y:.43,w:.1,h:.04,c:p.glow}
+        ];
+        signs.forEach((a,i)=>{
+          const x=width*a.x,y=height*a.y,w=width*a.w,h=height*a.h;
+          rect(x-2,y-2,w+4,h+4,'#11101e'); rect(x,y,w,h,a.c);
+          rect(x+2,y+2,Math.max(1,w-4),Math.max(1,h-4),i%2?'#9bf1e8':'#ffb4d0');
+        });
+        rect(width*.46,horizon-2,width*.08,2,p.neon);
+      }
+
+      function draw() {
+        const p=palettes[scene]||palettes['rain-city'];
+        ctx.clearRect(0,0,width,height);
+        drawSky(p);
+        drawBuildings(p,0,18,Math.floor(height*.73),p.far,11);
+        drawBuildings(p,1,13,Math.floor(height*.78),p.mid,71);
+        drawBuildings(p,2,9,Math.floor(height*.82),p.near,131);
+        if(scene==='rain-window') drawWindowScene(p);
+        if(scene==='neon-alley') drawAlley(p);
+        drawRoad(p);
+        drawRain(p);
+        // Thin scanline texture, subtle enough not to obscure dashboard text.
+        for(let y=0;y<height;y+=4) rect(0,y,width,1,'rgba(0,0,0,.10)');
+      }
+
+      function tick(now) {
+        if(document.hidden) { raf=0; return; }
+        if(now-lastFrame>=33) { frame++; draw(); lastFrame=now; }
+        raf=requestAnimationFrame(tick);
+      }
+      function start() {
+        if(reducedMotion.matches||document.hidden||raf) return;
+        raf=requestAnimationFrame(tick);
+      }
+      function stop() { if(raf) cancelAnimationFrame(raf); raf=0; }
+      function setScene(next) { scene=palettes[next]?next:'rain-city'; draw(); }
+      window.addEventListener('resize',resize,{passive:true});
+      document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); else start(); });
+      reducedMotion.addEventListener?.('change',()=>{ stop(); draw(); start(); });
+      resize(); start();
+      return {setScene,draw};
+    }
+
+    window.pixelWorld = createPixelWorld();
     // ---------- THEME ENGINE ----------
     function applyTheme() {
       const h = parseInt(document.getElementById('hue-slider').value);
@@ -3003,6 +2879,9 @@
       const effectiveSaturation = Math.min(s, 100);
       const saturationBoost = Math.max(1, s / 100);
       const contrastBoost = c / 100;
+      root.style.setProperty('--pixel-hue', `${h}deg`);
+      root.style.setProperty('--pixel-saturation', (s / 100).toFixed(2));
+      root.style.setProperty('--pixel-contrast', (c / 100).toFixed(2));
 
       // Theme accents and shortcut-tile lighting share the same fine-tune controls.
       root.style.setProperty('--theme-h', h);
@@ -3097,7 +2976,7 @@
       applyTheme();
       applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false, false);
       document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
-      applyWallpaper(localStorage.getItem('nu_tab_wallpaper') || 'ambient', false);
+      applyWallpaper(localStorage.getItem('nu_tab_wallpaper') || 'rain-city', false);
 
       applyConfig();
       populateSettingsModal();
@@ -4073,7 +3952,7 @@
         const themeControls = document.getElementById('theme-controls');
         themeControls.classList.toggle('active');
         document.getElementById('theme-btn').classList.toggle('active');
-        if (themeControls.classList.contains('active')) loadWallpaperPreviews();
+
       });
 
       document.getElementById('hue-slider').addEventListener('input', applyTheme);
