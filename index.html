@@ -336,7 +336,7 @@
       padding: 1.1rem 1.2rem 0.8rem;
       border: 1px solid var(--theme-hover-border);
       border-radius: 18px;
-      background: rgba(15, 18, 30, 0.96);
+      background: var(--forecast-panel-bg, rgba(15, 18, 30, 0.96));
       -webkit-backdrop-filter: blur(22px);
       backdrop-filter: blur(22px);
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.58), 0 0 28px var(--theme-hover-glow), inset 0 1px rgba(255,255,255,0.06);
@@ -392,9 +392,9 @@
       align-items: center;
       gap: 0.48rem;
       padding: 0.8rem 0.35rem;
-      border: 1px solid rgba(255,255,255,0.055);
+      border: 1px solid var(--forecast-card-border, rgba(255,255,255,0.055));
       border-radius: 12px;
-      background: rgba(255,255,255,0.035);
+      background: var(--forecast-card-bg, rgba(255,255,255,0.035));
     }
 
     .forecast-day:first-child {
@@ -3001,7 +3001,9 @@
       // Keep CSS HSL saturation within its valid 0–100% range. Values above
       // 100% add a separate visual boost to interactive lighting.
       const effectiveSaturation = Math.min(s, 100);
-      const saturationBoost = Math.max(1, s / 100);
+      // 100 is the natural HSL limit; above it, progressively amplify the rendered
+      // highlight so 150–200 remains visibly more vivid without invalid CSS colours.
+      const saturationBoost = s <= 100 ? 1 : 1 + Math.pow((s - 100) / 100, 1.25) * 2.25;
       const contrastBoost = c / 100;
 
       // Theme accents and shortcut-tile lighting share the same fine-tune controls.
@@ -3014,6 +3016,11 @@
       root.style.setProperty('--theme-hover-bg', `hsla(${h}, ${effectiveSaturation}%, 65%, 0.17)`);
       root.style.setProperty('--theme-hover-border', `hsla(${h}, ${effectiveSaturation}%, 78%, 0.62)`);
       root.style.setProperty('--theme-hover-glow', `hsla(${h}, ${effectiveSaturation}%, 70%, 0.24)`);
+      // Keep the local five-day forecast in the same live theme family while
+      // retaining a dark, readable glass surface in every palette.
+      root.style.setProperty('--forecast-panel-bg', `linear-gradient(145deg, hsla(${h}, ${effectiveSaturation}%, 20%, 0.97), hsla(${h}, ${effectiveSaturation}%, 9%, 0.98))`);
+      root.style.setProperty('--forecast-card-bg', `hsla(${h}, ${effectiveSaturation}%, 62%, 0.075)`);
+      root.style.setProperty('--forecast-card-border', `hsla(${h}, ${effectiveSaturation}%, 76%, 0.16)`);
       root.style.setProperty('--orb-1', `hsl(${h - 20}, ${effectiveSaturation}%, 35%)`);
 
       // Shortcut highlights follow Hue, Saturation, and Contrast in real time.
@@ -3023,6 +3030,7 @@
       root.style.setProperty('--tile-highlight-glow', `hsla(${h}, ${effectiveSaturation}%, 62%, ${Math.min(0.5, 0.2 + (contrastBoost - 0.5) * 0.2)})`);
       root.style.setProperty('--tile-highlight-saturation-boost', saturationBoost.toFixed(2));
       root.style.setProperty('--tile-highlight-contrast', contrastBoost.toFixed(2));
+      root.style.setProperty('--tile-highlight-strength', Math.min(1, 0.55 + (s / 200) * 0.45).toFixed(2));
 
       // Background and cards stay strictly dark (do not change hue)
       const bgLight = Math.max(2, Math.min(10, 4 + (c - 100) * 0.05));
