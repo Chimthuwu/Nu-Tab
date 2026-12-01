@@ -2169,6 +2169,25 @@
       .wallpaper-swatch { flex-basis:34px; width:34px; height:28px; }
     }
 
+    .world-clock-manage { display:block; margin:.55rem auto .9rem; padding:.42rem .85rem; color:var(--text-muted); background:rgba(18,24,39,.48); border:1px solid var(--card-border); border-radius:999px; font:600 .68rem/1.2 inherit; letter-spacing:.04em; cursor:pointer; transition:color .2s,border-color .2s,background .2s,box-shadow .2s; }
+    .world-clock-manage:hover { color:var(--accent-soft); border-color:var(--theme-hover-border); background:var(--theme-hover-bg); box-shadow:0 0 16px var(--theme-hover-glow); }
+    .settings-help,.world-clock-help { display:block; color:var(--text-muted); font-size:.78rem; line-height:1.5; margin:-.25rem 0 .8rem; }
+    .world-clock-settings-list { display:grid; gap:.45rem; margin:.7rem 0 1rem; }
+    .world-clock-setting-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.55rem; padding:.55rem .65rem; border:1px solid var(--card-border); border-radius:10px; background:rgba(255,255,255,.025); }
+    .world-clock-setting-name { min-width:0; display:flex; flex-direction:column; gap:.12rem; }
+    .world-clock-setting-name strong { color:var(--text-primary); font-size:.82rem; overflow-wrap:anywhere; }
+    .world-clock-setting-name small { color:var(--text-muted); font-size:.68rem; overflow-wrap:anywhere; }
+    .world-clock-setting-actions { display:flex; gap:.28rem; align-items:center; }
+    .world-clock-setting-actions button { min-width:30px; height:30px; padding:0 .45rem; border-radius:7px; border:1px solid var(--card-border); color:var(--text-secondary); background:rgba(255,255,255,.04); cursor:pointer; }
+    .world-clock-setting-actions button:hover { color:var(--accent-soft); border-color:var(--theme-hover-border); }
+    .world-clock-setting-actions button:disabled { opacity:.28; cursor:not-allowed; }
+    .world-clock-setting-actions .remove-clock:hover { color:#ff8d9d; border-color:rgba(255,110,130,.5); }
+    .world-clock-add-grid { display:grid; grid-template-columns:1fr 1fr auto; gap:.55rem; align-items:end; }
+    .world-clock-add-grid label { display:flex; flex-direction:column; gap:.3rem; color:var(--text-muted); font-size:.72rem; }
+    .world-clock-add-grid input { min-width:0; width:100%; padding:.65rem .7rem; border-radius:9px; color:var(--text-primary); background:rgba(5,9,18,.55); border:1px solid var(--card-border); font:inherit; font-size:.8rem; }
+    .world-clock-add-grid input:focus { outline:2px solid var(--accent-soft); outline-offset:1px; }
+    .world-clock-add-grid button { white-space:nowrap; }
+    @media(max-width:650px) { .world-clock-add-grid { grid-template-columns:1fr; } .world-clock-add-grid button { width:100%; } }
   </style>
 </head>
 <body>
@@ -2178,28 +2197,7 @@
       <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-2-far.png" alt="" />
       <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-2-far.png" alt="" />
     </div>
-    <div class="pixel-parallax pixel-parallax-middle">
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
-    </div>
-    <div class="pixel-parallax pixel-parallax-near">
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
-    </div>
-    <canvas id="pixel-world"></canvas>
-    <div class="pixel-city-vignette"></div>
-  </div>
-    <div class="pixel-parallax pixel-parallax-middle" data-speed="0.5">
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
-    </div>
-    <div class="pixel-parallax pixel-parallax-near" data-speed="1">
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
-      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
-    </div>
-    <canvas id="pixel-world"></canvas>
-    <div class="pixel-city-vignette"></div>
-  </div>
+
 
   <!-- SVG SPRITES -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
@@ -2325,6 +2323,19 @@
           </div>
         </div>
 
+        <div class="settings-group world-clock-settings">
+          <h3>World clocks</h3>
+          <p class="settings-help">Choose the cities and time zones shown above your dashboard. Move them into your preferred order or remove the ones you don't need.</p>
+          <div id="worldClockSettingsList" class="world-clock-settings-list"></div>
+          <div class="world-clock-add-grid">
+            <label>City / display name<input id="newWorldClockCity" type="text" placeholder="e.g. Singapore"></label>
+            <label>Time zone (IANA)<input id="newWorldClockZone" type="text" list="worldTimeZoneOptions" placeholder="e.g. Asia/Singapore" autocomplete="off"></label>
+            <datalist id="worldTimeZoneOptions"></datalist>
+            <button type="button" class="cancel-btn" id="addWorldClockBtn">＋ Add clock</button>
+          </div>
+          <small class="world-clock-help">Use an IANA time zone such as Europe/Paris, America/New_York or Australia/Perth. Daylight-saving changes are handled automatically.</small>
+        </div>
+
         <div class="settings-group">
           <h3>Customize Shortcuts</h3>
           <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Change the name and URL for any button on your dashboard.</p>
@@ -2377,6 +2388,7 @@
 
     <!-- WORLD CLOCKS -->
     <div class="world-clocks" id="worldClocks" aria-label="World clocks"></div>
+    <button type="button" class="world-clock-manage" id="manageWorldClocksBtn">⚙ Customize world clocks</button>
 
     <!-- SEARCH ROW -->
     <div class="search-row">
@@ -2658,6 +2670,25 @@
       { label: "New Orleans", city: "New Orleans", zone: "America/Chicago" },
       { label: "Stockholm", city: "Stockholm", zone: "Europe/Stockholm" }
     ];
+
+    const WORLD_CLOCKS_STORAGE_KEY = 'nu_tab_world_clocks_custom_v1';
+    function isValidTimeZone(zone) {
+      try { new Intl.DateTimeFormat('en', { timeZone: zone }); return true; } catch (error) { return false; }
+    }
+    function loadWorldClockSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WORLD_CLOCKS_STORAGE_KEY));
+        if (Array.isArray(saved)) {
+          const valid = saved.filter(clock => clock && typeof clock.label === 'string' && clock.label.trim() && typeof clock.city === 'string' && clock.city.trim() && typeof clock.zone === 'string' && isValidTimeZone(clock.zone)).slice(0,16);
+          if (valid.length) return valid.map(clock => ({...clock}));
+        }
+      } catch (error) {}
+      return DEFAULT_WORLD_CLOCKS.map(clock => ({...clock}));
+    }
+    let activeWorldClocks = loadWorldClockSettings();
+    function saveWorldClockSettings() {
+      try { localStorage.setItem(WORLD_CLOCKS_STORAGE_KEY, JSON.stringify(activeWorldClocks)); } catch (error) {}
+    }
 
     // Load saved settings safely. Saved values are layered over the defaults, so
     // damaged data can't break the page and new default tiles appear automatically.
@@ -3080,10 +3111,50 @@
       updateWeather();
     }
 
+    function populateWorldClockSettings() {
+      const list=document.getElementById('worldClockSettingsList'); if(!list)return;
+      list.replaceChildren();
+      activeWorldClocks.forEach((clock,index)=>{
+        const row=document.createElement('div');row.className='world-clock-setting-row';
+        const details=document.createElement('div');details.className='world-clock-setting-name';
+        const name=document.createElement('strong');name.textContent=clock.label;
+        const zone=document.createElement('small');zone.textContent=clock.zone;
+        details.append(name,zone);
+        const actions=document.createElement('div');actions.className='world-clock-setting-actions';
+        const make=(label,title,disabled,handler,extra='')=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.disabled=disabled;b.setAttribute('aria-label',title);if(extra)b.className=extra;b.addEventListener('click',handler);return b;};
+        actions.append(
+          make('↑','Move up',index===0,()=>moveWorldClock(index,-1)),
+          make('↓','Move down',index===activeWorldClocks.length-1,()=>moveWorldClock(index,1)),
+          make('×','Remove clock',false,()=>removeWorldClock(index),'remove-clock')
+        );
+        row.append(details,actions);list.append(row);
+      });
+      const datalist=document.getElementById('worldTimeZoneOptions');
+      if(datalist&&!datalist.childElementCount&&typeof Intl.supportedValuesOf==='function') {
+        Intl.supportedValuesOf('timeZone').forEach(zone=>{const option=document.createElement('option');option.value=zone;datalist.append(option);});
+      }
+    }
+    function moveWorldClock(index,direction) {
+      const target=index+direction;if(target<0||target>=activeWorldClocks.length)return;
+      [activeWorldClocks[index],activeWorldClocks[target]]=[activeWorldClocks[target],activeWorldClocks[index]];
+      populateWorldClockSettings();
+    }
+    function removeWorldClock(index) { activeWorldClocks.splice(index,1);populateWorldClockSettings(); }
+    function addWorldClock() {
+      const cityInput=document.getElementById('newWorldClockCity'),zoneInput=document.getElementById('newWorldClockZone');
+      const city=cityInput.value.trim(),zone=zoneInput.value.trim();if(!city||!zone)return;
+      if(!isValidTimeZone(zone)){zoneInput.setCustomValidity('Enter a valid IANA time zone, such as Asia/Singapore.');zoneInput.reportValidity();return;}
+      zoneInput.setCustomValidity('');
+      if(activeWorldClocks.some(clock=>clock.zone===zone)){zoneInput.setCustomValidity('That time zone is already on your clock list.');zoneInput.reportValidity();return;}
+      if(activeWorldClocks.length>=16){zoneInput.setCustomValidity('You can add up to 16 world clocks.');zoneInput.reportValidity();return;}
+      activeWorldClocks.push({label:city,city,zone});cityInput.value='';zoneInput.value='';populateWorldClockSettings();
+    }
+
     function populateSettingsModal() {
       document.getElementById('set-city').value = currentConfig.location.city;
       document.getElementById('temperature-unit').value = currentConfig.preferences?.temperatureUnit || "celsius";
       document.getElementById('clock-format').value = currentConfig.preferences?.clockFormat || "24";
+      populateWorldClockSettings();
       const container = document.getElementById('shortcut-grid-container');
       
       const headers = container.querySelectorAll('.shortcut-grid-header');
@@ -3166,7 +3237,7 @@
       const container = document.getElementById('worldClocks');
       if (!container) return;
       const fragment = document.createDocumentFragment();
-      for (const clock of DEFAULT_WORLD_CLOCKS) {
+      for (const clock of activeWorldClocks) {
         const el = document.createElement('div');
         el.className = 'world-clock';
         el.tabIndex = 0;
@@ -3553,11 +3624,13 @@
     let firstFocusableElement, lastFocusableElement;
 
     let pendingLocation = null;  // detected, but not saved yet
-    let settingsSession = 0;     // lets late results from a closed window be ignored
+    let settingsSession = 0;
+    let worldClockDraft = null;     // lets late results from a closed window be ignored
 
     function openSettings() {
       settingsSession++;
       pendingLocation = null;
+      worldClockDraft = activeWorldClocks.map(clock=>({...clock}));
       populateSettingsModal();
       const saveBtn = document.getElementById('saveSettingsBtn');
       saveBtn.textContent = 'Save & Apply';
@@ -3574,6 +3647,8 @@
     function closeSettings() {
       settingsSession++;
       pendingLocation = null;
+      if(worldClockDraft) activeWorldClocks=worldClockDraft;
+      worldClockDraft=null;
       modal.classList.remove('active');
       document.removeEventListener('keydown', trapFocus);
     }
@@ -3672,6 +3747,11 @@
       }
 
       if (newLocation) currentConfig.location = newLocation;
+      activeWorldClocks=activeWorldClocks.map(clock=>({...clock}));
+      saveWorldClockSettings();
+      renderWorldClocks();
+      updateWorldClocks();
+      worldClockDraft=null;
       currentConfig.preferences = {
         temperatureUnit: document.getElementById('temperature-unit').value,
         clockFormat: document.getElementById('clock-format').value
@@ -4000,6 +4080,10 @@
       document.getElementById('cancelSettingsBtn').addEventListener('click', closeSettings);
       document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
       document.getElementById('detectLocationBtn').addEventListener('click', detectLocation);
+      document.getElementById('manageWorldClocksBtn').addEventListener('click', openSettings);
+      document.getElementById('addWorldClockBtn').addEventListener('click', addWorldClock);
+      document.getElementById('newWorldClockZone').addEventListener('input',event=>event.target.setCustomValidity(''));
+      document.getElementById('newWorldClockZone').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addWorldClock();}});
       
       // Theme Controls
       document.getElementById('theme-btn').addEventListener('click', (e) => {
