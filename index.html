@@ -2211,6 +2211,77 @@
     .custom-site-dialog-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:20px; }
     .custom-site-dialog-actions button { padding:9px 14px; border:1px solid var(--card-border); border-radius:9px; color:var(--text-primary); background:rgba(255,255,255,.07); cursor:pointer; font:inherit; }
     .custom-site-dialog-actions button[type="submit"] { background:var(--theme-hover-bg); border-color:var(--theme-hover-border); }
+
+    /* Custom shortcuts: identical grid tracks for saved and empty slots. */
+    .general-group .tile-grid { grid-auto-rows:minmax(0,1fr); align-content:stretch; align-items:stretch; }
+    .custom-site-slot { display:flex; align-self:stretch; min-width:0; min-height:0; height:auto; }
+    .custom-site-slot > .tile { flex:1 1 auto; width:100%; height:auto; min-width:0; min-height:0; }
+    .custom-site-add {
+      appearance:none; -webkit-appearance:none; font:inherit;
+      position:relative; isolation:isolate; overflow:hidden;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:clamp(7px,1vmin,12px); padding:1.5vmin .6vmin;
+      border:1px dashed rgba(151,190,207,.28);
+      border-radius:1.5vmin;
+      color:var(--text-muted);
+      background:linear-gradient(145deg,rgba(25,37,53,.42),rgba(12,19,31,.24));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+      cursor:pointer; transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease,color .24s ease;
+    }
+    .custom-site-add::before {
+      content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0;
+      background:radial-gradient(ellipse at 50% 38%,var(--theme-hover-glow),transparent 68%),linear-gradient(145deg,rgba(255,255,255,.055),transparent 60%);
+      transition:opacity .24s ease;
+    }
+    .custom-site-add:hover {
+      transform:translateY(-.35vmin);
+      color:var(--text-primary);
+      border-style:solid; border-color:var(--theme-hover-border);
+      background:linear-gradient(145deg,rgba(31,49,65,.72),rgba(15,26,39,.72));
+      box-shadow:0 12px 28px -18px rgba(0,0,0,.9),0 0 0 1px var(--theme-hover-glow) inset,0 0 22px var(--theme-hover-glow);
+    }
+    .custom-site-add:hover::before,.custom-site-add:focus-visible::before { opacity:1; }
+    .custom-site-add:focus-visible { outline:2px solid var(--accent-soft); outline-offset:3px; }
+    .custom-site-plus {
+      display:grid; place-items:center; flex:0 0 auto;
+      width:clamp(42px,6.4vmin,66px); height:clamp(42px,6.4vmin,66px);
+      min-width:0; min-height:0; border-radius:1.35vmin;
+      border:1px solid rgba(155,207,218,.2);
+      background:linear-gradient(145deg,rgba(75,139,157,.2),rgba(35,67,85,.16));
+      color:var(--accent-soft); font-size:clamp(1.5rem,2.8vmin,2.2rem);
+      line-height:1; font-weight:300;
+      box-shadow:0 8px 18px -12px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1);
+      transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease;
+    }
+    .custom-site-add:hover .custom-site-plus {
+      transform:translateY(-2px) scale(1.045);
+      border-color:var(--theme-hover-border);
+      background:var(--theme-hover-bg);
+      box-shadow:0 0 20px var(--theme-hover-glow),inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .custom-site-add-copy { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; }
+    .custom-site-add-copy strong { font-size:clamp(.68rem,1.25vmin,.86rem); font-weight:650; letter-spacing:.015em; color:inherit; }
+    .custom-site-add-copy small { font-size:clamp(.56rem,.95vmin,.68rem); font-weight:450; color:var(--text-muted); opacity:.78; }
+    .custom-site-add:hover .custom-site-add-copy small { color:var(--text-primary); opacity:.72; }
+    .custom-site-remove { opacity:.0; transform:scale(.88); transition:opacity .18s ease,transform .18s ease; }
+    .custom-site-slot:hover .custom-site-remove,.custom-site-slot:focus-within .custom-site-remove { opacity:1; transform:scale(1); }
+    .custom-site-dialog {
+      max-height:min(88dvh,620px); overflow:auto;
+      border-color:rgba(175,205,230,.2);
+      background:linear-gradient(155deg,rgba(21,29,46,.985),rgba(9,14,25,.99));
+      box-shadow:0 30px 90px rgba(0,0,0,.68),0 1px 0 rgba(255,255,255,.07) inset;
+      backdrop-filter:blur(24px);
+    }
+    .custom-site-dialog h2 { font-size:1.22rem; letter-spacing:-.025em; }
+    .custom-site-dialog p { line-height:1.55; }
+    .custom-site-dialog label { margin-top:16px; font-weight:600; letter-spacing:.025em; }
+    .custom-site-dialog input { min-height:44px; transition:border-color .18s ease,background .18s ease,box-shadow .18s ease; }
+    .custom-site-dialog input:focus { outline:none; border-color:var(--theme-hover-border); background:rgba(255,255,255,.075); box-shadow:0 0 0 3px var(--theme-hover-glow); }
+    .custom-site-dialog-actions button { min-height:40px; padding:9px 16px; transition:transform .18s ease,background .18s ease,border-color .18s ease; }
+    .custom-site-dialog-actions button:hover { transform:translateY(-1px); border-color:var(--theme-hover-border); }
+    .custom-site-dialog-actions button[type="submit"] { color:var(--text-primary); background:var(--theme-hover-bg); box-shadow:0 5px 18px -12px var(--theme-hover-glow),inset 0 1px 0 rgba(255,255,255,.1); }
+    @media (hover:none) { .custom-site-remove { opacity:1; transform:none; } }
+    @media (max-width:520px) { .custom-site-add-copy small { display:none; } }
   </style>
 </head>
 <body>
@@ -2510,13 +2581,13 @@
             <div class="custom-site-slot" data-custom-site-slot="railscope">
               <button class="tile custom-site-add" type="button" data-add-custom-site="railscope" aria-label="Add your own website to this slot">
                 <span class="custom-site-plus" aria-hidden="true">+</span>
-                <span>Add website</span>
+                <span class="custom-site-add-copy"><strong>Add website</strong><small>Your shortcut</small></span>
               </button>
             </div>
             <div class="custom-site-slot" data-custom-site-slot="psydechat">
               <button class="tile custom-site-add" type="button" data-add-custom-site="psydechat" aria-label="Add your own website to this slot">
                 <span class="custom-site-plus" aria-hidden="true">+</span>
-                <span>Add website</span>
+                <span class="custom-site-add-copy"><strong>Add website</strong><small>Your shortcut</small></span>
               </button>
             </div>
           </div>
@@ -3259,8 +3330,11 @@
           const add = document.createElement('button'); add.type = 'button'; add.className = 'tile custom-site-add';
           add.setAttribute('aria-label', 'Add your own website to this slot');
           const plus = document.createElement('span'); plus.className = 'custom-site-plus'; plus.setAttribute('aria-hidden','true'); plus.textContent = '+';
-          const label = document.createElement('span'); label.textContent = 'Add website';
-          add.append(plus,label); add.addEventListener('click', () => openCustomSiteDialog(key)); slot.append(add);
+          const copy = document.createElement('span'); copy.className = 'custom-site-add-copy';
+          const label = document.createElement('strong'); label.textContent = 'Add website';
+          const hint = document.createElement('small'); hint.textContent = 'Your shortcut';
+          copy.append(label,hint);
+          add.append(plus,copy); add.addEventListener('click', () => openCustomSiteDialog(key)); slot.append(add);
         }
       });
     }
