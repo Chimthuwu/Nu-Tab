@@ -2008,6 +2008,7 @@
       user-select:none; -webkit-user-drag:none;
     }
     .pixel-parallax-far { animation:cityDriftFar 180s linear infinite; opacity:.82; }
+    body.wallpaper-paused .pixel-parallax { animation-play-state:paused !important; }
     .pixel-parallax-middle { animation:cityDriftMiddle 105s linear infinite; }
     .pixel-parallax-near { animation:cityDriftNear 72s linear infinite; }
     @keyframes cityDriftFar { from{transform:translateX(0)} to{transform:translateX(-50%)} }
@@ -2236,7 +2237,7 @@
         <button type="button" class="wallpaper-preset" data-wallpaper="rain-window" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-window"></i><span><b>Blue Hour</b><small>Cool, hazy city atmosphere</small></span></button>
         <button type="button" class="wallpaper-preset" data-wallpaper="neon-alley" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-alley"></i><span><b>Neon District</b><small>Vivid lights across the skyline</small></span></button>
       </div>
-      <div class="wallpaper-credit">Layered CC0 pixel art with drifting depth, rain and flickering city lights.</div>
+      <div class="wallpaper-credit">Layered pixel-art skyline with drifting depth, pixel rain and occasional lightning.</div>
       <label class="weather-ambience-toggle">
         <input type="checkbox" id="weatherAmbienceToggle" checked>
         <i class="toggle-track"></i>
@@ -2743,7 +2744,7 @@
       const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return null;
 
-      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[],lights=[];
+      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[];
       let nextLightning=520,lightningUntil=0;
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
       const weatherEnabled=()=>document.getElementById('weatherAmbienceToggle')?.checked!==false;
@@ -2758,11 +2759,6 @@
           x:Math.random()*width,y:Math.random()*height,
           speed:1.2+Math.random()*3.2,length:4+Math.random()*9,
           alpha:.18+Math.random()*.42,drift:.2+Math.random()*.9
-        }));
-        lights=Array.from({length:Math.max(18,Math.round(width/13))},()=>({
-          x:Math.random()*width,y:height*(.35+Math.random()*.32),
-          phase:Math.random()*Math.PI*2,rate:.025+Math.random()*.08,
-          size:Math.random()>.7?2:1,alpha:.12+Math.random()*.28
         }));
         draw();
       }
@@ -2780,15 +2776,6 @@
           if (y>height*.72 && y<height*.94 && frame%5===0) {
             ctx.fillStyle='rgba(114,218,231,.3)';
             ctx.fillRect(x-1,y+drop.length,3,1);
-          }
-        }
-
-        // A few windows breathe and flicker independently, rather than pulsing as one overlay.
-        for (const light of lights) {
-          const pulse=.5+.5*Math.sin(frame*light.rate+light.phase);
-          if (pulse>.84) {
-            ctx.fillStyle=`rgba(255,211,139,${light.alpha*pulse})`;
-            ctx.fillRect(Math.round(light.x),Math.round(light.y),light.size,light.size);
           }
         }
 
@@ -2818,7 +2805,10 @@
         draw();
       }
       window.addEventListener('resize',resize,{passive:true});
-      document.addEventListener('visibilitychange',()=>{ if(document.hidden) stop(); else start(); });
+      document.addEventListener('visibilitychange',()=>{
+        document.body.classList.toggle('wallpaper-paused',document.hidden);
+        if(document.hidden) stop(); else start();
+      });
       reducedMotion.addEventListener?.('change',()=>{ stop(); draw(); start(); });
       resize();
       start();
