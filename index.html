@@ -2033,9 +2033,17 @@
     body[data-wallpaper="ocean"] .wallpaper-ocean-scene,
     body[data-wallpaper="stars"] .wallpaper-star-scene {
       opacity: 1;
-      /* The existing pointer drift now gives photographic scenes gentle depth,
-         while the overscan keeps the viewport edges covered. */
+      /* Keep the selected photograph moving independently of pointer parallax.
+         Oversized backgrounds let the image itself drift without exposing edges. */
       transform: translate3d(var(--ambient-drift-x, 0px), var(--ambient-drift-y, 0px), 0) scale(1.035);
+      background-size: 112% 112% !important;
+      animation: wallpaperLivingDrift 32s ease-in-out infinite alternate;
+      will-change: background-position, background-size;
+    }
+    @keyframes wallpaperLivingDrift {
+      0% { background-position: 46% 44%, 46% 44%; background-size: 112% 112%; }
+      50% { background-position: 54% 48%, 54% 48%; background-size: 118% 118%; }
+      100% { background-position: 48% 56%, 48% 56%; background-size: 114% 114%; }
     }
     .wallpaper-city-scene {
       background:
@@ -2106,7 +2114,7 @@
       z-index: 2;
       inset: -35% -18% 4%;
       pointer-events: none;
-      opacity: .28;
+      opacity: .48;
       background: repeating-conic-gradient(from 8deg at 48% -8%,
         transparent 0deg 5deg,
         rgba(177,239,255,.16) 6deg 7deg,
@@ -2123,7 +2131,7 @@
       z-index: 3;
       inset: 18% -20% -18%;
       pointer-events: none;
-      opacity: .34;
+      opacity: .52;
       background:
         repeating-radial-gradient(ellipse at 42% 28%, transparent 0 19px, rgba(174,239,245,.17) 20px 22px, transparent 24px 39px),
         repeating-radial-gradient(ellipse at 74% 52%, transparent 0 27px, rgba(113,219,228,.12) 28px 30px, transparent 32px 54px);
@@ -2138,9 +2146,9 @@
       z-index: 4;
       inset: 0;
       pointer-events: none;
-      opacity: .5;
+      opacity: .72;
       background-image:
-        radial-gradient(circle, rgba(222,250,255,.9) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(222,250,255,.95) 0 1px, transparent 2px),
         radial-gradient(circle, rgba(145,226,238,.78) 0 1.4px, transparent 2.4px),
         radial-gradient(circle, rgba(255,255,255,.62) 0 .7px, transparent 1.7px);
       background-size: 137px 181px, 223px 257px, 89px 113px;
@@ -2190,7 +2198,7 @@
       z-index: 3;
       inset: -22%;
       pointer-events: none;
-      opacity: .16;
+      opacity: .34;
       mix-blend-mode: screen;
       background:
         radial-gradient(ellipse at 18% 28%, color-mix(in srgb, var(--accent-soft) 48%, transparent) 0 2%, transparent 29%),
@@ -2200,7 +2208,7 @@
       background-size: 125% 135%, 140% 150%, 115% 125%, 130% 145%;
       filter: blur(15px) saturate(1.25);
       transform: translate3d(-2%, -1%, 0) rotate(-3deg);
-      animation: causticDrift 34s ease-in-out infinite alternate;
+      animation: causticDrift 22s ease-in-out infinite alternate;
       will-change: transform, background-position;
     }
     .ambient-particles {
@@ -2208,15 +2216,15 @@
       z-index: 4;
       inset: -8% 0;
       pointer-events: none;
-      opacity: .34;
+      opacity: .52;
       background-image:
-        radial-gradient(circle, rgba(220,250,255,.78) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(220,250,255,.9) 0 1px, transparent 1.8px),
         radial-gradient(circle, rgba(133,229,226,.72) 0 1.2px, transparent 2px),
         radial-gradient(circle, rgba(255,255,255,.5) 0 .7px, transparent 1.5px);
       background-size: 173px 191px, 257px 233px, 113px 127px;
       background-position: 12px 18px, 79px 104px, 37px 63px;
       mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
-      animation: particleDrift 42s linear infinite;
+      animation: particleDrift 28s linear infinite;
     }
     .ambient-particles::after {
       content: "";
@@ -2244,6 +2252,11 @@
       to { transform: translate3d(1%, -3%, 0); }
     }
     @media (prefers-reduced-motion: reduce) {
+      .wallpaper-scene {
+        animation: none !important;
+        background-size: cover !important;
+        will-change: auto;
+      }
       .ambient-caustics, .ambient-particles, .ambient-particles::after {
         animation: none !important;
         will-change: auto;
