@@ -2184,6 +2184,23 @@
     .world-clock-add-grid input:focus { outline:2px solid var(--accent-soft); outline-offset:1px; }
     .world-clock-add-grid button { white-space:nowrap; }
     @media(max-width:650px) { .world-clock-add-grid { grid-template-columns:1fr; } .world-clock-add-grid button { width:100%; } }
+
+    /* Drag-and-drop dashboard shortcuts */
+    .tile { cursor: grab; }
+    .tile.tile-dragging {
+      opacity: 0.38;
+      transform: scale(0.96);
+      outline: 1px dashed var(--theme-hover-border);
+      cursor: grabbing;
+    }
+    .tile-grid:has(.tile-dragging) .tile:not(.tile-dragging) {
+      transition: transform 160ms ease, opacity 160ms ease, background 0.25s, border-color 0.25s;
+    }
+    .tile-grid .tile:focus-visible {
+      outline: 2px solid var(--theme-hover-border);
+      outline-offset: 3px;
+    }
+
   </style>
 </head>
 <body>
@@ -3058,6 +3075,110 @@
       dashboardFitFrame = requestAnimationFrame(fitDashboardToViewport);
     }
 
+
+    // ---------- DASHBOARD TILE REORDERING ----------
+    // Native drag-and-drop keeps the dashboard lightweight; the saved order is local to this browser.
+    const TILE_ORDER_KEY = 'nu_tab_dashboard_tile_order_v1';
+    let draggedTile = null;
+    let suppressTileClickUntil = 0;
+
+    function readTileOrder() {
+      try {
+        const value = JSON.parse(localStorage.getItem(TILE_ORDER_KEY));
+        return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function saveTileOrder() {
+      const order = {};
+      document.querySelectorAll('.category-group').forEach((group, index) => {
+        const grid = group.querySelector('.tile-grid');
+        if (!grid) return;
+        const key = group.classList.contains('mail-group') ? 'mail' :
+          group.classList.contains('general-group') ? 'general' :
+          group.classList.contains('dev-group') ? 'dev' :
+          group.classList.contains('ai-group') ? 'ai' : 'group-' + index;
+        order[key] = Array.from(grid.querySelectorAll(':scope > .tile')).map(tile => tile.id).filter(Boolean);
+      });
+      try { localStorage.setItem(TILE_ORDER_KEY, JSON.stringify(order)); } catch (error) {}
+    }
+
+    function restoreTileOrder() {
+      const saved = readTileOrder();
+      document.querySelectorAll('.category-group').forEach((group, index) => {
+        const grid = group.querySelector('.tile-grid');
+        if (!grid) return;
+        const key = group.classList.contains('mail-group') ? 'mail' :
+          group.classList.contains('general-group') ? 'general' :
+          group.classList.contains('dev-group') ? 'dev' :
+          group.classList.contains('ai-group') ? 'ai' : 'group-' + index;
+        const ids = saved[key];
+        if (!Array.isArray(ids)) return;
+        const tiles = new Map(Array.from(grid.querySelectorAll(':scope > .tile')).map(tile => [tile.id, tile]));
+        ids.forEach(id => {
+          const tile = tiles.get(id);
+          if (tile) { grid.appendChild(tile); tiles.delete(id); }
+        });
+        // New shortcuts added by future updates remain visible at the end.
+        tiles.forEach(tile => grid.appendChild(tile));
+      });
+    }
+
+    function setupTileReordering() {
+      restoreTileOrder();
+      document.querySelectorAll('.tile-grid').forEach(grid => {
+        grid.addEventListener('dragover', event => {
+          if (!draggedTile) return;
+          event.preventDefault();
+          const target = event.target.closest('.tile');
+          if (!target || target === draggedTile || target.parentElement !== grid) return;
+          const rect = target.getBoundingClientRect();
+          const after = grid === target.parentElement &&
+            (event.clientY > rect.top + rect.height / 2 ||
+             (Math.abs(event.clientY - (rect.top + rect.height / 2)) < rect.height / 2 &&
+              event.clientX > rect.left + rect.width / 2));
+          grid.insertBefore(draggedTile, after ? target.nextSibling : target);
+        });
+        grid.addEventListener('drop', event => {
+          if (!draggedTile) return;
+          event.preventDefault();
+          saveTileOrder();
+          grid.querySelectorAll('.tile').forEach(tile => tile.classList.remove('tile-drop-target'));
+          draggedTile.classList.remove('tile-dragging');
+          draggedTile = null;
+          suppressTileClickUntil = Date.now() + 250;
+        });
+      });
+
+      document.querySelectorAll('.tile').forEach(tile => {
+        tile.draggable = true;
+        tile.setAttribute('title', (tile.getAttribute('title') ? tile.getAttribute('title') + ' · ' : '') + 'Drag to rearrange');
+        tile.addEventListener('dragstart', event => {
+          draggedTile = tile;
+          tile.classList.add('tile-dragging');
+          event.dataTransfer.effectAllowed = 'move';
+          event.dataTransfer.setData('text/plain', tile.id);
+        });
+        tile.addEventListener('dragend', () => {
+          tile.classList.remove('tile-dragging');
+          document.querySelectorAll('.tile-drop-target').forEach(item => item.classList.remove('tile-drop-target'));
+          if (draggedTile === tile) {
+            draggedTile = null;
+            saveTileOrder();
+            suppressTileClickUntil = Date.now() + 250;
+          }
+        });
+        tile.addEventListener('click', event => {
+          if (Date.now() < suppressTileClickUntil) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+      });
+    }
+
     // ---------- INITIALIZATION ----------
     document.addEventListener('DOMContentLoaded', () => {
       // Load Theme
@@ -3081,6 +3202,7 @@
       populateSlashMenu();
       setupEventListeners();
       setupImageFallbacks();
+      setupTileReordering();
 
       // Recalculate on browser zoom, viewport changes and content/font layout changes.
       scheduleDashboardFit();
