@@ -2715,7 +2715,7 @@
         <div class="custom-site-dialog-heading"><span class="custom-site-dialog-eyebrow">PERSONALISE YOUR DASHBOARD</span><h2 id="customSiteDialogTitle">Add a website</h2><p>Pick a popular site or add your own. Your shortcut stays in this browser.</p></div>
         <div class="custom-site-presets" aria-label="Suggested websites">
           <button type="button" class="custom-site-preset" data-site="instagram"><span class="custom-site-brand instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span>Instagram</span><span class="custom-site-preset-arrow">↗</span></button>
-          <button type="button" class="custom-site-preset" data-site="x"><span class="custom-site-brand x-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.6 22H2.4l7.3-8.4L1.9 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg></span><span>X / Twitter</span><span class="custom-site-preset-arrow">↗</span></button>
+          <button type="button" class="custom-site-preset" data-site="x"><span class="custom-site-brand x-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.6 22H2.4l7.3-8.4L1.9 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg></span><span>Twitter</span><span class="custom-site-preset-arrow">↗</span></button>
           <button type="button" class="custom-site-preset" data-site="tiktok"><span class="custom-site-brand tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.5v8.1a5.8 5.8 0 1 1-5-5.7v3.1a2.8 2.8 0 1 0 2 2.7V2h3.1c.2 2.2 1.8 4 4.1 4.3v.9Z"/></svg></span><span>TikTok</span><span class="custom-site-preset-arrow">↗</span></button>
           <button type="button" class="custom-site-preset" data-site="facebook"><span class="custom-site-brand facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.7h2.9l.4-3.4h-3.3V7.7c0-1 .3-1.7 1.7-1.7H17V3a21 21 0 0 0-2.6-.1c-2.6 0-4.4 1.6-4.4 4.5v2.5H7v3.4h3V22h3.5Z"/></svg></span><span>Facebook</span><span class="custom-site-preset-arrow">↗</span></button>
         </div>
@@ -3355,7 +3355,7 @@
           const link = document.createElement('a');
           link.className = 'tile'; link.href = site.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
           const icon = document.createElement('div'); icon.className = 'icon custom-site-tile-icon';
-          if (site.icon) { const image = document.createElement('img'); image.src = site.icon; image.alt = ''; image.loading = 'lazy'; icon.append(image); }
+          if (site.icon) { const image = document.createElement('img'); image.src = site.icon; image.alt = ''; image.loading = 'lazy'; image.onerror = () => { icon.textContent = site.name.trim().charAt(0).toUpperCase(); }; icon.append(image); }
           else icon.textContent = site.name.trim().charAt(0).toUpperCase();
           const label = document.createElement('span'); label.textContent = site.name;
           link.append(icon, label);
@@ -3394,7 +3394,7 @@
     const customSiteDialog = document.getElementById('customSiteDialog');
     const customSitePresets = {
       instagram:{name:'Instagram',url:'https://www.instagram.com/',icon:'https://cdn.simpleicons.org/instagram/E4405F'},
-      x:{name:'X / Twitter',url:'https://x.com/',icon:'https://cdn.simpleicons.org/x/FFFFFF'},
+      x:{name:'Twitter',url:'https://x.com/',icon:'https://cdn.simpleicons.org/x/FFFFFF'},
       tiktok:{name:'TikTok',url:'https://www.tiktok.com/',icon:'https://cdn.simpleicons.org/tiktok/FFFFFF'},
       facebook:{name:'Facebook',url:'https://www.facebook.com/',icon:'https://cdn.simpleicons.org/facebook/0866FF'}
     };
