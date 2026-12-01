@@ -2091,6 +2091,73 @@
       background: linear-gradient(110deg,transparent 38%,rgba(172,234,255,.08) 49%,transparent 58%);
       animation: oceanLightSweep 18s ease-in-out infinite alternate;
     }
+    /* Give the ocean its own visible underwater motion, rather than relying
+       only on the shared ambient layer. */
+    .ocean-light-rays {
+      position: absolute;
+      z-index: 2;
+      inset: -35% -18% 4%;
+      pointer-events: none;
+      opacity: .28;
+      background: repeating-conic-gradient(from 8deg at 48% -8%,
+        transparent 0deg 5deg,
+        rgba(177,239,255,.16) 6deg 7deg,
+        transparent 9deg 15deg);
+      filter: blur(13px);
+      mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,.7) 40%, transparent 94%);
+      transform: rotate(-8deg) scale(1.15);
+      transform-origin: 50% 0;
+      animation: oceanRaySway 24s ease-in-out infinite alternate;
+      will-change: transform, opacity;
+    }
+    .ocean-caustic-shimmer {
+      position: absolute;
+      z-index: 3;
+      inset: 18% -20% -18%;
+      pointer-events: none;
+      opacity: .34;
+      background:
+        repeating-radial-gradient(ellipse at 42% 28%, transparent 0 19px, rgba(174,239,245,.17) 20px 22px, transparent 24px 39px),
+        repeating-radial-gradient(ellipse at 74% 52%, transparent 0 27px, rgba(113,219,228,.12) 28px 30px, transparent 32px 54px);
+      background-size: 115% 130%, 130% 145%;
+      filter: blur(5px);
+      mix-blend-mode: screen;
+      animation: oceanCaustics 28s ease-in-out infinite alternate;
+      will-change: background-position, transform;
+    }
+    .ocean-drift-particles {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      pointer-events: none;
+      opacity: .5;
+      background-image:
+        radial-gradient(circle, rgba(222,250,255,.9) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(145,226,238,.78) 0 1.4px, transparent 2.4px),
+        radial-gradient(circle, rgba(255,255,255,.62) 0 .7px, transparent 1.7px);
+      background-size: 137px 181px, 223px 257px, 89px 113px;
+      background-position: 14px 20px, 87px 112px, 42px 57px;
+      mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+      animation: oceanParticlesRise 36s linear infinite;
+    }
+    @keyframes oceanRaySway {
+      from { transform: translate3d(-2%, 0, 0) rotate(-11deg) scale(1.12); opacity: .2; }
+      to { transform: translate3d(3%, 1%, 0) rotate(5deg) scale(1.2); opacity: .36; }
+    }
+    @keyframes oceanCaustics {
+      from { background-position: 0% 0%, 100% 100%; transform: translate3d(-1%, -1%, 0) scale(1); }
+      to { background-position: 100% 65%, 0% 15%; transform: translate3d(2%, 2%, 0) scale(1.08); }
+    }
+    @keyframes oceanParticlesRise {
+      from { background-position: 14px 20px, 87px 112px, 42px 57px; transform: translateY(1%); }
+      to { background-position: 74px -190px, 12px -145px, 103px -225px; transform: translateY(-1%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ocean-light-rays, .ocean-caustic-shimmer, .ocean-drift-particles {
+        animation: none !important;
+        will-change: auto;
+      }
+    }
     .wallpaper-star-scene {
       background: radial-gradient(ellipse at 65% 24%,rgba(76,113,185,.22),transparent 35%),radial-gradient(ellipse at 22% 66%,rgba(104,80,167,.14),transparent 32%),linear-gradient(180deg,#050914,#0b1325 60%,#080b15);
     }
@@ -2279,7 +2346,11 @@
     <div class="wallpaper-scene wallpaper-city-scene"></div>
     <div class="wallpaper-scene wallpaper-mountain-scene"></div>
     <div class="wallpaper-scene wallpaper-forest-scene"></div>
-    <div class="wallpaper-scene wallpaper-ocean-scene"></div>
+    <div class="wallpaper-scene wallpaper-ocean-scene">
+      <div class="ocean-light-rays"></div>
+      <div class="ocean-caustic-shimmer"></div>
+      <div class="ocean-drift-particles"></div>
+    </div>
     <div class="wallpaper-scene wallpaper-star-scene"></div>
     <div class="ambient-caustics"></div>
     <div class="ambient-particles"></div>
