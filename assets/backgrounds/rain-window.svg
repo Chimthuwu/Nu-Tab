@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <style>@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#18233d"/><stop offset=".55" stop-color="#39445f"/><stop offset="1" stop-color="#b47778"/></linearGradient>
+ <linearGradient id="room" x2="0" y2="1"><stop stop-color="#25202b"/><stop offset="1" stop-color="#090e19"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#30445e" stop-opacity=".3"/><stop offset="1" stop-color="#101b2d" stop-opacity=".55"/></linearGradient>
+ <pattern id="citylights" width="54" height="48" patternUnits="userSpaceOnUse"><rect x="8" y="8" width="12" height="18" fill="#ffc987" opacity=".72"/><rect x="32" y="8" width="9" height="18" fill="#80d6df" opacity=".56"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="900" fill="#080d17"/>
+<!-- exterior city seen through window -->
+<rect x="120" y="80" width="1360" height="690" fill="url(#night)"/>
+<circle cx="1240" cy="190" r="75" fill="#f6d9c3" opacity=".72"/>
+<path d="M120 560V350h90V280h75v280zM290 560V250h120v-75h60v385zM470 560V330h95v-90h62v320zM650 560V220h100v-50h55v390zM820 560V300h110v-80h52v340zM1010 560V235h130v-65h60v390zM1210 560V315h110v-75h70v320zM1390 560V360h90v-45h40v245z" fill="#18263c"/>
+<path d="M120 560V350h90V280h75v280zM290 560V250h120v-75h60v385zM470 560V330h95v-90h62v320zM650 560V220h100v-50h55v390zM820 560V300h110v-80h52v340zM1010 560V235h130v-65h60v390zM1210 560V315h110v-75h70v320zM1390 560V360h90v-45h40v245z" fill="url(#citylights)" opacity=".8"/>
+<path d="M120 600Q800 550 1480 600V770H120Z" fill="#172238"/>
+<path d="M120 670H1480V770H120Z" fill="#0d1728"/>
+<path d="M180 710l220-12 90 6-210 14zM580 730l240-12 130 7-190 13zM1050 710l230 5 120-8-230 15z" fill="#66c6ce" opacity=".36"/>
+<g><path d="M0 0H1600V35H0Z" fill="url(#room)"/><path d="M0 35H70V900H0Z" fill="url(#room)"/><path d="M1530 35H1600V900H1530Z" fill="url(#room)"/><path d="M70 820H1530V900H70Z" fill="url(#room)"/>
+ <!-- window recess -->
+ <path d="M82 48H1518V792H82Z" fill="#5a4147"/><path d="M110 76H1490V762H110Z" fill="#111c2d"/>
+ <path d="M120 86H1480V750H120Z" fill="url(#glass)"/>
+ <path d="M120 86H1480V750H120Z" fill="none" stroke="#d49a78" stroke-width="18"/>
+ <path d="M790 86V750M120 430H1480" stroke="#694b50" stroke-width="24"/>
+ <path d="M800 86V750M120 440H1480" stroke="#a16f65" stroke-opacity=".42" stroke-width="5"/>
+ <!-- rain on glass -->
+ <g stroke="#d6edf0" stroke-opacity=".55" stroke-width="4" stroke-linecap="square">
+ <path d="M210 140l-6 70m42 55-7 90m125-170-4 64m96 180-8 86m75-310-5 78m120 130-6 90m90-170-5 80m130-180-7 95m100 130-5 90m120-300-8 88m90 120-6 82m110-210-5 70"/>
+ </g>
+ <g fill="#e1f3f2" opacity=".55"><rect x="203" y="209" width="7" height="13"/><rect x="367" y="247" width="6" height="12"/><rect x="554" y="410" width="6" height="14"/><rect x="925" y="245" width="6" height="12"/><rect x="1260" y="500" width="6" height="14"/></g>
+ <!-- interior sill -->
+ <path d="M70 770H1530V820H70Z" fill="#98695a"/><path d="M70 770H1530V786H70Z" fill="#d29a77"/><path d="M70 820H1530V900H70Z" fill="#17131d"/>
+</g>
+<!-- warm lamp and desk -->
+<g>
+ <path d="M270 610H430V780H270Z" fill="#241b24"/><path d="M288 632H414V770H288Z" fill="#30232a"/>
+ <path d="M318 510H380V520H318Z" fill="#c58c68"/><path d="M344 520H354V655H344Z" fill="#9b6755"/><path d="M310 655H390V667H310Z" fill="#65464a"/>
+ <path d="M286 510Q346 440 412 510Z" fill="#ffd49b" filter="url(#glow)"/><path d="M296 505Q348 452 402 505Z" fill="#f5c58b"/>
+ <ellipse cx="350" cy="520" rx="140" ry="100" fill="#ffb86f" opacity=".09"/>
+</g>
+<!-- plant silhouette -->
+<g fill="#1a4a40"><path d="M1310 780q-40-140 10-190q42 74 8 190z"/><path d="M1340 780q-5-170 65-205q15 100-52 205z"/><path d="M1280 780q-65-110-115-95q25 92 115 95z"/><path d="M1330 780q70-105 120-82q-35 90-120 82z"/></g><path d="M1260 780H1400V840H1260Z" fill="#7d5149"/><path d="M1270 780H1390V795H1270Z" fill="#b37a61"/>
+<!-- sofa foreground -->
+<path d="M520 820V750q0-60 70-60h430q70 0 70 60v70z" fill="#283047"/><path d="M550 760q0-38 48-38h420q48 0 48 38v60H550z" fill="#38405a"/><path d="M600 780h165v40H600zM825 780h165v40H825z" fill="#252c43"/>
+<!-- small desk details -->
+<rect x="1040" y="795" width="110" height="10" fill="#9d6e58"/><rect x="1060" y="805" width="8" height="65" fill="#5a3e3b"/><rect x="1120" y="805" width="8" height="65" fill="#5a3e3b"/>
+</svg>
