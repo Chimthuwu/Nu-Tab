@@ -31,7 +31,7 @@ function sydneyDateTime(date = new Date()) {
 }
 
 export async function onRequestGet(context) {
-  const { request, env, waitUntil } = context;
+  const { request, env } = context;
   const incoming = new URL(request.url);
 
   if (!env.TFNSW_API_KEY) {
@@ -125,7 +125,7 @@ export async function onRequestGet(context) {
     });
 
     try {
-      waitUntil(cache.put(cacheKey, response.clone()));
+      context.waitUntil(cache.put(cacheKey, response.clone()));
     } catch (_) {
       // Caching is an optimisation; return the live result regardless.
     }
