@@ -2647,7 +2647,7 @@
 
     <button type="button" class="transport-monitor-launcher" id="transportMonitorLauncher" aria-expanded="false"><span class="tm-live-dot"></span> TRANSPORT MONITOR</button>
     <section class="transport-monitor-panel" id="transportMonitorPanel" aria-label="Transport Monitor">
-      <header class="tm-head"><div class="tm-brand"><span class="tm-mark">↗</span><span><strong>Transport Monitor</strong><small>Live departures · NSW</small></span></div><button class="tm-close" id="tmClose" aria-label="Close">×</button></header>
+      <header class="tm-head"><div class="tm-brand"><span class="tm-mark">↗</span><span><strong>Transport Monitor</strong><small>Departures · real-time where available</small></span></div><button class="tm-close" id="tmClose" aria-label="Close">×</button></header>
       <div class="tm-body">
         <div class="tm-station-row"><input id="tmStationSearch" type="search" placeholder="Search a station, wharf or stop…" autocomplete="off"><button class="tm-action" id="tmSearchButton">Search</button></div>
         <p class="tm-hint">Choose any NSW stop. Your selection is private to this browser. <button type="button" id="tmCircularQuay" style="border:0;background:none;color:#a9e9dc;font:inherit;cursor:pointer;text-decoration:underline">Try Circular Quay demo</button></p>
@@ -4574,8 +4574,12 @@
       showLauncher();
       $('transportMonitorEnabled').addEventListener('change', event => {
         state.enabled = event.target.checked; persist(); showLauncher();
-        if (state.enabled) { $('transportMonitorPanel').classList.add('open'); $('transportMonitorLauncher').setAttribute('aria-expanded','true'); status(state.apiKey ? 'Search for your station to begin.' : 'Add your TfNSW API key in Settings to get started.'); }
-        else { clearInterval(state.timer); state.timer = null; }
+        if (state.enabled) {
+          $('transportMonitorPanel').classList.add('open'); $('transportMonitorLauncher').setAttribute('aria-expanded','true');
+          status(state.apiKey ? 'Search for your station to begin.' : 'Add your TfNSW API key in Settings to get started.');
+          clearInterval(state.timer); state.timer = setInterval(loadDepartures,30000);
+          if (state.stop && state.apiKey) loadDepartures();
+        } else { clearInterval(state.timer); state.timer = null; }
       });
       $('transportMonitorApiKey').addEventListener('change', event => { state.apiKey = event.target.value.trim(); persist(); status(state.apiKey ? 'API key saved locally. Search for a stop.' : 'Add your TfNSW API key in Settings first.'); });
       $('transportMonitorLauncher').addEventListener('click', () => { const open = $('transportMonitorPanel').classList.toggle('open'); $('transportMonitorLauncher').setAttribute('aria-expanded',String(open)); if(open && state.stop) loadDepartures(); });
