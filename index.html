@@ -1981,21 +1981,59 @@
     .theme-divider { height:1px; background:var(--skin-border); margin:.1rem 0; }
     @media (max-width:560px) { #theme-controls { width:min(330px,calc(100vw - 16px)); right:-3px; } }
 
-    /* ----- AUTHORED PIXEL-ART WORLDS ----- */
+    /* ----- LIVING PIXEL CITY ----- */
     #ambient-wallpaper {
       position:fixed; inset:0; z-index:0; overflow:hidden;
-      pointer-events:none; isolation:isolate; background:#080d18;
+      pointer-events:none; isolation:isolate; background:#090d20;
+      contain:paint;
     }
-    #pixel-scene-art {
-      position:absolute; inset:0; display:block; width:100%; height:100%;
-      object-fit:cover; object-position:center;
-      filter:hue-rotate(var(--pixel-hue,250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+    .pixel-city-sky {
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg,rgba(7,10,29,.08),rgba(9,13,31,.02) 44%,rgba(6,10,24,.72) 100%),
+        url("https://spritepilot.com/free-assets/backgrounds/night-city/night-city-1-sky.png") center / 100% 100% no-repeat,
+        #10142f;
+      filter:hue-rotate(var(--city-hue,0deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      image-rendering:pixelated;
+    }
+    .pixel-parallax {
+      position:absolute; inset:0 auto 0 0; width:200%; height:100%;
+      display:flex; overflow:visible; will-change:transform;
+      image-rendering:pixelated;
+      filter:hue-rotate(var(--city-hue,0deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+    }
+    .pixel-parallax img {
+      display:block; flex:0 0 50%; width:50%; height:100%;
+      object-fit:fill; image-rendering:pixelated; image-rendering:crisp-edges;
+      user-select:none; -webkit-user-drag:none;
+    }
+    .pixel-parallax-far { animation:cityDriftFar 180s linear infinite; opacity:.82; }
+    .pixel-parallax-middle { animation:cityDriftMiddle 105s linear infinite; }
+    .pixel-parallax-near { animation:cityDriftNear 72s linear infinite; }
+    @keyframes cityDriftFar { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @keyframes cityDriftMiddle { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @keyframes cityDriftNear { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .pixel-city-vignette {
+      position:absolute; inset:0;
+      background:
+        linear-gradient(180deg,rgba(4,7,19,.14),transparent 24% 62%,rgba(3,6,17,.52)),
+        radial-gradient(ellipse at 50% 44%,transparent 26%,rgba(3,6,17,.3) 100%);
+      box-shadow:inset 0 0 140px rgba(2,5,16,.38);
     }
     #pixel-world {
       position:absolute; inset:0; display:block; width:100%; height:100%;
       image-rendering:pixelated; image-rendering:crisp-edges;
-      filter:hue-rotate(var(--pixel-hue,250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
       mix-blend-mode:screen; opacity:.92;
+    }
+    body[data-wallpaper="rain-window"] .pixel-city-sky,
+    body[data-wallpaper="rain-window"] .pixel-parallax { --city-hue:24deg; }
+    body[data-wallpaper="neon-alley"] .pixel-city-sky,
+    body[data-wallpaper="neon-alley"] .pixel-parallax { --city-hue:76deg; }
+    body[data-wallpaper="rain-window"] .pixel-city-vignette {
+      background:linear-gradient(180deg,rgba(5,13,32,.12),rgba(12,28,53,.08) 48%,rgba(4,10,26,.68)),radial-gradient(ellipse at 50% 45%,transparent 24%,rgba(5,13,30,.3) 100%);
+    }
+    body[data-wallpaper="neon-alley"] .pixel-city-vignette {
+      background:linear-gradient(180deg,rgba(20,4,28,.12),rgba(12,4,28,.04) 48%,rgba(8,4,20,.7)),radial-gradient(ellipse at 50% 45%,transparent 24%,rgba(12,3,25,.34) 100%);
     }
     body::before { opacity:0 !important; }
     body { background:#080d18 !important; }
@@ -2003,6 +2041,7 @@
     .wallpaper-scene,.ambient-caustics,.ambient-particles,
     #weather-atmosphere,.ocean-light-rays,.ocean-caustic-shimmer,.ocean-drift-particles { display:none !important; }
     @media (prefers-reduced-motion:reduce) {
+      .pixel-parallax { animation:none !important; transform:none !important; }
       #pixel-world { display:none; }
     }
 
@@ -2127,8 +2166,21 @@
 </head>
 <body>
   <div id="ambient-wallpaper" aria-hidden="true">
-    <img id="pixel-scene-art" src="assets/backgrounds/rain-city.svg" alt="" />
+    <div class="pixel-city-sky"></div>
+    <div class="pixel-parallax pixel-parallax-far" data-speed="0.2">
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-2-far.png" alt="" />
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-2-far.png" alt="" />
+    </div>
+    <div class="pixel-parallax pixel-parallax-middle" data-speed="0.5">
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
+    </div>
+    <div class="pixel-parallax pixel-parallax-near" data-speed="1">
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
+    </div>
     <canvas id="pixel-world"></canvas>
+    <div class="pixel-city-vignette"></div>
   </div>
 
   <!-- SVG SPRITES -->
@@ -2180,11 +2232,11 @@
       </div>
       <div class="wallpaper-heading"><span>WALLPAPER ATMOSPHERE</span><small>Mix with any skin</small></div>
       <div class="wallpaper-grid" id="wallpaperGrid">
-        <button type="button" class="wallpaper-preset" data-wallpaper="rain-city" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-city"></i><span><b>Pixel Rain</b><small>Rain-soaked city skyline</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="rain-window" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-window"></i><span><b>Rainy Window</b><small>Warm room, rainy night</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="neon-alley" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-alley"></i><span><b>Neon Alley</b><small>Glowing signs and wet streets</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="rain-city" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-city"></i><span><b>Midnight Rain</b><small>Moonlit skyline and rainfall</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="rain-window" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-window"></i><span><b>Blue Hour</b><small>Cool, hazy city atmosphere</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="neon-alley" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-alley"></i><span><b>Neon District</b><small>Vivid lights across the skyline</small></span></button>
       </div>
-      <div class="wallpaper-credit">Procedural pixel-art scenes with continuously animated rain and reflections.</div>
+      <div class="wallpaper-credit">Layered CC0 pixel art with drifting depth, rain and flickering city lights.</div>
       <label class="weather-ambience-toggle">
         <input type="checkbox" id="weatherAmbienceToggle" checked>
         <i class="toggle-track"></i>
@@ -2666,14 +2718,9 @@
 
     const WALLPAPER_PRESETS = ['rain-city','rain-window','neon-alley'];
     const WALLPAPER_LABELS = {
-      'rain-city': 'Pixel Rain',
-      'rain-window': 'Rainy Window',
-      'neon-alley': 'Neon Alley'
-    };
-    const WALLPAPER_ASSETS = {
-      'rain-city': 'assets/backgrounds/rain-city.svg',
-      'rain-window': 'assets/backgrounds/rain-window.svg',
-      'neon-alley': 'assets/backgrounds/neon-alley.svg'
+      'rain-city': 'Midnight Rain',
+      'rain-window': 'Blue Hour',
+      'neon-alley': 'Neon District'
     };
 
     function applyWallpaper(name, save = true) {
@@ -2688,17 +2735,16 @@
       if (window.pixelWorld) window.pixelWorld.setScene(selected);
     }
 
-    // The scene artwork is authored SVG scenery. This canvas is only the
-    // independent weather layer, so rain never has to pretend to be buildings.
+    // Four authored pixel-art layers create real depth. Their seamless copies
+    // drift independently while the canvas supplies weather and tiny light pulses.
     function createPixelWorld() {
       const canvas = document.getElementById('pixel-world');
-      const artwork = document.getElementById('pixel-scene-art');
-      if (!canvas || !artwork) return null;
+      if (!canvas) return null;
       const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return null;
 
-      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[];
-      let nextLightning=480,lightningUntil=0;
+      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[],lights=[];
+      let nextLightning=520,lightningUntil=0;
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
       const weatherEnabled=()=>document.getElementById('weatherAmbienceToggle')?.checked!==false;
 
@@ -2708,13 +2754,15 @@
         height=Math.max(180,Math.ceil(window.innerHeight/scale));
         canvas.width=width;
         canvas.height=height;
-        drops=Array.from({length:Math.round(width*.19)},(_,i)=>({
-          x:Math.random()*width,
-          y:Math.random()*height,
-          speed:1.1+Math.random()*2.8,
-          length:5+Math.random()*11,
-          alpha:.18+Math.random()*.42,
-          drift:.25+Math.random()*.8
+        drops=Array.from({length:Math.round(width*.24)},()=>({
+          x:Math.random()*width,y:Math.random()*height,
+          speed:1.2+Math.random()*3.2,length:4+Math.random()*9,
+          alpha:.18+Math.random()*.42,drift:.2+Math.random()*.9
+        }));
+        lights=Array.from({length:Math.max(18,Math.round(width/13))},()=>({
+          x:Math.random()*width,y:height*(.35+Math.random()*.32),
+          phase:Math.random()*Math.PI*2,rate:.025+Math.random()*.08,
+          size:Math.random()>.7?2:1,alpha:.12+Math.random()*.28
         }));
         draw();
       }
@@ -2723,29 +2771,33 @@
         ctx.clearRect(0,0,width,height);
         if (!weatherEnabled() || reducedMotion.matches) return;
 
-        const horizon=height*.69;
+        // Pixel rain is drawn at a deliberately low internal resolution.
         for (const drop of drops) {
-          const x=(drop.x+frame*drop.drift)%(width+20)-10;
-          const y=(drop.y+frame*drop.speed)%(height+drop.length)-drop.length;
-          ctx.beginPath();
-          ctx.moveTo(x,y);
-          ctx.lineTo(x-2.2,y+drop.length);
-          ctx.strokeStyle=`rgba(194,225,239,${drop.alpha})`;
-          ctx.lineWidth=drop.alpha>.43?1.15:.75;
-          ctx.stroke();
-          if (y>horizon && y<horizon+2 && frame%3===0) {
-            ctx.fillStyle='rgba(147,224,229,.34)';
-            ctx.fillRect(x-2,horizon+2,5,1);
+          const x=Math.floor((drop.x+frame*drop.drift)%(width+12)-6);
+          const y=Math.floor((drop.y+frame*drop.speed)%(height+drop.length)-drop.length);
+          ctx.fillStyle=`rgba(171,215,245,${drop.alpha})`;
+          ctx.fillRect(x,y,1,Math.max(2,Math.round(drop.length)));
+          if (y>height*.72 && y<height*.94 && frame%5===0) {
+            ctx.fillStyle='rgba(114,218,231,.3)';
+            ctx.fillRect(x-1,y+drop.length,3,1);
+          }
+        }
+
+        // A few windows breathe and flicker independently, rather than pulsing as one overlay.
+        for (const light of lights) {
+          const pulse=.5+.5*Math.sin(frame*light.rate+light.phase);
+          if (pulse>.84) {
+            ctx.fillStyle=`rgba(255,211,139,${light.alpha*pulse})`;
+            ctx.fillRect(Math.round(light.x),Math.round(light.y),light.size,light.size);
           }
         }
 
         if (scene!=='rain-window' && frame>=nextLightning) {
-          lightningUntil=frame+4;
-          nextLightning=frame+500+Math.floor(Math.random()*700);
+          lightningUntil=frame+3;
+          nextLightning=frame+600+Math.floor(Math.random()*850);
         }
         if (frame<lightningUntil) {
-          const strength=(lightningUntil-frame)/4;
-          ctx.fillStyle=`rgba(192,218,255,${.13*strength})`;
+          ctx.fillStyle=`rgba(192,218,255,${.11*(lightningUntil-frame)/3})`;
           ctx.fillRect(0,0,width,height);
         }
       }
@@ -2762,7 +2814,7 @@
       function stop() { if (raf) cancelAnimationFrame(raf); raf=0; }
       function setScene(next) {
         scene=WALLPAPER_PRESETS.includes(next)?next:'rain-city';
-        artwork.src=WALLPAPER_ASSETS[scene];
+        document.body.dataset.wallpaper=scene;
         draw();
       }
       window.addEventListener('resize',resize,{passive:true});
