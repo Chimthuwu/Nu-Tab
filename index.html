@@ -3107,6 +3107,7 @@
 
     function restoreTileOrder() {
       const saved = readTileOrder();
+      const allTiles = new Map(Array.from(document.querySelectorAll('.category-group .tile-grid > .tile')).map(tile => [tile.id, tile]));
       document.querySelectorAll('.category-group').forEach((group, index) => {
         const grid = group.querySelector('.tile-grid');
         if (!grid) return;
@@ -3115,15 +3116,13 @@
           group.classList.contains('dev-group') ? 'dev' :
           group.classList.contains('ai-group') ? 'ai' : 'group-' + index;
         const ids = saved[key];
-        if (!Array.isArray(ids)) return;
-        const tiles = new Map(Array.from(grid.querySelectorAll(':scope > .tile')).map(tile => [tile.id, tile]));
-        ids.forEach(id => {
-          const tile = tiles.get(id);
-          if (tile) { grid.appendChild(tile); tiles.delete(id); }
+        if (Array.isArray(ids)) ids.forEach(id => {
+          const tile = allTiles.get(id);
+          if (tile) { grid.appendChild(tile); allTiles.delete(id); }
         });
-        // New shortcuts added by future updates remain visible at the end.
-        tiles.forEach(tile => grid.appendChild(tile));
       });
+      // Keep any new shortcuts not present in an older saved layout.
+      allTiles.forEach(tile => tile.parentElement?.appendChild(tile));
     }
 
     function setupTileReordering() {
@@ -3133,13 +3132,16 @@
           if (!draggedTile) return;
           event.preventDefault();
           const target = event.target.closest('.tile');
-          if (!target || target === draggedTile || target.parentElement !== grid) return;
+          if (target && target === draggedTile) return;
+          if (!target) {
+            grid.appendChild(draggedTile);
+            return;
+          }
           const rect = target.getBoundingClientRect();
-          const after = grid === target.parentElement &&
-            (event.clientY > rect.top + rect.height / 2 ||
-             (Math.abs(event.clientY - (rect.top + rect.height / 2)) < rect.height / 2 &&
-              event.clientX > rect.left + rect.width / 2));
-          grid.insertBefore(draggedTile, after ? target.nextSibling : target);
+          const after = event.clientY > rect.top + rect.height / 2 ||
+            (Math.abs(event.clientY - (rect.top + rect.height / 2)) < rect.height / 2 &&
+             event.clientX > rect.left + rect.width / 2);
+          target.parentElement.insertBefore(draggedTile, after ? target.nextSibling : target);
         });
         grid.addEventListener('drop', event => {
           if (!draggedTile) return;
