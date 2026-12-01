@@ -4566,6 +4566,7 @@
     const init = () => {
       const saved = read();
       state.enabled = saved.enabled === true; state.stop = saved.stop || null;
+      persist(); // Drop any legacy per-user API key from older Transport Monitor builds.
       $('transportMonitorEnabled').checked = state.enabled;
       showLauncher();
       $('transportMonitorEnabled').addEventListener('change', event => {
