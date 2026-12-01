@@ -2704,7 +2704,7 @@
         }
       };
 
-      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[];
+      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[];\n      let lightningUntil=-1,nextLightning=360,lightningBolt=[];
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
       const rand=(seed)=>{let x=Math.sin(seed*127.1+311.7)*43758.5453;return x-Math.floor(x);};
 
