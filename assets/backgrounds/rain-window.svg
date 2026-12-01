@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
 <defs>
+ <style>@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
  <linearGradient id="night" x2="0" y2="1"><stop stop-color="#18233d"/><stop offset=".55" stop-color="#39445f"/><stop offset="1" stop-color="#b47778"/></linearGradient>
  <linearGradient id="room" x2="0" y2="1"><stop stop-color="#25202b"/><stop offset="1" stop-color="#090e19"/></linearGradient>
  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#30445e" stop-opacity=".3"/><stop offset="1" stop-color="#101b2d" stop-opacity=".55"/></linearGradient>
@@ -15,7 +16,7 @@
 <path d="M120 600Q800 550 1480 600V770H120Z" fill="#172238"/>
 <path d="M120 670H1480V770H120Z" fill="#0d1728"/>
 <path d="M180 710l220-12 90 6-210 14zM580 730l240-12 130 7-190 13zM1050 710l230 5 120-8-230 15z" fill="#66c6ce" opacity=".36"/>
-<g><path d="M0 0H1600V900H0Z" fill="url(#room)"/>
+<g><path d="M0 0H1600V35H0Z" fill="url(#room)"/><path d="M0 35H70V900H0Z" fill="url(#room)"/><path d="M1530 35H1600V900H1530Z" fill="url(#room)"/><path d="M70 820H1530V900H70Z" fill="url(#room)"/>
  <!-- window recess -->
  <path d="M82 48H1518V792H82Z" fill="#5a4147"/><path d="M110 76H1490V762H110Z" fill="#111c2d"/>
  <path d="M120 86H1480V750H120Z" fill="url(#glass)"/>
