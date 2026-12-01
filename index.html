@@ -2273,18 +2273,31 @@
       box-shadow: 0 15px 30px -22px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.18) inset;
       transform: translateZ(0);
     }
+    /* Shortcut tiles keep their signature electric-lime interaction,
+       independent of the selected dashboard colour theme. */
     .tile::before {
       background:
-        radial-gradient(230px circle at var(--tile-light-x,50%) var(--tile-light-y,0%),rgba(255,255,255,.115),transparent 62%),
-        radial-gradient(ellipse at 50% 0%,var(--theme-hover-glow),transparent 68%),
+        radial-gradient(230px circle at var(--tile-light-x,50%) var(--tile-light-y,0%),rgba(190,255,75,.24),transparent 64%),
+        radial-gradient(ellipse at 50% 0%,rgba(157,255,35,.16),transparent 70%),
         linear-gradient(135deg,rgba(255,255,255,.055),transparent 48%);
     }
     .tile:hover {
-      border-color: rgba(225,234,255,.25);
-      box-shadow: 0 22px 40px -20px rgba(0,0,0,.98),0 1px 0 rgba(255,255,255,.13) inset,0 0 28px var(--theme-hover-glow);
+      border-color: rgba(190,255,75,.72);
+      box-shadow:
+        0 22px 40px -20px rgba(0,0,0,.98),
+        0 1px 0 rgba(226,255,184,.24) inset,
+        0 0 0 1px rgba(169,255,55,.22) inset,
+        0 0 18px rgba(157,255,35,.2),
+        0 0 34px rgba(157,255,35,.16);
     }
     .tile .icon { box-shadow: 0 9px 22px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(255,255,255,.035); }
-    .tile:hover .icon { box-shadow: 0 12px 24px rgba(0,0,0,.38),0 0 18px var(--theme-hover-glow),0 1px 0 rgba(255,255,255,.18) inset; }
+    .tile:hover .icon {
+      box-shadow:
+        0 12px 24px rgba(0,0,0,.38),
+        0 0 14px rgba(157,255,35,.32),
+        0 0 26px rgba(157,255,35,.16),
+        0 1px 0 rgba(255,255,255,.18) inset;
+    }
     .category-title { text-shadow: 0 2px 14px rgba(0,0,0,.5); }
     .clock { filter: drop-shadow(0 5px 18px rgba(110,165,255,.12)); }
     #theme-controls { border-color: rgba(220,230,255,.16); box-shadow: 0 28px 80px -28px rgba(0,0,0,.94),0 1px 0 rgba(255,255,255,.08) inset; }
