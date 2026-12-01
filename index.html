@@ -3262,7 +3262,7 @@
       const form = document.getElementById('customSiteForm');
       form.reset();
       const existing = loadCustomSiteSlots()[slotKey];
-      if (existing) { form.elements.name.value = existing.name; form.elements.url.value = existing.url; }
+      if (existing) { document.getElementById('customSiteName').value = existing.name; document.getElementById('customSiteUrl').value = existing.url; }
       dialog.showModal();
       document.getElementById('customSiteName').focus();
     }
@@ -3270,9 +3270,9 @@
     document.getElementById('customSiteForm')?.addEventListener('submit', event => {
       event.preventDefault();
       const form = event.currentTarget;
-      const name = form.elements.name.value.trim();
+      const name = document.getElementById('customSiteName').value.trim();
       let url;
-      try { url = new URL(form.elements.url.value.trim()); } catch (error) { return; }
+      try { url = new URL(document.getElementById('customSiteUrl').value.trim()); } catch (error) { return; }
       if (!name || !['http:','https:'].includes(url.protocol) || !activeCustomSiteSlot) return;
       const sites = loadCustomSiteSlots();
       sites[activeCustomSiteSlot] = { name, url: url.href };
