@@ -320,6 +320,14 @@
       overflow: visible;
     }
 
+    /* Lift the local weather card above the world-clock row while its
+       forecast is open, so the forecast belongs visually to local weather. */
+    .weather:hover,
+    .weather:focus-within,
+    .weather.forecast-open {
+      z-index: 110;
+    }
+
     .weather-forecast {
       position: absolute;
       top: calc(100% + 12px);
