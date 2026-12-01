@@ -2286,29 +2286,29 @@
       box-shadow: 0 15px 30px -22px rgba(0,0,0,.95),0 1px 0 rgba(255,255,255,.08) inset,0 -1px 0 rgba(0,0,0,.18) inset;
       transform: translateZ(0);
     }
-    /* Shortcut tiles keep their signature electric-lime interaction,
-       independent of the selected dashboard colour theme. */
+    /* Shortcut tile lighting follows the live Hue / Saturation / Contrast controls. */
     .tile::before {
       background:
-        radial-gradient(230px circle at var(--tile-light-x,50%) var(--tile-light-y,0%),rgba(190,255,75,.24),transparent 64%),
-        radial-gradient(ellipse at 50% 0%,rgba(157,255,35,.16),transparent 70%),
+        radial-gradient(230px circle at var(--tile-light-x,50%) var(--tile-light-y,0%),var(--tile-highlight-soft,rgba(190,255,75,.24)),transparent 64%),
+        radial-gradient(ellipse at 50% 0%,var(--tile-highlight-glow,rgba(157,255,35,.16)),transparent 70%),
         linear-gradient(135deg,rgba(255,255,255,.055),transparent 48%);
+      filter: saturate(var(--tile-highlight-saturation-boost,1)) contrast(var(--tile-highlight-contrast,1));
     }
     .tile:hover {
-      border-color: rgba(190,255,75,.72);
+      border-color: var(--tile-highlight-border,rgba(190,255,75,.72));
       box-shadow:
         0 22px 40px -20px rgba(0,0,0,.98),
-        0 1px 0 rgba(226,255,184,.24) inset,
-        0 0 0 1px rgba(169,255,55,.22) inset,
-        0 0 18px rgba(157,255,35,.2),
-        0 0 34px rgba(157,255,35,.16);
+        0 1px 0 color-mix(in srgb, var(--tile-highlight) 28%, transparent) inset,
+        0 0 0 1px color-mix(in srgb, var(--tile-highlight) 26%, transparent) inset,
+        0 0 18px var(--tile-highlight-glow,rgba(157,255,35,.2)),
+        0 0 34px color-mix(in srgb, var(--tile-highlight) 28%, transparent);
     }
     .tile .icon { box-shadow: 0 9px 22px rgba(0,0,0,.34),0 1px 0 rgba(255,255,255,.14) inset,0 0 0 1px rgba(255,255,255,.035); }
     .tile:hover .icon {
       box-shadow:
         0 12px 24px rgba(0,0,0,.38),
-        0 0 14px rgba(157,255,35,.32),
-        0 0 26px rgba(157,255,35,.16),
+        0 0 14px var(--tile-highlight-glow,rgba(157,255,35,.32)),
+        0 0 26px color-mix(in srgb, var(--tile-highlight) 28%, transparent),
         0 1px 0 rgba(255,255,255,.18) inset;
     }
     .category-title { text-shadow: 0 2px 14px rgba(0,0,0,.5); }
@@ -2461,7 +2461,7 @@
       </div>
       <div class="slider-row">
         <label>Saturation</label>
-        <input type="range" id="sat-slider" min="0" max="100" value="100">
+        <input type="range" id="sat-slider" min="0" max="200" value="100">
       </div>
       <div class="slider-row">
         <label>Contrast</label>
@@ -2998,18 +2998,32 @@
 
       const root = document.documentElement;
 
-      // Accent (only the purple highlights change)
+      // Keep CSS HSL saturation within its valid 0–100% range. Values above
+      // 100% add a separate visual boost to interactive lighting.
+      const effectiveSaturation = Math.min(s, 100);
+      const saturationBoost = Math.max(1, s / 100);
+      const contrastBoost = c / 100;
+
+      // Theme accents and shortcut-tile lighting share the same fine-tune controls.
       root.style.setProperty('--theme-h', h);
-      root.style.setProperty('--theme-s', `${s}%`);
-      root.style.setProperty('--accent-soft', `hsl(${h}, ${s}%, 75%)`);
-      root.style.setProperty('--accent-glow', `hsla(${h}, ${s}%, 75%, 0.18)`);
-      root.style.setProperty('--accent-border', `hsla(${h}, ${s}%, 70%, 0.4)`);
-      root.style.setProperty('--theme-gradient', `linear-gradient(115deg, hsl(${h}, ${Math.min(s, 100)}%, 98%), hsl(${h + 12}, ${s}%, 84%), hsl(${h + 35}, ${s}%, 68%), hsl(${h + 65}, ${Math.min(s, 100)}%, 78%), hsl(${h}, ${Math.min(s, 100)}%, 98%))`);
-      root.style.setProperty('--theme-hover-bg', `hsla(${h}, ${s}%, 65%, 0.17)`);
-      root.style.setProperty('--theme-hover-border', `hsla(${h}, ${s}%, 78%, 0.62)`);
-      root.style.setProperty('--theme-hover-glow', `hsla(${h}, ${s}%, 70%, 0.24)`);
-      root.style.setProperty('--orb-1', `hsl(${h - 20}, ${s}%, 35%)`);
-      
+      root.style.setProperty('--theme-s', `${effectiveSaturation}%`);
+      root.style.setProperty('--accent-soft', `hsl(${h}, ${effectiveSaturation}%, 75%)`);
+      root.style.setProperty('--accent-glow', `hsla(${h}, ${effectiveSaturation}%, 75%, 0.18)`);
+      root.style.setProperty('--accent-border', `hsla(${h}, ${effectiveSaturation}%, 70%, 0.4)`);
+      root.style.setProperty('--theme-gradient', `linear-gradient(115deg, hsl(${h}, ${effectiveSaturation}%, 98%), hsl(${h + 12}, ${effectiveSaturation}%, 84%), hsl(${h + 35}, ${effectiveSaturation}%, 68%), hsl(${h + 65}, ${effectiveSaturation}%, 78%), hsl(${h}, ${effectiveSaturation}%, 98%))`);
+      root.style.setProperty('--theme-hover-bg', `hsla(${h}, ${effectiveSaturation}%, 65%, 0.17)`);
+      root.style.setProperty('--theme-hover-border', `hsla(${h}, ${effectiveSaturation}%, 78%, 0.62)`);
+      root.style.setProperty('--theme-hover-glow', `hsla(${h}, ${effectiveSaturation}%, 70%, 0.24)`);
+      root.style.setProperty('--orb-1', `hsl(${h - 20}, ${effectiveSaturation}%, 35%)`);
+
+      // Shortcut highlights follow Hue, Saturation, and Contrast in real time.
+      root.style.setProperty('--tile-highlight', `hsl(${h}, ${effectiveSaturation}%, 68%)`);
+      root.style.setProperty('--tile-highlight-soft', `hsla(${h}, ${effectiveSaturation}%, 66%, 0.24)`);
+      root.style.setProperty('--tile-highlight-border', `hsla(${h}, ${effectiveSaturation}%, 76%, 0.78)`);
+      root.style.setProperty('--tile-highlight-glow', `hsla(${h}, ${effectiveSaturation}%, 62%, ${Math.min(0.5, 0.2 + (contrastBoost - 0.5) * 0.2)})`);
+      root.style.setProperty('--tile-highlight-saturation-boost', saturationBoost.toFixed(2));
+      root.style.setProperty('--tile-highlight-contrast', contrastBoost.toFixed(2));
+
       // Background and cards stay strictly dark (do not change hue)
       const bgLight = Math.max(2, Math.min(10, 4 + (c - 100) * 0.05));
       root.style.setProperty('--bg-deep', `hsl(250, 15%, ${bgLight}%)`);
