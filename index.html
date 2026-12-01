@@ -2211,6 +2211,104 @@
     .custom-site-dialog-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:20px; }
     .custom-site-dialog-actions button { padding:9px 14px; border:1px solid var(--card-border); border-radius:9px; color:var(--text-primary); background:rgba(255,255,255,.07); cursor:pointer; font:inherit; }
     .custom-site-dialog-actions button[type="submit"] { background:var(--theme-hover-bg); border-color:var(--theme-hover-border); }
+
+    /* Custom shortcuts: identical grid tracks for saved and empty slots. */
+    .general-group .tile-grid { grid-auto-rows:minmax(0,1fr); align-content:stretch; align-items:stretch; }
+    .custom-site-slot { display:flex; align-self:stretch; min-width:0; min-height:0; height:auto; }
+    .custom-site-slot > .tile { flex:1 1 auto; width:100%; height:auto; min-width:0; min-height:0; }
+    .custom-site-add {
+      appearance:none; -webkit-appearance:none; font:inherit;
+      position:relative; isolation:isolate; overflow:hidden;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:clamp(7px,1vmin,12px); padding:1.5vmin .6vmin;
+      border:1px dashed rgba(151,190,207,.28);
+      border-radius:1.5vmin;
+      color:var(--text-muted);
+      background:linear-gradient(145deg,rgba(25,37,53,.42),rgba(12,19,31,.24));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+      cursor:pointer; transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease,color .24s ease;
+    }
+    .custom-site-add::before {
+      content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0;
+      background:radial-gradient(ellipse at 50% 38%,var(--theme-hover-glow),transparent 68%),linear-gradient(145deg,rgba(255,255,255,.055),transparent 60%);
+      transition:opacity .24s ease;
+    }
+    .custom-site-add:hover {
+      transform:translateY(-.35vmin);
+      color:var(--text-primary);
+      border-style:solid; border-color:var(--theme-hover-border);
+      background:linear-gradient(145deg,rgba(31,49,65,.72),rgba(15,26,39,.72));
+      box-shadow:0 12px 28px -18px rgba(0,0,0,.9),0 0 0 1px var(--theme-hover-glow) inset,0 0 22px var(--theme-hover-glow);
+    }
+    .custom-site-add:hover::before,.custom-site-add:focus-visible::before { opacity:1; }
+    .custom-site-add:focus-visible { outline:2px solid var(--accent-soft); outline-offset:3px; }
+    .custom-site-plus {
+      display:grid; place-items:center; flex:0 0 auto;
+      width:clamp(42px,6.4vmin,66px); height:clamp(42px,6.4vmin,66px);
+      min-width:0; min-height:0; border-radius:1.35vmin;
+      border:1px solid rgba(155,207,218,.2);
+      background:linear-gradient(145deg,rgba(75,139,157,.2),rgba(35,67,85,.16));
+      color:var(--accent-soft); font-size:clamp(1.5rem,2.8vmin,2.2rem);
+      line-height:1; font-weight:300;
+      box-shadow:0 8px 18px -12px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1);
+      transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease;
+    }
+    .custom-site-add:hover .custom-site-plus {
+      transform:translateY(-2px) scale(1.045);
+      border-color:var(--theme-hover-border);
+      background:var(--theme-hover-bg);
+      box-shadow:0 0 20px var(--theme-hover-glow),inset 0 1px 0 rgba(255,255,255,.15);
+    }
+    .custom-site-add-copy { display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; }
+    .custom-site-add-copy strong { font-size:clamp(.68rem,1.25vmin,.86rem); font-weight:650; letter-spacing:.015em; color:inherit; }
+    .custom-site-add-copy small { font-size:clamp(.56rem,.95vmin,.68rem); font-weight:450; color:var(--text-muted); opacity:.78; }
+    .custom-site-add:hover .custom-site-add-copy small { color:var(--text-primary); opacity:.72; }
+    .custom-site-remove { opacity:.0; transform:scale(.88); transition:opacity .18s ease,transform .18s ease; }
+    .custom-site-slot:hover .custom-site-remove,.custom-site-slot:focus-within .custom-site-remove { opacity:1; transform:scale(1); }
+    .custom-site-dialog {
+      max-height:min(88dvh,620px); overflow:auto;
+      border-color:rgba(175,205,230,.2);
+      background:linear-gradient(155deg,rgba(21,29,46,.985),rgba(9,14,25,.99));
+      box-shadow:0 30px 90px rgba(0,0,0,.68),0 1px 0 rgba(255,255,255,.07) inset;
+      backdrop-filter:blur(24px);
+    }
+    .custom-site-dialog h2 { font-size:1.22rem; letter-spacing:-.025em; }
+    .custom-site-dialog p { line-height:1.55; }
+    .custom-site-dialog label { margin-top:16px; font-weight:600; letter-spacing:.025em; }
+    .custom-site-dialog input { min-height:44px; transition:border-color .18s ease,background .18s ease,box-shadow .18s ease; }
+    .custom-site-dialog input:focus { outline:none; border-color:var(--theme-hover-border); background:rgba(255,255,255,.075); box-shadow:0 0 0 3px var(--theme-hover-glow); }
+    .custom-site-dialog-actions button { min-height:40px; padding:9px 16px; transition:transform .18s ease,background .18s ease,border-color .18s ease; }
+    .custom-site-dialog-actions button:hover { transform:translateY(-1px); border-color:var(--theme-hover-border); }
+    .custom-site-dialog-actions button[type="submit"] { color:var(--text-primary); background:var(--theme-hover-bg); box-shadow:0 5px 18px -12px var(--theme-hover-glow),inset 0 1px 0 rgba(255,255,255,.1); }
+
+    .custom-site-dialog { max-height:min(88dvh,690px); overflow:auto; padding:22px; border-color:rgba(160,195,218,.2); background:linear-gradient(155deg,rgba(21,29,46,.985),rgba(9,14,25,.99)); box-shadow:0 30px 90px rgba(0,0,0,.68),0 1px 0 rgba(255,255,255,.07) inset; backdrop-filter:blur(24px); }
+    .custom-site-dialog [hidden] { display:none !important; }
+    .custom-site-dialog-heading { margin-bottom:18px; }
+    .custom-site-dialog-eyebrow { display:block; margin-bottom:8px; color:var(--accent-soft); font-size:.58rem; font-weight:750; letter-spacing:.16em; }
+    .custom-site-dialog-heading h2 { margin:0 0 6px; font-size:1.25rem; letter-spacing:-.035em; }
+    .custom-site-dialog-heading p { margin:0; color:var(--text-muted); font-size:.78rem; line-height:1.5; }
+    .custom-site-presets { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .custom-site-preset { display:flex; align-items:center; gap:10px; min-width:0; min-height:62px; padding:10px; border:1px solid rgba(174,201,221,.13); border-radius:12px; color:var(--text-primary); background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025)); cursor:pointer; text-align:left; font:600 .77rem Inter,system-ui,sans-serif; transition:transform .18s,border-color .18s,background .18s,box-shadow .18s; }
+    .custom-site-preset:hover,.custom-site-preset:focus-visible { transform:translateY(-2px); border-color:var(--theme-hover-border); background:var(--theme-hover-bg); box-shadow:0 8px 22px -14px var(--theme-hover-glow),inset 0 1px 0 rgba(255,255,255,.08); outline:none; }
+    .custom-site-brand { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; border-radius:10px; background:rgba(255,255,255,.075); }
+    .custom-site-brand svg { display:block; width:21px; height:21px; }
+    .custom-site-brand.instagram { color:#E4405F; background:rgba(228,64,95,.12); }
+    .custom-site-brand.x-brand { color:#fff; background:rgba(255,255,255,.09); }
+    .custom-site-brand.tiktok { color:#fff; background:linear-gradient(135deg,rgba(37,244,238,.14),rgba(254,44,85,.14)); }
+    .custom-site-brand.facebook { color:#4f91ff; background:rgba(8,102,255,.13); }
+    .custom-site-preset-arrow { margin-left:auto; color:var(--text-muted); font-size:.9rem; opacity:.65; }
+    .custom-site-other { display:flex; align-items:center; gap:11px; width:100%; min-height:62px; margin-top:10px; padding:10px 12px; border:1px dashed rgba(160,195,218,.25); border-radius:12px; color:var(--text-primary); background:rgba(255,255,255,.025); cursor:pointer; text-align:left; font:inherit; transition:border-color .18s,background .18s,transform .18s; }
+    .custom-site-other:hover { transform:translateY(-1px); border-color:var(--theme-hover-border); background:var(--theme-hover-bg); }
+    .custom-site-other-plus { display:grid; place-items:center; width:36px; height:36px; border-radius:10px; color:var(--accent-soft); background:rgba(110,180,195,.1); font-size:1.4rem; }
+    .custom-site-other strong,.custom-site-other small { display:block; }
+    .custom-site-other strong { font-size:.76rem; }
+    .custom-site-other small { margin-top:3px; color:var(--text-muted); font-size:.65rem; }
+    .custom-site-tile-icon { display:grid; place-items:center; }
+    .custom-site-tile-icon img { display:block; width:70%; height:70%; object-fit:contain; }
+    @media(max-width:420px) { .custom-site-dialog { padding:17px; } .custom-site-presets { gap:7px; } .custom-site-preset { gap:8px; padding:8px; font-size:.7rem; } .custom-site-brand { flex-basis:32px; width:32px; height:32px; } }
+
+    @media (hover:none) { .custom-site-remove { opacity:1; transform:none; } }
+    @media (max-width:520px) { .custom-site-add-copy small { display:none; } }
   </style>
 </head>
 <body>
@@ -2510,13 +2608,13 @@
             <div class="custom-site-slot" data-custom-site-slot="railscope">
               <button class="tile custom-site-add" type="button" data-add-custom-site="railscope" aria-label="Add your own website to this slot">
                 <span class="custom-site-plus" aria-hidden="true">+</span>
-                <span>Add website</span>
+                <span class="custom-site-add-copy"><strong>Add website</strong><small>Your shortcut</small></span>
               </button>
             </div>
             <div class="custom-site-slot" data-custom-site-slot="psydechat">
               <button class="tile custom-site-add" type="button" data-add-custom-site="psydechat" aria-label="Add your own website to this slot">
                 <span class="custom-site-plus" aria-hidden="true">+</span>
-                <span>Add website</span>
+                <span class="custom-site-add-copy"><strong>Add website</strong><small>Your shortcut</small></span>
               </button>
             </div>
           </div>
@@ -2613,15 +2711,25 @@
 
     <div class="footer">YOUR SPACE · YOUR INTERNET</div>
     <dialog class="custom-site-dialog" id="customSiteDialog" aria-labelledby="customSiteDialogTitle">
-      <form id="customSiteForm">
-        <h2 id="customSiteDialogTitle">Add your website</h2>
-        <p>This shortcut is saved only in this browser.</p>
+      <div class="custom-site-picker" id="customSitePicker">
+        <div class="custom-site-dialog-heading"><span class="custom-site-dialog-eyebrow">PERSONALISE YOUR DASHBOARD</span><h2 id="customSiteDialogTitle">Add a website</h2><p>Pick a popular site or add your own. Your shortcut stays in this browser.</p></div>
+        <div class="custom-site-presets" aria-label="Suggested websites">
+          <button type="button" class="custom-site-preset" data-site="instagram"><span class="custom-site-brand instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></span><span>Instagram</span><span class="custom-site-preset-arrow">↗</span></button>
+          <button type="button" class="custom-site-preset" data-site="x"><span class="custom-site-brand x-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-7.4L5.6 22H2.4l7.3-8.4L1.9 2h6.5l4.4 6.8L18.9 2Zm-1.1 18h1.7L7.4 3.9H5.6L17.8 20Z"/></svg></span><span>X / Twitter</span><span class="custom-site-preset-arrow">↗</span></button>
+          <button type="button" class="custom-site-preset" data-site="tiktok"><span class="custom-site-brand tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.6 7.2a6.8 6.8 0 0 1-4.2-1.5v8.1a5.8 5.8 0 1 1-5-5.7v3.1a2.8 2.8 0 1 0 2 2.7V2h3.1c.2 2.2 1.8 4 4.1 4.3v.9Z"/></svg></span><span>TikTok</span><span class="custom-site-preset-arrow">↗</span></button>
+          <button type="button" class="custom-site-preset" data-site="facebook"><span class="custom-site-brand facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.7h2.9l.4-3.4h-3.3V7.7c0-1 .3-1.7 1.7-1.7H17V3a21 21 0 0 0-2.6-.1c-2.6 0-4.4 1.6-4.4 4.5v2.5H7v3.4h3V22h3.5Z"/></svg></span><span>Facebook</span><span class="custom-site-preset-arrow">↗</span></button>
+        </div>
+        <button type="button" class="custom-site-other" id="customSiteOther"><span class="custom-site-other-plus">＋</span><span><strong>Other website</strong><small>Add any URL you like</small></span><span class="custom-site-preset-arrow">→</span></button>
+        <div class="custom-site-dialog-actions"><button type="button" id="customSiteCancel">Cancel</button></div>
+      </div>
+      <form id="customSiteForm" hidden>
+        <div class="custom-site-dialog-heading"><span class="custom-site-dialog-eyebrow">YOUR OWN SHORTCUT</span><h2 id="customSiteFormTitle">Add your website</h2><p>Enter a name and web address for your tile.</p></div>
         <label for="customSiteName">Website name</label>
         <input id="customSiteName" name="name" maxlength="32" placeholder="My website" required>
         <label for="customSiteUrl">Website address</label>
         <input id="customSiteUrl" name="url" type="url" placeholder="https://example.com" required>
         <div class="custom-site-dialog-actions">
-          <button type="button" id="customSiteCancel">Cancel</button>
+          <button type="button" id="customSiteBack">Back</button>
           <button type="submit">Save website</button>
         </div>
       </form>
@@ -3246,7 +3354,9 @@
         if (site && typeof site.name === 'string' && typeof site.url === 'string') {
           const link = document.createElement('a');
           link.className = 'tile'; link.href = site.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-          const icon = document.createElement('div'); icon.className = 'icon'; icon.textContent = site.name.trim().charAt(0).toUpperCase();
+          const icon = document.createElement('div'); icon.className = 'icon custom-site-tile-icon';
+          if (site.icon) { const image = document.createElement('img'); image.src = site.icon; image.alt = ''; image.loading = 'lazy'; icon.append(image); }
+          else icon.textContent = site.name.trim().charAt(0).toUpperCase();
           const label = document.createElement('span'); label.textContent = site.name;
           link.append(icon, label);
           const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'custom-site-remove';
@@ -3259,8 +3369,11 @@
           const add = document.createElement('button'); add.type = 'button'; add.className = 'tile custom-site-add';
           add.setAttribute('aria-label', 'Add your own website to this slot');
           const plus = document.createElement('span'); plus.className = 'custom-site-plus'; plus.setAttribute('aria-hidden','true'); plus.textContent = '+';
-          const label = document.createElement('span'); label.textContent = 'Add website';
-          add.append(plus,label); add.addEventListener('click', () => openCustomSiteDialog(key)); slot.append(add);
+          const copy = document.createElement('span'); copy.className = 'custom-site-add-copy';
+          const label = document.createElement('strong'); label.textContent = 'Add website';
+          const hint = document.createElement('small'); hint.textContent = 'Your shortcut';
+          copy.append(label,hint);
+          add.append(plus,copy); add.addEventListener('click', () => openCustomSiteDialog(key)); slot.append(add);
         }
       });
     }
@@ -3270,11 +3383,41 @@
       const form = document.getElementById('customSiteForm');
       form.reset();
       const existing = loadCustomSiteSlots()[slotKey];
+      const picker = document.getElementById('customSitePicker');
+      const form = document.getElementById('customSiteForm');
+      picker.hidden = !!existing; form.hidden = !existing;
+      document.getElementById('customSiteFormTitle').textContent = existing ? 'Edit your website' : 'Add your website';
       if (existing) { document.getElementById('customSiteName').value = existing.name; document.getElementById('customSiteUrl').value = existing.url; }
       dialog.showModal();
-      document.getElementById('customSiteName').focus();
+      if (existing) document.getElementById('customSiteName').focus();
     }
-    document.getElementById('customSiteCancel')?.addEventListener('click', () => document.getElementById('customSiteDialog').close());
+    const customSiteDialog = document.getElementById('customSiteDialog');
+    const customSitePresets = {
+      instagram:{name:'Instagram',url:'https://www.instagram.com/',icon:'https://cdn.simpleicons.org/instagram/E4405F'},
+      x:{name:'X / Twitter',url:'https://x.com/',icon:'https://cdn.simpleicons.org/x/FFFFFF'},
+      tiktok:{name:'TikTok',url:'https://www.tiktok.com/',icon:'https://cdn.simpleicons.org/tiktok/FFFFFF'},
+      facebook:{name:'Facebook',url:'https://www.facebook.com/',icon:'https://cdn.simpleicons.org/facebook/0866FF'}
+    };
+    function saveSuggestedCustomSite(key) {
+      const preset = customSitePresets[key];
+      if (!preset || !activeCustomSiteSlot) return;
+      const sites = loadCustomSiteSlots();
+      sites[activeCustomSiteSlot] = {...preset};
+      saveCustomSiteSlots(sites);
+      customSiteDialog.close();
+      renderCustomSiteSlots();
+    }
+    document.querySelectorAll('.custom-site-preset').forEach(button => button.addEventListener('click', () => saveSuggestedCustomSite(button.dataset.site)));
+    document.getElementById('customSiteOther')?.addEventListener('click', () => {
+      document.getElementById('customSitePicker').hidden = true;
+      document.getElementById('customSiteForm').hidden = false;
+      document.getElementById('customSiteName').focus();
+    });
+    document.getElementById('customSiteBack')?.addEventListener('click', () => {
+      document.getElementById('customSiteForm').hidden = true;
+      document.getElementById('customSitePicker').hidden = false;
+    });
+    document.getElementById('customSiteCancel')?.addEventListener('click', () => customSiteDialog.close());
     document.getElementById('customSiteForm')?.addEventListener('submit', event => {
       event.preventDefault();
       const form = event.currentTarget;
