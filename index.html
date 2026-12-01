@@ -2211,6 +2211,25 @@
     .custom-site-dialog-actions { display:flex; justify-content:flex-end; gap:9px; margin-top:20px; }
     .custom-site-dialog-actions button { padding:9px 14px; border:1px solid var(--card-border); border-radius:9px; color:var(--text-primary); background:rgba(255,255,255,.07); cursor:pointer; font:inherit; }
     .custom-site-dialog-actions button[type="submit"] { background:var(--theme-hover-bg); border-color:var(--theme-hover-border); }
+  
+    /* TRANSPORT MONITOR */
+    .transport-monitor-launcher{position:fixed;right:22px;bottom:22px;z-index:80;border:1px solid rgba(111,225,204,.28);border-radius:999px;padding:11px 16px;background:rgba(10,22,27,.88);backdrop-filter:blur(18px);color:#dffcf5;font:600 .78rem Inter,sans-serif;letter-spacing:.04em;box-shadow:0 10px 36px rgba(0,0,0,.28);cursor:pointer;display:none;align-items:center;gap:9px;transition:transform .2s,border-color .2s,background .2s}
+    .transport-monitor-launcher:hover{transform:translateY(-2px);border-color:rgba(111,225,204,.65);background:rgba(12,35,38,.96)}
+    .transport-monitor-launcher .tm-live-dot{width:7px;height:7px;border-radius:50%;background:#55dfb2;box-shadow:0 0 12px #55dfb2}
+    .transport-monitor-panel{position:fixed;right:22px;bottom:76px;z-index:81;width:min(390px,calc(100vw - 28px));max-height:min(620px,calc(100vh - 110px));overflow:auto;border:1px solid rgba(111,225,204,.2);border-radius:19px;background:rgba(10,16,23,.94);backdrop-filter:blur(24px);color:#eef7f5;box-shadow:0 22px 70px rgba(0,0,0,.48);display:none;font-family:Inter,sans-serif}
+    .transport-monitor-panel.open{display:block;animation:tm-rise .22s ease-out}
+    @keyframes tm-rise{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .tm-head{display:flex;align-items:center;justify-content:space-between;padding:16px 17px 13px;border-bottom:1px solid rgba(255,255,255,.07)}
+    .tm-brand{display:flex;align-items:center;gap:10px}.tm-mark{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(60,202,174,.22),rgba(50,119,150,.18));border:1px solid rgba(111,225,204,.25);font-size:17px}
+    .tm-brand strong{display:block;font-size:.88rem;letter-spacing:.01em}.tm-brand small{display:block;color:#819b9b;font-size:.65rem;margin-top:3px}
+    .tm-close{border:0;background:transparent;color:#8fa5a5;font-size:21px;cursor:pointer;padding:3px 7px}
+    .tm-body{padding:15px 17px 17px}.tm-station-row{display:flex;gap:8px}.tm-station-row input,.tm-key-field{width:100%;min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.055);color:#f0f8f6;padding:11px 12px;font:inherit;font-size:.78rem;outline:none}.tm-station-row input:focus,.tm-key-field:focus{border-color:rgba(87,218,190,.55)}
+    .tm-action{border:1px solid rgba(93,215,187,.28);border-radius:10px;background:rgba(57,177,154,.14);color:#baf6e8;padding:0 13px;font:600 .74rem Inter,sans-serif;cursor:pointer;white-space:nowrap}.tm-action:hover{background:rgba(57,177,154,.24)}
+    .tm-hint{font-size:.67rem;line-height:1.5;color:#819696;margin:9px 1px 0}.tm-status{font-size:.7rem;color:#9ab0ad;margin:13px 1px 8px;min-height:17px}.tm-results{display:grid;gap:6px;margin-top:9px}.tm-stop-option{width:100%;text-align:left;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(255,255,255,.04);padding:10px 11px;color:#e6f3f0;cursor:pointer}.tm-stop-option:hover{border-color:rgba(93,215,187,.4);background:rgba(57,177,154,.1)}.tm-stop-option strong{display:block;font-size:.75rem}.tm-stop-option small{display:block;color:#839b99;font-size:.65rem;margin-top:3px}
+    .tm-selected{display:flex;align-items:center;justify-content:space-between;margin:14px 0 9px}.tm-selected strong{font-size:.82rem}.tm-selected small{font-size:.62rem;color:#7f9a96}.tm-departures{display:grid;gap:7px}.tm-departure{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:9px;padding:10px;border:1px solid rgba(255,255,255,.07);border-radius:11px;background:rgba(255,255,255,.035)}.tm-time{font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;color:#c8fff0}.tm-destination{font-size:.72rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-service{font-size:.63rem;color:#819795;margin-top:4px}.tm-platform{font-size:.63rem;color:#b4c8c4;text-align:right}.tm-live{display:inline-block;color:#68e5b9;font-size:.57rem;margin-top:4px}.tm-scheduled{color:#d4c18b}.tm-footer{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#718986;font-size:.6rem}.tm-footer button{border:0;background:transparent;color:#a9e9dc;cursor:pointer;font:inherit}.tm-alert{padding:10px;border-radius:10px;background:rgba(229,173,81,.09);border:1px solid rgba(229,173,81,.18);font-size:.7rem;color:#e8d4a8;line-height:1.45}
+    .transport-settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px}.transport-settings-row p{color:var(--text-muted);font-size:.82rem;line-height:1.5}.transport-settings-toggle{width:42px;height:24px;accent-color:#55cdb0;flex:0 0 auto}.transport-settings-key{margin-top:13px}.transport-settings-key label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:6px}.transport-settings-key input{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:9px;background:rgba(255,255,255,.05);color:var(--text-primary);font:inherit;font-size:.8rem}.transport-settings-key small{display:block;color:var(--text-muted);font-size:.68rem;line-height:1.5;margin-top:7px}
+    @media(max-width:520px){.transport-monitor-launcher{right:12px;bottom:12px}.transport-monitor-panel{right:10px;bottom:64px;width:calc(100vw - 20px)}}
+
   </style>
 </head>
 <body>
@@ -2367,6 +2386,20 @@
             <button type="button" class="cancel-btn" id="addWorldClockBtn">＋ Add clock</button>
           </div>
           <small class="world-clock-help">Use an IANA time zone such as Europe/Paris, America/New_York or Australia/Perth. Daylight-saving changes are handled automatically.</small>
+        </div>
+
+
+        <div class="settings-group" id="transportMonitorSettings">
+          <h3>Transport Monitor</h3>
+          <div class="transport-settings-row">
+            <p>Show a live public-transport departure board on your dashboard. Disabled by default; your selected stop stays in this browser.</p>
+            <input class="transport-settings-toggle" type="checkbox" id="transportMonitorEnabled" aria-label="Enable Transport Monitor">
+          </div>
+          <div class="transport-settings-key">
+            <label for="transportMonitorApiKey">Transport for NSW API key (Sydney / NSW)</label>
+            <input id="transportMonitorApiKey" type="password" autocomplete="off" placeholder="Paste your TfNSW API key">
+            <small>Your key and chosen station are stored locally in this browser only. Get a key from the <a href="https://opendata.transport.nsw.gov.au/" target="_blank" rel="noopener" style="color:var(--accent-soft)">Transport Open Data Hub</a>. Other regions will need a supported local feed; worldwide live coverage is not assumed.</small>
+          </div>
         </div>
 
         <div class="settings-group">
@@ -2610,6 +2643,23 @@
 
       </div>
     </div>
+
+
+    <button type="button" class="transport-monitor-launcher" id="transportMonitorLauncher" aria-expanded="false"><span class="tm-live-dot"></span> TRANSPORT MONITOR</button>
+    <section class="transport-monitor-panel" id="transportMonitorPanel" aria-label="Transport Monitor">
+      <header class="tm-head"><div class="tm-brand"><span class="tm-mark">↗</span><span><strong>Transport Monitor</strong><small>Live departures · NSW</small></span></div><button class="tm-close" id="tmClose" aria-label="Close">×</button></header>
+      <div class="tm-body">
+        <div class="tm-station-row"><input id="tmStationSearch" type="search" placeholder="Search a station, wharf or stop…" autocomplete="off"><button class="tm-action" id="tmSearchButton">Search</button></div>
+        <p class="tm-hint">Choose any NSW stop. Your selection is private to this browser.</p>
+        <div class="tm-results" id="tmResults"></div>
+        <div class="tm-status" id="tmStatus" role="status">Add your TfNSW API key in Settings to get started.</div>
+        <div id="tmDepartureArea" hidden>
+          <div class="tm-selected"><strong id="tmSelectedName"></strong><small id="tmUpdated"></small></div>
+          <div class="tm-departures" id="tmDepartures"></div>
+          <div class="tm-footer"><span id="tmDataMode">Awaiting live data</span><button type="button" id="tmRefresh">↻ Refresh</button></div>
+        </div>
+      </div>
+    </section>
 
     <div class="footer">YOUR SPACE · YOUR INTERNET</div>
     <dialog class="custom-site-dialog" id="customSiteDialog" aria-labelledby="customSiteDialogTitle">
@@ -4432,5 +4482,114 @@
       });
     }
   </script>
+
+  <script>
+  (() => {
+    const KEY = 'nu_tab_transport_monitor_v1';
+    const $ = id => document.getElementById(id);
+    const state = { enabled:false, apiKey:'', stop:null, timer:null, busy:false };
+    const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } };
+    const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({enabled:state.enabled,apiKey:state.apiKey,stop:state.stop})); } catch (_) {} };
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const status = message => { $('tmStatus').textContent = message; };
+    const api = async (path, params) => {
+      const url = new URL('https://api.transport.nsw.gov.au/v1/tp/' + path);
+      Object.entries(params).forEach(([key,value]) => url.searchParams.set(key,value));
+      const response = await fetch(url, {headers:{Authorization:'apikey ' + state.apiKey,Accept:'application/json'}});
+      if (!response.ok) throw new Error(response.status === 401 || response.status === 403 ? 'API key rejected. Check the key in Settings.' : 'Transport API returned ' + response.status + '.');
+      return response.json();
+    };
+    const showLauncher = () => {
+      $('transportMonitorLauncher').style.display = state.enabled ? 'inline-flex' : 'none';
+      if (!state.enabled) { $('transportMonitorPanel').classList.remove('open'); $('transportMonitorLauncher').setAttribute('aria-expanded','false'); }
+    };
+    const findStops = async query => {
+      if (!state.apiKey) { status('Add your TfNSW API key in Settings first.'); return; }
+      if (!query.trim()) { status('Enter a station, wharf or stop name.'); return; }
+      status('Searching NSW stops…'); $('tmResults').replaceChildren(); $('tmDepartureArea').hidden = true;
+      try {
+        const data = await api('stop_finder',{outputFormat:'rapidJSON',type_sf:'any',name_sf:query.trim(),coordOutputFormat:'EPSG:4326',anyMaxSizeHitList:'12',TfNSWSF:'true'});
+        const locations = data.locations || data.stopFinder || data.results || [];
+        if (!locations.length) { status('No matching stops found. Try a nearby suburb or a shorter name.'); return; }
+        status('Choose the correct stop from the results.');
+        $('tmResults').innerHTML = locations.map((loc,index) => {
+          const name = loc.name || loc.disassembledName || loc.matchingName || 'Unnamed stop';
+          const detail = [loc.type,loc.parent?.name,loc.disassembledName].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i&&v!==name).join(' · ');
+          return '<button type="button" class="tm-stop-option" data-stop-index="'+index+'"><strong>'+esc(name)+'</strong><small>'+esc(detail || loc.id || 'NSW public transport stop')+'</small></button>';
+        }).join('');
+        $('tmResults').querySelectorAll('[data-stop-index]').forEach(button => button.addEventListener('click', () => {
+          const loc = locations[Number(button.dataset.stopIndex)];
+          const id = loc.id || loc.stopId || loc.identifier;
+          if (!id) { status('This result did not include a usable stop ID.'); return; }
+          state.stop = {id:String(id),name:loc.name || loc.disassembledName || 'Selected stop'};
+          persist(); $('tmResults').replaceChildren(); loadDepartures();
+        }));
+      } catch(error) { status(error.message || 'Could not search stops.'); }
+    };
+    const toDate = value => {
+      if (!value) return null;
+      if (typeof value === 'number') return new Date(value);
+      const text = String(value);
+      if (/^\d{12}$/.test(text)) return new Date(Number(text.slice(0,4)),Number(text.slice(4,6))-1,Number(text.slice(6,8)),Number(text.slice(8,10)),Number(text.slice(10,12)));
+      const parsed = new Date(text);
+      return Number.isNaN(parsed.getTime()) ? null : parsed;
+    };
+    const loadDepartures = async () => {
+      if (!state.enabled || !state.stop || !state.apiKey || state.busy) return;
+      state.busy = true; status('Updating departures…');
+      try {
+        const now = new Date();
+        const pad = n => String(n).padStart(2,'0');
+        const data = await api('departure_mon',{outputFormat:'rapidJSON',coordOutputFormat:'EPSG:4326',mode:'direct',type_dm:'stop',name_dm:state.stop.id,depArrMacro:'dep',itdDate:now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate()),itdTime:pad(now.getHours())+pad(now.getMinutes()),TfNSWDM:'true',TfNSWTR:'true'});
+        const events = data.stopEvents || data.departures || data.events || [];
+        $('tmSelectedName').textContent = state.stop.name;
+        $('tmUpdated').textContent = 'Updated ' + new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+        $('tmDepartureArea').hidden = false;
+        if (!events.length) { $('tmDepartures').innerHTML = '<div class="tm-alert">No upcoming departures were returned for this stop.</div>'; status('No departures returned.'); $('tmDataMode').textContent='No services'; return; }
+        $('tmDepartures').innerHTML = events.slice(0,9).map(event => {
+          const transport = event.transportation || event.service || {};
+          const destination = transport.destination?.name || event.destination?.name || event.destination || transport.description || 'Service';
+          const number = transport.number || transport.name || event.number || '';
+          const planned = toDate(event.departureTimePlanned || event.departureTime || event.time);
+          const estimated = toDate(event.departureTimeEstimated || event.estimatedDepartureTime);
+          const actual = estimated || planned;
+          const time = actual ? actual.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : '--:--';
+          const minutes = actual ? Math.max(0,Math.round((actual.getTime()-Date.now())/60000)) : null;
+          const countdown = minutes === null ? '' : minutes <= 0 ? 'Due' : minutes + ' min';
+          const platform = event.location?.properties?.platformName || event.platform || event.properties?.platformName || '';
+          const isLive = !!estimated;
+          return '<article class="tm-departure"><div><div class="tm-time">'+esc(time)+'</div><div class="tm-service">'+esc(countdown)+'</div></div><div><div class="tm-destination">'+esc(destination)+'</div><div class="tm-service">'+esc(number || transport.product?.name || transport.description || 'Public transport')+'</div><span class="'+(isLive?'tm-live':'tm-live tm-scheduled')+'">'+(isLive?'● REAL-TIME ESTIMATE':'SCHEDULED')+'</span></div><div class="tm-platform">'+(platform?'Platform '+esc(platform):'')+'</div></article>';
+        }).join('');
+        const liveCount = events.filter(event => event.departureTimeEstimated || event.estimatedDepartureTime).length;
+        $('tmDataMode').textContent = liveCount ? liveCount + ' real-time estimates · ' + events.length + ' services' : 'Scheduled times · no live estimates supplied';
+        status('Departures loaded. Times are shown in your local timezone.');
+      } catch(error) { status(error.message || 'Could not load departures.'); }
+      finally { state.busy = false; }
+    };
+    const init = () => {
+      const saved = read();
+      state.enabled = saved.enabled === true; state.apiKey = saved.apiKey || ''; state.stop = saved.stop || null;
+      $('transportMonitorEnabled').checked = state.enabled;
+      $('transportMonitorApiKey').value = state.apiKey;
+      showLauncher();
+      $('transportMonitorEnabled').addEventListener('change', event => {
+        state.enabled = event.target.checked; persist(); showLauncher();
+        if (state.enabled) { $('transportMonitorPanel').classList.add('open'); $('transportMonitorLauncher').setAttribute('aria-expanded','true'); status(state.apiKey ? 'Search for your station to begin.' : 'Add your TfNSW API key in Settings to get started.'); }
+        else { clearInterval(state.timer); state.timer = null; }
+      });
+      $('transportMonitorApiKey').addEventListener('change', event => { state.apiKey = event.target.value.trim(); persist(); status(state.apiKey ? 'API key saved locally. Search for a stop.' : 'Add your TfNSW API key in Settings first.'); });
+      $('transportMonitorLauncher').addEventListener('click', () => { const open = $('transportMonitorPanel').classList.toggle('open'); $('transportMonitorLauncher').setAttribute('aria-expanded',String(open)); if(open && state.stop) loadDepartures(); });
+      $('tmClose').addEventListener('click', () => { $('transportMonitorPanel').classList.remove('open'); $('transportMonitorLauncher').setAttribute('aria-expanded','false'); });
+      $('tmSearchButton').addEventListener('click', () => findStops($('tmStationSearch').value));
+      $('tmStationSearch').addEventListener('keydown', event => { if(event.key==='Enter') findStops(event.target.value); });
+      $('tmRefresh').addEventListener('click', loadDepartures);
+      if (state.enabled) { status(state.apiKey ? (state.stop ? 'Restoring your saved stop…' : 'Search for your station to begin.') : 'Add your TfNSW API key in Settings to get started.'); if(state.stop && state.apiKey) loadDepartures(); }
+      if (state.enabled) state.timer = setInterval(loadDepartures,30000);
+      $('tmStationSearch').addEventListener('input', () => { if ($('tmStationSearch').value.trim().toLowerCase()==='circular quay') $('tmStationSearch').setAttribute('data-demo','true'); });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
+  })();
+  </script>
+
 </body>
 </html>
