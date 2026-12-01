@@ -2044,9 +2044,7 @@
     body.blackout-mode #ambient-wallpaper { opacity:0 !important; }
     .wallpaper-scene,.ambient-caustics,.ambient-particles,
     #weather-atmosphere,.ocean-light-rays,.ocean-caustic-shimmer,.ocean-drift-particles { display:none !important; }
-    @media (prefers-reduced-motion:reduce) {
-      .pixel-parallax { animation:none !important; transform:none !important; }
-    }
+    body.wallpaper-motion-off .pixel-parallax { animation-play-state:paused !important; }
 
     /* Premium depth without changing Bento geometry. */
     .weather,.world-clock,.search-form,.category-group,.tile,#stealth-widget,#theme-controls,.dropdown-menu,.slash-menu {
@@ -2804,7 +2802,6 @@
 
       let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='city',drops=[],bubbles=[],stars=[],cars=[];
       let nextLightning=520,lightningUntil=0,nextShootingStar=180,shootingStart=-1000;
-      const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
       const motionEnabled=()=>document.getElementById('weatherAmbienceToggle')?.checked!==false;
       const rand=(min,max)=>min+Math.random()*(max-min);
 
@@ -2950,15 +2947,20 @@
         if(now-lastFrame>=33){frame++;draw();lastFrame=now;}
         raf=requestAnimationFrame(tick);
       }
-      function start(){if(reducedMotion.matches||document.hidden||raf)return;raf=requestAnimationFrame(tick);}
+      function start(){if(!motionEnabled()||document.hidden||raf)return;raf=requestAnimationFrame(tick);}
       function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+      function setMotionEnabled(enabled){
+        document.body.classList.toggle('wallpaper-motion-off',!enabled);
+        if(enabled)start();
+        else {stop();draw();}
+      }
       function setScene(next){scene=WALLPAPER_PRESETS.includes(next)?next:'city';document.body.dataset.wallpaper=scene;frame=0;draw();}
       window.addEventListener('resize',resize,{passive:true});
       document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('wallpaper-paused',document.hidden);if(document.hidden)stop();else start();});
-      reducedMotion.addEventListener?.('change',()=>{stop();draw();start();});
-      document.getElementById('weatherAmbienceToggle')?.addEventListener('change',draw);
-      resize();start();
-      return {setScene,draw};
+      document.getElementById('weatherAmbienceToggle')?.addEventListener('change',event=>setMotionEnabled(event.target.checked));
+      resize();
+      setMotionEnabled(motionEnabled());
+      return {setScene,draw,setMotionEnabled};
     }
 
     window.pixelWorld = createPixelWorld();
@@ -3072,6 +3074,7 @@
       applyTheme();
       applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false, false);
       document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
+      window.pixelWorld?.setMotionEnabled(document.getElementById('weatherAmbienceToggle').checked);
       applyWallpaper(localStorage.getItem('nu_tab_wallpaper') || 'city', false);
 
       applyConfig();
@@ -4175,6 +4178,7 @@
       }
       document.getElementById('weatherAmbienceToggle').addEventListener('change', (event) => {
         try { localStorage.setItem('nu_tab_weather_ambience', String(event.target.checked)); } catch (error) {}
+        window.pixelWorld?.setMotionEnabled(event.target.checked);
         setWeatherAtmosphere(lastWeatherData);
       });
       
