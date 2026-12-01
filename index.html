@@ -2169,7 +2169,7 @@
       .wallpaper-swatch { flex-basis:34px; width:34px; height:28px; }
     }
 
-    .world-clock-manage { display:block; margin:.55rem auto .9rem; padding:.42rem .85rem; color:var(--text-muted); background:rgba(18,24,39,.48); border:1px solid var(--card-border); border-radius:999px; font:600 .68rem/1.2 inherit; letter-spacing:.04em; cursor:pointer; transition:color .2s,border-color .2s,background .2s,box-shadow .2s; }
+    .world-clock-manage { display:block; margin:.55rem auto .9rem; padding:.42rem .85rem; color:var(--text-muted); background:rgba(18,24,39,.48); border:1px solid var(--card-border); border-radius:999px; font:inherit; font-size:.68rem; font-weight:600; line-height:1.2; letter-spacing:.04em; cursor:pointer; transition:color .2s,border-color .2s,background .2s,box-shadow .2s; }
     .world-clock-manage:hover { color:var(--accent-soft); border-color:var(--theme-hover-border); background:var(--theme-hover-bg); box-shadow:0 0 16px var(--theme-hover-glow); }
     .settings-help,.world-clock-help { display:block; color:var(--text-muted); font-size:.78rem; line-height:1.5; margin:-.25rem 0 .8rem; }
     .world-clock-settings-list { display:grid; gap:.45rem; margin:.7rem 0 1rem; }
@@ -3129,7 +3129,7 @@
         const details=document.createElement('div');details.className='world-clock-setting-name';
         const name=document.createElement('input');name.type='text';name.value=clock.label;name.maxLength=28;name.setAttribute('aria-label','Display name for '+clock.city);
         name.addEventListener('change',function(){clock.label=name.value.trim()||clock.city;name.value=clock.label;});
-        name.style.cssText='width:100%;max-width:220px;padding:.35rem .45rem;border-radius:7px;border:1px solid var(--card-border);background:rgba(5,9,18,.45);color:var(--text-primary);font:600 .8rem inherit;';
+        name.style.cssText='width:100%;max-width:220px;padding:.35rem .45rem;border-radius:7px;border:1px solid var(--card-border);background:rgba(5,9,18,.45);color:var(--text-primary);font:inherit; font-size:.8rem; font-weight:600;';
         const zone=document.createElement('small');zone.textContent=clock.city+' · '+clock.zone;
         details.append(name,zone);
         const actions=document.createElement('div');actions.className='world-clock-setting-actions';
