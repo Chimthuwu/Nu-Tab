@@ -1981,11 +1981,10 @@
     .theme-divider { height:1px; background:var(--skin-border); margin:.1rem 0; }
     @media (max-width:560px) { #theme-controls { width:min(330px,calc(100vw - 16px)); right:-3px; } }
 
-    /* ----- LIVING PIXEL CITY ----- */
+    /* ----- LIVING WALLPAPER WORLDS ----- */
     #ambient-wallpaper {
       position:fixed; inset:0; z-index:0; overflow:hidden;
-      pointer-events:none; isolation:isolate; background:#090d20;
-      contain:paint;
+      pointer-events:none; isolation:isolate; background:#070b18; contain:paint;
     }
     .pixel-city-sky {
       position:absolute; inset:0;
@@ -1993,49 +1992,52 @@
         linear-gradient(180deg,rgba(7,10,29,.08),rgba(9,13,31,.02) 44%,rgba(6,10,24,.72) 100%),
         url("https://spritepilot.com/free-assets/backgrounds/night-city/night-city-1-sky.png") center / 100% 100% no-repeat,
         #10142f;
-      filter:hue-rotate(calc(var(--city-hue,0deg) + var(--pixel-hue,250deg))) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
       image-rendering:pixelated;
     }
     .pixel-parallax {
       position:absolute; inset:0 auto 0 0; width:200%; height:100%;
-      display:flex; overflow:visible; will-change:transform;
-      image-rendering:pixelated;
-      filter:hue-rotate(var(--city-hue,0deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      display:flex; overflow:visible; will-change:transform; image-rendering:pixelated;
+      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
     }
     .pixel-parallax img {
       display:block; flex:0 0 50%; width:50%; height:100%;
       object-fit:fill; image-rendering:pixelated; image-rendering:crisp-edges;
       user-select:none; -webkit-user-drag:none;
     }
-    .pixel-parallax-far { animation:cityDriftFar 180s linear infinite; opacity:.82; }
+    /* Deliberately faster than the previous barely-perceptible 72–180s drift. */
+    .pixel-parallax-far { animation:cityDriftFar 72s linear infinite; opacity:.82; }
+    .pixel-parallax-middle { animation:cityDriftMiddle 46s linear infinite; }
+    .pixel-parallax-near { animation:cityDriftNear 29s linear infinite; }
     body.wallpaper-paused .pixel-parallax { animation-play-state:paused !important; }
-    .pixel-parallax-middle { animation:cityDriftMiddle 105s linear infinite; }
-    .pixel-parallax-near { animation:cityDriftNear 72s linear infinite; }
     @keyframes cityDriftFar { from{transform:translateX(0)} to{transform:translateX(-50%)} }
     @keyframes cityDriftMiddle { from{transform:translateX(0)} to{transform:translateX(-50%)} }
     @keyframes cityDriftNear { from{transform:translateX(0)} to{transform:translateX(-50%)} }
     .pixel-city-vignette {
-      position:absolute; inset:0;
-      background:
-        linear-gradient(180deg,rgba(4,7,19,.14),transparent 24% 62%,rgba(3,6,17,.52)),
+      position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(180deg,rgba(4,7,19,.14),transparent 24% 62%,rgba(3,6,17,.52)),
         radial-gradient(ellipse at 50% 44%,transparent 26%,rgba(3,6,17,.3) 100%);
       box-shadow:inset 0 0 140px rgba(2,5,16,.38);
     }
     #pixel-world {
-      position:absolute; inset:0; display:block; width:100%; height:100%;
-      image-rendering:pixelated; image-rendering:crisp-edges;
-      mix-blend-mode:screen; opacity:.92;
+      position:absolute; inset:0; z-index:4; display:block; width:100%; height:100%;
+      image-rendering:auto; mix-blend-mode:screen; opacity:.94;
     }
-    body[data-wallpaper="rain-window"] .pixel-city-sky,
-    body[data-wallpaper="rain-window"] .pixel-parallax { --city-hue:24deg; }
-    body[data-wallpaper="neon-alley"] .pixel-city-sky,
-    body[data-wallpaper="neon-alley"] .pixel-parallax { --city-hue:76deg; }
-    body[data-wallpaper="rain-window"] .pixel-city-vignette {
-      background:linear-gradient(180deg,rgba(5,13,32,.12),rgba(12,28,53,.08) 48%,rgba(4,10,26,.68)),radial-gradient(ellipse at 50% 45%,transparent 24%,rgba(5,13,30,.3) 100%);
-    }
-    body[data-wallpaper="neon-alley"] .pixel-city-vignette {
-      background:linear-gradient(180deg,rgba(20,4,28,.12),rgba(12,4,28,.04) 48%,rgba(8,4,20,.7)),radial-gradient(ellipse at 50% 45%,transparent 24%,rgba(12,3,25,.34) 100%);
-    }
+    body[data-wallpaper="ambient"] #ambient-wallpaper { background:#080a19; }
+    body[data-wallpaper="underwater"] #ambient-wallpaper { background:#031a2b; }
+    body[data-wallpaper="space"] #ambient-wallpaper { background:#040611; }
+    body[data-wallpaper="ambient"] .pixel-city-sky,
+    body[data-wallpaper="ambient"] .pixel-parallax,
+    body[data-wallpaper="ambient"] .pixel-city-vignette,
+    body[data-wallpaper="underwater"] .pixel-city-sky,
+    body[data-wallpaper="underwater"] .pixel-parallax,
+    body[data-wallpaper="underwater"] .pixel-city-vignette,
+    body[data-wallpaper="space"] .pixel-city-sky,
+    body[data-wallpaper="space"] .pixel-parallax,
+    body[data-wallpaper="space"] .pixel-city-vignette { display:none; }
+    body[data-wallpaper="ambient"] #pixel-world,
+    body[data-wallpaper="underwater"] #pixel-world,
+    body[data-wallpaper="space"] #pixel-world { mix-blend-mode:normal; opacity:1; }
     body::before { opacity:0 !important; }
     body { background:#080d18 !important; }
     body.blackout-mode #ambient-wallpaper { opacity:0 !important; }
@@ -2043,7 +2045,6 @@
     #weather-atmosphere,.ocean-light-rays,.ocean-caustic-shimmer,.ocean-drift-particles { display:none !important; }
     @media (prefers-reduced-motion:reduce) {
       .pixel-parallax { animation:none !important; transform:none !important; }
-      #pixel-world { display:none; }
     }
 
     /* Premium depth without changing Bento geometry. */
@@ -2124,7 +2125,11 @@
     .wallpaper-credit { color:var(--skin-muted); font-size:.54rem; line-height:1.35; text-align:right; }
     .wallpaper-credit a { color:var(--accent-soft); text-decoration:none; }
     .wallpaper-credit a:hover { text-decoration:underline; }
-    .wallpaper-ambient { background:radial-gradient(ellipse at 70% 20%,#62d1d0,transparent 40%),linear-gradient(135deg,#16172c,#6353a5 60%,#0b2935); }
+    .wallpaper-ambient { background:radial-gradient(ellipse at 72% 22%,#70e3d0 0%,transparent 34%),radial-gradient(ellipse at 24% 72%,#6955c9 0%,transparent 42%),linear-gradient(135deg,#090d20,#18233e 55%,#101426); }
+    .wallpaper-city { background:linear-gradient(180deg,#10182b 0 46%,#1b3040 47% 66%,#07101b 67%); }
+    .wallpaper-city::after { content:""; position:absolute; inset:36% 0 0; background:repeating-linear-gradient(90deg,#07101b 0 5px,#25435a 6px 8px,#091522 9px 13px); }
+    .wallpaper-ocean { background:radial-gradient(ellipse at 50% 10%,#9be9e9,transparent 36%),linear-gradient(180deg,#0b607b,#07354d 62%,#031421); }
+    .wallpaper-stars { background:radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 78% 48%,#b6d8ff 0 1px,transparent 1.5px),radial-gradient(ellipse at 70% 25%,#5d3e9c,transparent 48%),linear-gradient(135deg,#050817,#101b37 65%,#040611); }
     .wallpaper-city { background:linear-gradient(180deg,#11162b 0%,#332344 65%,#07101b 66%); position:relative; }
     .wallpaper-city::after { content:""; display:block; width:100%; height:52%; margin-top:15px; background:repeating-linear-gradient(90deg,#091725 0 6px,#132e42 7px 9px,#08121d 10px 15px); clip-path:polygon(0 35%,15% 35%,15% 0,27% 0,27% 50%,44% 50%,44% 13%,57% 13%,57% 0,69% 0,69% 35%,84% 35%,84% 12%,100% 12%,100% 100%,0 100%); }
     .wallpaper-mountains { background:linear-gradient(180deg,#1a1c38,#9b6877 58%,#15202b 59%); position:relative; }
@@ -2168,10 +2173,21 @@
 <body>
   <div id="ambient-wallpaper" aria-hidden="true">
     <div class="pixel-city-sky"></div>
-    <div class="pixel-parallax pixel-parallax-far" data-speed="0.2">
+    <div class="pixel-parallax pixel-parallax-far">
       <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-2-far.png" alt="" />
       <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-2-far.png" alt="" />
     </div>
+    <div class="pixel-parallax pixel-parallax-middle">
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
+    </div>
+    <div class="pixel-parallax pixel-parallax-near">
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
+      <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-4-near.png" alt="" />
+    </div>
+    <canvas id="pixel-world"></canvas>
+    <div class="pixel-city-vignette"></div>
+  </div>
     <div class="pixel-parallax pixel-parallax-middle" data-speed="0.5">
       <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
       <img src="https://spritepilot.com/free-assets/backgrounds/night-city/night-city-3-middle.png" alt="" />
@@ -2233,15 +2249,16 @@
       </div>
       <div class="wallpaper-heading"><span>WALLPAPER ATMOSPHERE</span><small>Mix with any skin</small></div>
       <div class="wallpaper-grid" id="wallpaperGrid">
-        <button type="button" class="wallpaper-preset" data-wallpaper="rain-city" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-city"></i><span><b>Midnight Rain</b><small>Moonlit skyline and rainfall</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="rain-window" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-window"></i><span><b>Blue Hour</b><small>Cool, hazy city atmosphere</small></span></button>
-        <button type="button" class="wallpaper-preset" data-wallpaper="neon-alley" aria-pressed="false"><i class="wallpaper-swatch pixel-swatch pixel-swatch-alley"></i><span><b>Neon District</b><small>Vivid lights across the skyline</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="city" aria-pressed="false"><i class="wallpaper-swatch wallpaper-city"></i><span><b>Pixel City</b><small>Rain, traffic and living skyline</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="ambient" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ambient"></i><span><b>Ambient</b><small>Slow evolving colour fields</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="underwater" aria-pressed="false"><i class="wallpaper-swatch wallpaper-ocean"></i><span><b>Underwater</b><small>Caustics, rays and drifting bubbles</small></span></button>
+        <button type="button" class="wallpaper-preset" data-wallpaper="space" aria-pressed="false"><i class="wallpaper-swatch wallpaper-stars"></i><span><b>Deep Space</b><small>Nebulae and moving starfields</small></span></button>
       </div>
-      <div class="wallpaper-credit">Layered pixel-art skyline with drifting depth, pixel rain and occasional lightning.</div>
+      <div class="wallpaper-credit">Four distinct animated worlds. Select one to change the atmosphere.</div>
       <label class="weather-ambience-toggle">
         <input type="checkbox" id="weatherAmbienceToggle" checked>
         <i class="toggle-track"></i>
-        <span><b>Rain animation</b><small>Toggle falling rain and animated droplets</small></span>
+        <span><b>Atmosphere animation</b><small>Toggle background motion and particles</small></span>
       </label>
       <div class="theme-divider"></div>
       <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
@@ -2717,15 +2734,13 @@
       }
     }
 
-    const WALLPAPER_PRESETS = ['rain-city','rain-window','neon-alley'];
+    const WALLPAPER_PRESETS = ['city','ambient','underwater','space'];
     const WALLPAPER_LABELS = {
-      'rain-city': 'Midnight Rain',
-      'rain-window': 'Blue Hour',
-      'neon-alley': 'Neon District'
+      city: 'Pixel City', ambient: 'Ambient', underwater: 'Underwater', space: 'Deep Space'
     };
 
     function applyWallpaper(name, save = true) {
-      const selected = WALLPAPER_PRESETS.includes(name) ? name : 'rain-city';
+      const selected = WALLPAPER_PRESETS.includes(name) ? name : 'city';
       document.body.dataset.wallpaper = selected;
       document.querySelectorAll('.wallpaper-preset').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.wallpaper === selected));
@@ -2736,82 +2751,171 @@
       if (window.pixelWorld) window.pixelWorld.setScene(selected);
     }
 
-    // Four authored pixel-art layers create real depth. Their seamless copies
-    // drift independently while the canvas supplies weather and tiny light pulses.
+    // One real-time renderer drives four genuinely different environments.
+    // The city keeps its pixel-art layers; canvas adds visible traffic and rain.
+    // Other modes are rendered as evolving colour fields, caustics and starfields.
     function createPixelWorld() {
       const canvas = document.getElementById('pixel-world');
       if (!canvas) return null;
       const ctx = canvas.getContext('2d', { alpha: true });
       if (!ctx) return null;
 
-      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='rain-city',drops=[];
-      let nextLightning=520,lightningUntil=0;
+      let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='city',drops=[],bubbles=[],stars=[],cars=[];
+      let nextLightning=520,lightningUntil=0,nextShootingStar=180;
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-      const weatherEnabled=()=>document.getElementById('weatherAmbienceToggle')?.checked!==false;
+      const motionEnabled=()=>document.getElementById('weatherAmbienceToggle')?.checked!==false;
+      const rand=(min,max)=>min+Math.random()*(max-min);
 
       function resize() {
-        const scale=Math.max(1,Math.min(2,Math.round(Math.max(window.innerWidth,window.innerHeight)/900)));
+        const scale=Math.max(1,Math.min(2,Math.round(Math.max(window.innerWidth,window.innerHeight)/1100)));
         width=Math.max(320,Math.ceil(window.innerWidth/scale));
         height=Math.max(180,Math.ceil(window.innerHeight/scale));
-        canvas.width=width;
-        canvas.height=height;
-        drops=Array.from({length:Math.round(width*.24)},()=>({
-          x:Math.random()*width,y:Math.random()*height,
-          speed:1.2+Math.random()*3.2,length:4+Math.random()*9,
-          alpha:.18+Math.random()*.42,drift:.2+Math.random()*.9
-        }));
+        canvas.width=width; canvas.height=height;
+        drops=Array.from({length:Math.round(width*.2)},()=>({x:rand(0,width),y:rand(0,height),speed:rand(1.5,4.8),length:rand(5,13),alpha:rand(.16,.46),drift:rand(.2,1)}));
+        bubbles=Array.from({length:Math.max(18,Math.round(width/24))},()=>({x:rand(0,width),y:rand(0,height),r:rand(1.2,4.5),speed:rand(.18,.75),drift:rand(-.22,.22),phase:rand(0,Math.PI*2)}));
+        stars=Array.from({length:Math.max(90,Math.round(width*height/1900))},()=>({x:rand(0,width),y:rand(0,height),r:rand(.35,1.45),alpha:rand(.25,.95),phase:rand(0,Math.PI*2),speed:rand(.3,1.3),depth:rand(.2,1)}));
+        cars=Array.from({length:Math.max(7,Math.round(width/115))},(_,i)=>({x:rand(0,width),y:height*rand(.76,.91),speed:rand(.55,1.65)*(Math.random()<.5?-1:1),length:rand(5,12),color:['#67eaff','#ff4f9a','#ffd17a','#b8a3ff'][i%4],alpha:rand(.5,.95)}));
         draw();
+      }
+
+      function radial(x,y,r,inner,outer) {
+        const g=ctx.createRadialGradient(x,y,0,x,y,r);
+        g.addColorStop(0,inner); g.addColorStop(1,outer);
+        return g;
+      }
+
+      function drawCity(t) {
+        if (motionEnabled()) {
+          for (const car of cars) {
+            const x=((car.x+t*car.speed)%(width+40)+width+40)%(width+40)-20;
+            ctx.globalAlpha=car.alpha;
+            ctx.fillStyle=car.color;
+            ctx.shadowColor=car.color; ctx.shadowBlur=7;
+            ctx.fillRect(x,car.y,car.length,1.5);
+            ctx.shadowBlur=0;
+            ctx.globalAlpha=car.alpha*.3;
+            ctx.fillRect(x-(car.speed>0?8:-8),car.y,8,1);
+          }
+          ctx.globalAlpha=1;
+          if (motionEnabled()) {
+            for (const drop of drops) {
+              const x=Math.floor((drop.x+t*drop.drift)%(width+12)-6);
+              const y=Math.floor((drop.y+t*drop.speed)%(height+drop.length)-drop.length);
+              ctx.fillStyle=`rgba(171,215,245,${drop.alpha})`;
+              ctx.fillRect(x,y,1,Math.max(2,Math.round(drop.length)));
+            }
+          }
+        }
+        if (t>=nextLightning) { lightningUntil=t+3; nextLightning=t+600+Math.floor(Math.random()*850); }
+        if (t<lightningUntil) { ctx.fillStyle=`rgba(192,218,255,${.12*(lightningUntil-t)/3})`; ctx.fillRect(0,0,width,height); }
+      }
+
+      function drawAmbient(t) {
+        const time=motionEnabled()?t:0;
+        ctx.fillStyle='#080a19'; ctx.fillRect(0,0,width,height);
+        ctx.globalCompositeOperation='screen';
+        const fields=[
+          {x:.18,y:.28,r:.72,c:'rgba(34,188,173,.62)',p:.0009,q:.0011},
+          {x:.76,y:.22,r:.66,c:'rgba(100,75,214,.64)',p:-.0007,q:.001},
+          {x:.56,y:.82,r:.76,c:'rgba(23,111,153,.52)',p:.0006,q:-.0008},
+          {x:.92,y:.76,r:.5,c:'rgba(177,67,151,.3)',p:-.001,q:-.0006}
+        ];
+        for (let i=0;i<fields.length;i++) {
+          const f=fields[i],x=(f.x+Math.sin(time*f.p+i)*.12)*width,y=(f.y+Math.cos(time*f.q+i*1.7)*.13)*height;
+          ctx.fillStyle=radial(x,y,Math.max(width,height)*f.r,f.c,'rgba(0,0,0,0)');
+          ctx.fillRect(0,0,width,height);
+        }
+        ctx.globalCompositeOperation='source-over';
+        const shade=ctx.createLinearGradient(0,0,0,height);
+        shade.addColorStop(0,'rgba(4,7,20,.05)'); shade.addColorStop(1,'rgba(2,5,15,.48)');
+        ctx.fillStyle=shade; ctx.fillRect(0,0,width,height);
+      }
+
+      function drawUnderwater(t) {
+        const time=motionEnabled()?t:0;
+        const bg=ctx.createLinearGradient(0,0,0,height);
+        bg.addColorStop(0,'#0c6279'); bg.addColorStop(.24,'#08445f'); bg.addColorStop(1,'#031421');
+        ctx.fillStyle=bg; ctx.fillRect(0,0,width,height);
+        ctx.globalCompositeOperation='screen';
+        for (let i=0;i<7;i++) {
+          const x=width*(.08+i*.145)+Math.sin(time*.008+i)*width*.035;
+          const ray=ctx.createLinearGradient(x,0,x+width*.12,height*.82);
+          ray.addColorStop(0,'rgba(159,245,238,.16)'); ray.addColorStop(.65,'rgba(83,208,220,.035)'); ray.addColorStop(1,'rgba(30,160,190,0)');
+          ctx.fillStyle=ray; ctx.beginPath(); ctx.moveTo(x-width*.025,0); ctx.lineTo(x+width*.035,0); ctx.lineTo(x+width*.17,height); ctx.lineTo(x+width*.04,height); ctx.closePath(); ctx.fill();
+        }
+        ctx.strokeStyle='rgba(144,237,228,.12)'; ctx.lineWidth=1;
+        for (let row=0;row<8;row++) {
+          ctx.beginPath();
+          const y=height*(.08+row*.115);
+          for(let x=0;x<=width;x+=12) {
+            const yy=y+Math.sin(x*.018+time*.035+row)*5+Math.sin(x*.008-time*.022)*3;
+            if(x===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+          }
+          ctx.stroke();
+        }
+        ctx.globalCompositeOperation='source-over';
+        for(const b of bubbles) {
+          const y=((b.y-time*b.speed)%(height+20)+height+20)%(height+20)-10;
+          const x=b.x+Math.sin(time*.018+b.phase)*8;
+          ctx.beginPath();ctx.arc(x,y,b.r,0,Math.PI*2);
+          ctx.strokeStyle='rgba(183,245,247,.38)';ctx.lineWidth=.8;ctx.stroke();
+          ctx.beginPath();ctx.arc(x-b.r*.3,y-b.r*.3,Math.max(.4,b.r*.16),0,Math.PI*2);
+          ctx.fillStyle='rgba(230,255,255,.42)';ctx.fill();
+        }
+        const depth=ctx.createLinearGradient(0,0,0,height);
+        depth.addColorStop(0,'rgba(8,28,46,.02)');depth.addColorStop(1,'rgba(0,7,18,.5)');
+        ctx.fillStyle=depth;ctx.fillRect(0,0,width,height);
+      }
+
+      function drawSpace(t) {
+        const time=motionEnabled()?t:0;
+        ctx.fillStyle='#040611';ctx.fillRect(0,0,width,height);
+        ctx.globalCompositeOperation='screen';
+        ctx.fillStyle=radial(width*(.27+Math.sin(time*.003)*.035),height*.36,Math.max(width,height)*.58,'rgba(79,58,159,.34)','rgba(0,0,0,0)');
+        ctx.fillRect(0,0,width,height);
+        ctx.fillStyle=radial(width*(.75+Math.cos(time*.002)*.025),height*.58,Math.max(width,height)*.48,'rgba(20,104,148,.26)','rgba(0,0,0,0)');
+        ctx.fillRect(0,0,width,height);
+        ctx.globalCompositeOperation='source-over';
+        for(const s of stars) {
+          const x=(s.x-time*s.depth*.055+width)%width;
+          const a=s.alpha*(.55+.45*Math.sin(time*.035*s.speed+s.phase));
+          ctx.globalAlpha=Math.max(.08,a);
+          ctx.fillStyle='#dceaff';ctx.fillRect(x,s.y,s.r,s.r);
+        }
+        ctx.globalAlpha=1;
+        if(time>nextShootingStar) { nextShootingStar=time+220+Math.random()*320; }
+        const age=time-(nextShootingStar-220);
+        if(age>=0&&age<30) {
+          const x=width*.2+age*width*.025,y=height*.18+age*height*.012;
+          const tail=ctx.createLinearGradient(x-70,y-30,x,y);
+          tail.addColorStop(0,'rgba(155,210,255,0)');tail.addColorStop(1,'rgba(220,240,255,.85)');
+          ctx.strokeStyle=tail;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-70,y-30);ctx.lineTo(x,y);ctx.stroke();
+        }
+        const vignette=ctx.createRadialGradient(width/2,height/2,Math.min(width,height)*.18,width/2,height/2,Math.max(width,height)*.72);
+        vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,8,.55)');
+        ctx.fillStyle=vignette;ctx.fillRect(0,0,width,height);
       }
 
       function draw() {
         ctx.clearRect(0,0,width,height);
-        if (!weatherEnabled() || reducedMotion.matches) return;
-
-        // Pixel rain is drawn at a deliberately low internal resolution.
-        for (const drop of drops) {
-          const x=Math.floor((drop.x+frame*drop.drift)%(width+12)-6);
-          const y=Math.floor((drop.y+frame*drop.speed)%(height+drop.length)-drop.length);
-          ctx.fillStyle=`rgba(171,215,245,${drop.alpha})`;
-          ctx.fillRect(x,y,1,Math.max(2,Math.round(drop.length)));
-          if (y>height*.72 && y<height*.94 && frame%5===0) {
-            ctx.fillStyle='rgba(114,218,231,.3)';
-            ctx.fillRect(x-1,y+drop.length,3,1);
-          }
-        }
-
-        if (scene!=='rain-window' && frame>=nextLightning) {
-          lightningUntil=frame+3;
-          nextLightning=frame+600+Math.floor(Math.random()*850);
-        }
-        if (frame<lightningUntil) {
-          ctx.fillStyle=`rgba(192,218,255,${.11*(lightningUntil-frame)/3})`;
-          ctx.fillRect(0,0,width,height);
-        }
+        if(scene==='city') drawCity(frame);
+        else if(scene==='ambient') drawAmbient(frame);
+        else if(scene==='underwater') drawUnderwater(frame);
+        else if(scene==='space') drawSpace(frame);
       }
-
       function tick(now) {
-        if (document.hidden) { raf=0; return; }
-        if (now-lastFrame>=33) { frame++; draw(); lastFrame=now; }
+        if(document.hidden){raf=0;return;}
+        if(now-lastFrame>=33){frame++;draw();lastFrame=now;}
         raf=requestAnimationFrame(tick);
       }
-      function start() {
-        if (reducedMotion.matches || document.hidden || raf) return;
-        raf=requestAnimationFrame(tick);
-      }
-      function stop() { if (raf) cancelAnimationFrame(raf); raf=0; }
-      function setScene(next) {
-        scene=WALLPAPER_PRESETS.includes(next)?next:'rain-city';
-        document.body.dataset.wallpaper=scene;
-        draw();
-      }
+      function start(){if(reducedMotion.matches||document.hidden||raf)return;raf=requestAnimationFrame(tick);}
+      function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+      function setScene(next){scene=WALLPAPER_PRESETS.includes(next)?next:'city';document.body.dataset.wallpaper=scene;frame=0;draw();}
       window.addEventListener('resize',resize,{passive:true});
-      document.addEventListener('visibilitychange',()=>{
-        document.body.classList.toggle('wallpaper-paused',document.hidden);
-        if(document.hidden) stop(); else start();
-      });
-      reducedMotion.addEventListener?.('change',()=>{ stop(); draw(); start(); });
-      resize();
-      start();
+      document.addEventListener('visibilitychange',()=>{document.body.classList.toggle('wallpaper-paused',document.hidden);if(document.hidden)stop();else start();});
+      reducedMotion.addEventListener?.('change',()=>{stop();draw();start();});
+      document.getElementById('weatherAmbienceToggle')?.addEventListener('change',draw);
+      resize();start();
       return {setScene,draw};
     }
 
@@ -2926,7 +3030,7 @@
       applyTheme();
       applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false, false);
       document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
-      applyWallpaper(localStorage.getItem('nu_tab_wallpaper') || 'rain-city', false);
+      applyWallpaper(localStorage.getItem('nu_tab_wallpaper') || 'city', false);
 
       applyConfig();
       populateSettingsModal();
