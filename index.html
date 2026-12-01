@@ -2680,7 +2680,7 @@
         const saved = JSON.parse(localStorage.getItem(WORLD_CLOCKS_STORAGE_KEY));
         if (Array.isArray(saved)) {
           const valid = saved.filter(clock => clock && typeof clock.label === 'string' && clock.label.trim() && typeof clock.city === 'string' && clock.city.trim() && typeof clock.zone === 'string' && isValidTimeZone(clock.zone)).slice(0,16);
-          if (valid.length) return valid.map(clock => ({...clock}));
+          return valid.map(clock => ({...clock}));
         }
       } catch (error) {}
       return DEFAULT_WORLD_CLOCKS.map(clock => ({...clock}));
@@ -3117,8 +3117,10 @@
       activeWorldClocks.forEach((clock,index)=>{
         const row=document.createElement('div');row.className='world-clock-setting-row';
         const details=document.createElement('div');details.className='world-clock-setting-name';
-        const name=document.createElement('strong');name.textContent=clock.label;
-        const zone=document.createElement('small');zone.textContent=clock.zone;
+        const name=document.createElement('input');name.type='text';name.value=clock.label;name.maxLength=28;name.setAttribute('aria-label','Display name for '+clock.city);
+        name.addEventListener('change',function(){clock.label=name.value.trim()||clock.city;name.value=clock.label;});
+        name.style.cssText='width:100%;max-width:220px;padding:.35rem .45rem;border-radius:7px;border:1px solid var(--card-border);background:rgba(5,9,18,.45);color:var(--text-primary);font:600 .8rem inherit;';
+        const zone=document.createElement('small');zone.textContent=clock.city+' · '+clock.zone;
         details.append(name,zone);
         const actions=document.createElement('div');actions.className='world-clock-setting-actions';
         const make=(label,title,disabled,handler,extra='')=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.title=title;b.disabled=disabled;b.setAttribute('aria-label',title);if(extra)b.className=extra;b.addEventListener('click',handler);return b;};
@@ -3353,8 +3355,12 @@
     }
 
     async function loadWorldClockForecast(clock, panel) {
-      const place = WORLD_CLOCK_FORECASTS[clock.label];
-      if (!place) return;
+      const place = WORLD_CLOCK_FORECASTS[clock.label] || Object.values(WORLD_CLOCK_FORECASTS).find(item => item.city.toLowerCase() === String(clock.city || '').toLowerCase());
+      if (!place) {
+        const days = panel.querySelector('.world-forecast-days');
+        if (days) days.innerHTML = '<div class="world-forecast-message">Time zone clock ready. A weather location is not configured for this city.</div>';
+        return;
+      }
       const days = panel.querySelector('.world-forecast-days');
       let cache = {};
       try { cache = JSON.parse(localStorage.getItem(WORLD_FORECAST_CACHE_KEY)) || {}; } catch (error) {}
