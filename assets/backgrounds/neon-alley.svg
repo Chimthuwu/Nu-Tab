@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
 <defs>
+ <style>.steam{animation:steamPulse 6s ease-in-out infinite}@keyframes steamPulse{0%,100%{opacity:.1}50%{opacity:.44}}@media(prefers-reduced-motion:reduce){.steam{animation:none!important}}</style>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101126"/><stop offset=".7" stop-color="#332342"/><stop offset="1" stop-color="#8a426e"/></linearGradient>
  <linearGradient id="street" x2="0" y2="1"><stop stop-color="#33233d"/><stop offset="1" stop-color="#080e1b"/></linearGradient>
  <pattern id="brickL" width="54" height="34" patternUnits="userSpaceOnUse"><path d="M0 0H54M0 17H54M27 0V17M0 17V34" stroke="#8f7d9d" stroke-opacity=".2" stroke-width="3"/></pattern>
@@ -25,7 +26,7 @@
 <g filter="url(#glow)">
  <path d="M120 180H440V300H120Z" fill="#121a2b" stroke="#e94e9b" stroke-width="10"/><text x="280" y="255" font-family="monospace" font-size="64" text-anchor="middle" fill="#ff9bc5">RAMEN</text>
  <path d="M1170 150H1490V260H1170Z" fill="#101d2b" stroke="#39e5d0" stroke-width="10"/><text x="1330" y="225" font-family="monospace" font-size="58" text-anchor="middle" fill="#8ffff0">OPEN</text>
- <path d="M80 410H320V490H80Z" fill="#151a2d" stroke="#e6a45e" stroke-width="7"/><text x="200" y="462" font-family="monospace" font-size="36" text-anchor="middle" fill="#ffcf91">酒場</text>
+ <path d="M80 410H320V490H80Z" fill="#151a2d" stroke="#e6a45e" stroke-width="7"/><text x="200" y="462" font-family="monospace" font-size="36" text-anchor="middle" fill="#ffcf91">BAR</text>
  <path d="M1280 390H1510V470H1280Z" fill="#151a2d" stroke="#e45c9c" stroke-width="7"/><text x="1395" y="442" font-family="monospace" font-size="34" text-anchor="middle" fill="#ff9bc8">HOTEL</text>
 </g>
 <!-- storefronts and awnings -->
@@ -44,7 +45,7 @@
  <path d="M650 850l160-18 130 6-170 21z" fill="#f2ae75"/>
 </g>
 <!-- steam -->
-<g fill="none" stroke="#c7d4e5" stroke-opacity=".34" stroke-width="9"><path d="M450 680q-40-50 4-90q-12-48 28-80"><animate attributeName="opacity" values=".1;.45;.1" dur="6s" repeatCount="indefinite"/></path><path d="M1180 680q38-54-5-94q16-46-24-84"><animate attributeName="opacity" values=".12;.4;.12" dur="7s" repeatCount="indefinite"/></path></g>
+<g class="steam" fill="none" stroke="#c7d4e5" stroke-opacity=".34" stroke-width="9"><path d="M450 680q-40-50 4-90q-12-48 28-80"></path><path d="M1180 680q38-54-5-94q16-46-24-84"></path></g>
 <!-- delivery scooter -->
 <g transform="translate(770 770)"><rect x="-52" y="-34" width="95" height="28" rx="5" fill="#e45d88"/><rect x="-20" y="-58" width="52" height="28" fill="#f2c18b"/><circle cx="-30" cy="0" r="17" fill="#080e19" stroke="#9aa6b7" stroke-width="5"/><circle cx="35" cy="0" r="17" fill="#080e19" stroke="#9aa6b7" stroke-width="5"/><path d="M-55-34l-15-20h18" fill="none" stroke="#aab7c6" stroke-width="6"/></g>
 <rect width="1600" height="900" fill="#090d1b" opacity=".08"/>
