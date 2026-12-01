@@ -243,7 +243,7 @@
     }
 
     .conditions {
-      font-size: clamp(0.7rem, 1.5vmin, 1rem);
+      font-size: clamp(0.8rem, 1.75vmin, 1.12rem);
       color: var(--text-muted);
       margin-top: 0.2vmin;
       font-weight: 400;
@@ -765,7 +765,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 2.5vmin;
+      font-size: 2.9vmin;
       color: white;
       transition: all 0.25s;
       backdrop-filter: var(--glass-blur);
@@ -967,15 +967,15 @@
       gap: 1.5vmin;
     }
     .mail-group .icon {
-      width: 4vmin;
-      height: 4vmin;
+      width: 4.6vmin;
+      height: 4.6vmin;
     }
     .mail-group .icon img, .mail-group .icon svg {
-      width: 2.5vmin;
-      height: 2.5vmin;
+      width: 3vmin;
+      height: 3vmin;
     }
     .mail-group .tile span {
-      font-size: clamp(0.7rem, 1.4vmin, 0.9rem);
+      font-size: clamp(0.78rem, 1.6vmin, 1.05rem);
     }
 
     /* ----- BOTTOM GROUPS ----- */
@@ -1016,8 +1016,8 @@
     }
 
     .icon {
-      width: 5.5vmin;
-      height: 5.5vmin;
+      width: 6.4vmin;
+      height: 6.4vmin;
       border-radius: 1.5vmin;
       display: flex;
       align-items: center;
@@ -1040,8 +1040,8 @@
     }
 
     .icon img {
-      width: 3.5vmin;
-      height: 3.5vmin;
+      width: 4.1vmin;
+      height: 4.1vmin;
       object-fit: contain;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
     }
@@ -1232,14 +1232,14 @@
       background: rgba(18, 21, 33, 0.95);
       border: 1px solid var(--card-border);
       border-radius: 50%;
-      width: 4.5vmin;
-      height: 4.5vmin;
+      width: 5.2vmin;
+      height: 5.2vmin;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       color: var(--text-muted);
-      font-size: 2.2vmin;
+      font-size: 2.7vmin;
       transition: all 0.3s;
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
@@ -2167,8 +2167,6 @@
       .wallpaper-swatch { flex-basis:34px; width:34px; height:28px; }
     }
 
-    .world-clock-manage { display:block; margin:.55rem auto .9rem; padding:.42rem .85rem; color:var(--text-muted); background:rgba(18,24,39,.48); border:1px solid var(--card-border); border-radius:999px; font:inherit; font-size:.68rem; font-weight:600; line-height:1.2; letter-spacing:.04em; cursor:pointer; transition:color .2s,border-color .2s,background .2s,box-shadow .2s; }
-    .world-clock-manage:hover { color:var(--accent-soft); border-color:var(--theme-hover-border); background:var(--theme-hover-bg); box-shadow:0 0 16px var(--theme-hover-glow); }
     .settings-help,.world-clock-help { display:block; color:var(--text-muted); font-size:.78rem; line-height:1.5; margin:-.25rem 0 .8rem; }
     .world-clock-settings-list { display:grid; gap:.45rem; margin:.7rem 0 1rem; }
     .world-clock-setting-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.55rem; padding:.55rem .65rem; border:1px solid var(--card-border); border-radius:10px; background:rgba(255,255,255,.025); }
@@ -2396,7 +2394,6 @@
 
     <!-- WORLD CLOCKS -->
     <div class="world-clocks" id="worldClocks" aria-label="World clocks"></div>
-    <button type="button" class="world-clock-manage" id="manageWorldClocksBtn">⚙ Customize world clocks</button>
 
     <!-- SEARCH ROW -->
     <div class="search-row">
@@ -4115,7 +4112,6 @@
       document.getElementById('cancelSettingsBtn').addEventListener('click', closeSettings);
       document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
       document.getElementById('detectLocationBtn').addEventListener('click', detectLocation);
-      document.getElementById('manageWorldClocksBtn').addEventListener('click', openSettings);
       document.getElementById('addWorldClockBtn').addEventListener('click', addWorldClock);
       document.getElementById('newWorldClockZone').addEventListener('input',event=>event.target.setCustomValidity(''));
       document.getElementById('newWorldClockZone').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();addWorldClock();}});
