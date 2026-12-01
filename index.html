@@ -1993,7 +1993,7 @@
         linear-gradient(180deg,rgba(7,10,29,.08),rgba(9,13,31,.02) 44%,rgba(6,10,24,.72) 100%),
         url("https://spritepilot.com/free-assets/backgrounds/night-city/night-city-1-sky.png") center / 100% 100% no-repeat,
         #10142f;
-      filter:hue-rotate(var(--city-hue,0deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      filter:hue-rotate(calc(var(--city-hue,0deg) + var(--pixel-hue,250deg))) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
       image-rendering:pixelated;
     }
     .pixel-parallax {
