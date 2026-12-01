@@ -518,10 +518,18 @@
       padding: 0.9rem 1rem 0.75rem;
       border: 1px solid var(--theme-hover-border);
       border-radius: 16px;
-      background: rgba(13, 17, 29, 0.97);
-      -webkit-backdrop-filter: blur(24px);
-      backdrop-filter: blur(24px);
-      box-shadow: 0 22px 55px rgba(0,0,0,0.58), 0 0 26px var(--theme-hover-glow), inset 0 1px rgba(255,255,255,0.06);
+      /* Derive the panel tint from the active Nu-Tab theme instead of a
+         fixed navy surface, while retaining enough opacity for readability. */
+      background: linear-gradient(145deg,
+        color-mix(in srgb, var(--accent-soft) 12%, rgba(13, 17, 29, 0.94)),
+        color-mix(in srgb, var(--accent-soft) 5%, rgba(9, 13, 24, 0.96)));
+      -webkit-backdrop-filter: blur(26px) saturate(1.3);
+      backdrop-filter: blur(26px) saturate(1.3);
+      box-shadow:
+        0 24px 60px rgba(0,0,0,0.58),
+        0 0 0 1px color-mix(in srgb, var(--accent-soft) 10%, transparent) inset,
+        0 0 30px var(--theme-hover-glow),
+        0 1px 0 rgba(255,255,255,0.1) inset;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -571,13 +579,23 @@
       align-items: center;
       gap: 0.35rem;
       padding: 0.6rem 0.2rem;
-      border: 1px solid rgba(255,255,255,0.055);
+      border: 1px solid color-mix(in srgb, var(--theme-hover-border) 42%, transparent);
       border-radius: 10px;
-      background: rgba(255,255,255,0.035);
+      background: color-mix(in srgb, var(--accent-soft) 5%, rgba(255,255,255,0.025));
+      box-shadow: 0 1px 0 rgba(255,255,255,0.035) inset;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
     }
     .world-forecast-day:first-child {
+      background: linear-gradient(155deg,
+        color-mix(in srgb, var(--accent-soft) 19%, rgba(255,255,255,0.045)),
+        var(--theme-hover-bg));
+      border-color: var(--theme-hover-border);
+      box-shadow: 0 0 18px var(--theme-hover-glow), 0 1px 0 rgba(255,255,255,0.1) inset;
+    }
+    .world-forecast-day:not(:first-child):hover {
       background: var(--theme-hover-bg);
       border-color: var(--theme-hover-border);
+      transform: translateY(-2px);
     }
     .world-forecast-day-name {
       color: var(--text-muted);
