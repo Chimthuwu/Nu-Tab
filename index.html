@@ -2022,6 +2022,7 @@
     #pixel-world {
       position:absolute; inset:0; z-index:4; display:block; width:100%; height:100%;
       image-rendering:auto; mix-blend-mode:screen; opacity:.94;
+      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
     }
     body[data-wallpaper="ambient"] #ambient-wallpaper { background:#080a19; }
     body[data-wallpaper="underwater"] #ambient-wallpaper { background:#031a2b; }
@@ -2761,7 +2762,7 @@
       if (!ctx) return null;
 
       let width=1,height=1,frame=0,lastFrame=0,raf=0,scene='city',drops=[],bubbles=[],stars=[],cars=[];
-      let nextLightning=520,lightningUntil=0,nextShootingStar=180;
+      let nextLightning=520,lightningUntil=0,nextShootingStar=180,shootingStart=-1000;
       const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
       const motionEnabled=()=>document.getElementById('weatherAmbienceToggle')?.checked!==false;
       const rand=(min,max)=>min+Math.random()*(max-min);
@@ -2883,8 +2884,8 @@
           ctx.fillStyle='#dceaff';ctx.fillRect(x,s.y,s.r,s.r);
         }
         ctx.globalAlpha=1;
-        if(time>nextShootingStar) { nextShootingStar=time+220+Math.random()*320; }
-        const age=time-(nextShootingStar-220);
+        if(time>nextShootingStar) { shootingStart=time; nextShootingStar=time+220+Math.random()*320; }
+        const age=time-shootingStart;
         if(age>=0&&age<30) {
           const x=width*.2+age*width*.025,y=height*.18+age*height*.012;
           const tail=ctx.createLinearGradient(x-70,y-30,x,y);
