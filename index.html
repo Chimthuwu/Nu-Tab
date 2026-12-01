@@ -3160,6 +3160,7 @@
       if(activeWorldClocks.some(clock=>clock.zone===zone)){zoneInput.setCustomValidity('That time zone is already on your clock list.');zoneInput.reportValidity();return;}
       if(activeWorldClocks.length>=16){zoneInput.setCustomValidity('You can add up to 16 world clocks.');zoneInput.reportValidity();return;}
       const addButton=document.getElementById('addWorldClockBtn');
+      const session=settingsSession;
       addButton.disabled=true;addButton.textContent='Looking up city…';
       const clock={label:city,city,zone};
       try {
@@ -3172,6 +3173,7 @@
           if(match){clock.lat=match.latitude;clock.lon=match.longitude;clock.city=match.name||city;}
         }
       } catch(error) { /* The clock itself still works if weather geocoding is unavailable. */ }
+      if(session!==settingsSession)return;
       activeWorldClocks.push(clock);cityInput.value='';zoneInput.value='';addButton.disabled=false;addButton.textContent='＋ Add clock';populateWorldClockSettings();
     }
 
