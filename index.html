@@ -4503,7 +4503,7 @@
       const number=String(transport.number||transport.name||event.number||'').trim().toUpperCase();
       // TfNSW train services use line identifiers (T1–T9, BMT, SCO, CCN,
       // NTL); numbered route services such as 445 are buses, not trains.
-      if(/^T[1-9]$/.test(number)||/^(BMT|SCO|CCN|NTL|Nd{1,2})$/.test(number))return true;
+      if(/^T[1-9]$/.test(number)||/^(BMT|SCO|CCN|NTL|N[0-9]{1,2})$/.test(number))return true;
       if(/^\\d{2,4}[A-Z]?$/.test(number))return false;
       return false;
     };
