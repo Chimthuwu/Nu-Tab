@@ -3166,40 +3166,57 @@
     try { localStorage.removeItem('nu_tab_tasks'); } catch {}
 
     // ---------- BENTO VIEWPORT FIT ----------
-    // Keep the complete shortcut dashboard visible when browser zoom or a short
-    // viewport reduces the available height. Only the Bento grid is scaled;
-    // the weather, clocks, search and controls retain their normal size.
+    // On short viewports / browser zoom, compact the world-clock strip and
+    // Transport Monitor first. Only then scale the Bento grid using the room
+    // those compact rows have freed up.
     function fitDashboardToViewport() {
       const container = document.querySelector('.container');
       const dashboard = document.querySelector('.dashboard-container');
+      const worldClocks = document.getElementById('worldClocks');
+      const transportMonitor = document.getElementById('transportMonitorPanel');
       if (!container || !dashboard || !('zoom' in dashboard.style)) return;
 
-      // Reset before measuring so repeated resize events never compound scaling.
+      // Reset all fitted elements before measuring; this avoids cumulative zoom.
       dashboard.style.zoom = '1';
+      if (worldClocks) worldClocks.style.zoom = '1';
+      if (transportMonitor) transportMonitor.style.zoom = '1';
 
-      const containerStyle = getComputedStyle(container);
-      // The Transport Monitor lives below the Bento grid, but it must never
-      // participate in the grid's fit calculation. Adding it should not resize
-      // any dashboard tiles; the container can scroll to reveal the extra row.
-      const children = Array.from(container.children).filter(child => child.id !== 'transportMonitorPanel');
+      const verticalPadding = (parseFloat(getComputedStyle(container).paddingTop) || 0) +
+        (parseFloat(getComputedStyle(container).paddingBottom) || 0);
       const dashboardHeight = dashboard.getBoundingClientRect().height;
       if (!dashboardHeight || !container.clientHeight) return;
 
-      const rowGap = parseFloat(containerStyle.rowGap) || 0;
-      const verticalPadding = (parseFloat(containerStyle.paddingTop) || 0) +
-        (parseFloat(containerStyle.paddingBottom) || 0);
-      let occupiedHeight = verticalPadding + rowGap * Math.max(0, children.length - 1);
+      // Hidden elements and the top-layer website dialog do not consume layout space.
+      const getVisibleChildren = () => Array.from(container.children).filter(child =>
+        child.tagName !== 'DIALOG' && getComputedStyle(child).display !== 'none'
+      );
+      const measureAvailableHeight = () => {
+        const children = getVisibleChildren();
+        const rowGap = parseFloat(getComputedStyle(container).rowGap) || 0;
+        let occupiedHeight = verticalPadding + rowGap * Math.max(0, children.length - 1);
+        for (const child of children) {
+          if (child === dashboard) continue;
+          const style = getComputedStyle(child);
+          occupiedHeight += child.getBoundingClientRect().height;
+          occupiedHeight += (parseFloat(style.marginTop) || 0) +
+            (parseFloat(style.marginBottom) || 0);
+        }
+        return Math.max(0, container.clientHeight - occupiedHeight - 12);
+      };
 
-      for (const child of children) {
-        if (child === dashboard) continue;
-        const style = getComputedStyle(child);
-        occupiedHeight += child.getBoundingClientRect().height;
-        occupiedHeight += (parseFloat(style.marginTop) || 0) +
-          (parseFloat(style.marginBottom) || 0);
+      // When the viewport gets tight, reduce the two compact utility rows first.
+      // The grid then gets measured again and only takes the remaining reduction.
+      const initialAvailableHeight = measureAvailableHeight();
+      const initialGridScale = Math.min(1, initialAvailableHeight / dashboardHeight);
+      if (initialGridScale < 1) {
+        const utilityScale = Math.max(0.62, initialGridScale);
+        if (worldClocks) worldClocks.style.zoom = String(utilityScale);
+        if (transportMonitor && getComputedStyle(transportMonitor).display !== 'none') {
+          transportMonitor.style.zoom = String(utilityScale);
+        }
       }
 
-      // Leave a small breathing gap so the last tile never touches the viewport edge.
-      const availableHeight = Math.max(0, container.clientHeight - occupiedHeight - 12);
+      const availableHeight = measureAvailableHeight();
       const fitScale = Math.min(1, availableHeight / dashboardHeight);
       dashboard.style.zoom = String(Math.max(0.1, fitScale));
     }
