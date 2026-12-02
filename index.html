@@ -2241,7 +2241,36 @@
     .transport-settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px}.transport-settings-row p{color:var(--text-muted);font-size:.82rem;line-height:1.5}.transport-settings-toggle{width:42px;height:24px;accent-color:#55cdb0;flex:0 0 auto}.transport-settings-key{margin-top:13px}.transport-settings-key label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:6px}.transport-settings-key input{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:9px;background:rgba(255,255,255,.05);color:var(--text-primary);font:inherit;font-size:.8rem}.transport-settings-key small{display:block;color:var(--text-muted);font-size:.68rem;line-height:1.5;margin-top:7px}
     /* Keep the overlay anchored to the viewport at every dashboard width. */
 
-  </style>
+      /* Add Website: polished glass tile + compact suggested-site picker */
+    .custom-site-add{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:100%;height:100%;min-height:0;padding:8px!important;border:1px dashed rgba(132,196,218,.34)!important;border-radius:inherit!important;background:linear-gradient(145deg,rgba(30,49,72,.42),rgba(12,22,39,.55))!important;color:var(--text-primary)!important;cursor:pointer;transition:background .22s,border-color .22s,box-shadow .22s,transform .22s!important}
+    .custom-site-add:hover{border-style:solid!important;border-color:var(--theme-hover-border)!important;background:linear-gradient(145deg,rgba(40,83,104,.55),rgba(20,35,57,.68))!important;box-shadow:inset 0 0 22px var(--theme-hover-glow),0 0 16px var(--theme-hover-glow)!important;transform:translateY(-1px)}
+    .custom-site-plus{display:grid;place-items:center;width:29px;height:29px;border:1px solid rgba(132,210,218,.3);border-radius:10px;background:rgba(84,190,194,.12);color:#a9f4e8;font-size:1.2rem;line-height:1}
+    .custom-site-add-copy{display:grid;gap:3px;text-align:center;min-width:0}
+    .custom-site-add-copy strong{font-size:.68rem;font-weight:650;letter-spacing:.01em}
+    .custom-site-add-copy small{max-width:130px;color:var(--text-muted);font-size:.53rem;line-height:1.35}
+    .custom-site-remove{position:absolute;top:4px;right:4px;z-index:3;width:20px;height:20px;border:1px solid rgba(255,255,255,.13);border-radius:7px;background:rgba(8,13,24,.82);color:#dce8f3;opacity:0;cursor:pointer;transition:opacity .18s}
+    [data-custom-site-slot]:hover .custom-site-remove,[data-custom-site-slot]:focus-within .custom-site-remove{opacity:1}
+    .custom-site-tile-icon img{width:21px;height:21px;object-fit:contain}
+    .custom-site-dialog{width:min(430px,calc(100vw - 28px));max-height:min(82vh,650px);overflow:auto;border:1px solid rgba(139,193,220,.22);border-radius:18px;padding:20px;color:#eaf4ff;background:linear-gradient(145deg,rgba(17,27,45,.98),rgba(8,14,27,.98));box-shadow:0 28px 90px rgba(0,0,0,.65)}
+    .custom-site-dialog::backdrop{background:rgba(2,6,15,.72);backdrop-filter:blur(8px)}
+    .custom-site-dialog h2{margin:0 0 5px;font-size:1.08rem;letter-spacing:-.02em}
+    .custom-site-dialog p{margin:0 0 15px;color:#93a7bf;font-size:.75rem;line-height:1.45}
+    .custom-site-picker-label{margin:0 0 8px;color:#91a9c1;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .custom-site-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .custom-site-preset{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid rgba(151,190,220,.14);border-radius:11px;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));color:#edf6ff;text-align:left;cursor:pointer;transition:.2s}
+    .custom-site-preset:hover{border-color:rgba(112,224,210,.48);background:rgba(73,176,169,.12);transform:translateY(-1px)}
+    .custom-site-preset-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.08);font-size:.82rem;font-weight:800}
+    .custom-site-preset span:last-child{display:grid;gap:2px;min-width:0}
+    .custom-site-preset strong{font-size:.72rem}.custom-site-preset small{font-size:.57rem;color:#91a6bd}
+    .custom-site-other{width:100%;margin-top:9px;padding:10px;border:1px dashed rgba(133,193,213,.27);border-radius:10px;background:rgba(83,157,174,.07);color:#bcefe8;font:600 .7rem Inter,sans-serif;cursor:pointer}
+    .custom-site-dialog label{display:block;margin:12px 0 6px;color:#9cb0c7;font-size:.7rem}
+    .custom-site-dialog input{box-sizing:border-box;width:100%;padding:10px 11px;border:1px solid rgba(151,190,220,.17);border-radius:9px;color:#eef7ff;background:rgba(255,255,255,.055);font:inherit;font-size:.78rem;outline:none}
+    .custom-site-dialog input:focus{border-color:rgba(101,222,203,.65);box-shadow:0 0 0 3px rgba(77,190,177,.1)}
+    .custom-site-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+    .custom-site-dialog-actions button{padding:9px 13px;border:1px solid rgba(151,190,220,.18);border-radius:9px;color:#dceaf7;background:rgba(255,255,255,.06);cursor:pointer;font:600 .68rem Inter,sans-serif}
+    .custom-site-dialog-actions button[type=submit]{border-color:rgba(104,220,195,.35);background:rgba(57,177,154,.18);color:#bdf8e9}
+    @media(max-width:420px){.custom-site-presets{gap:6px}.custom-site-preset{padding:8px;gap:7px}}
+</style>
 </head>
 <body>
   <div id="ambient-wallpaper" aria-hidden="true">
@@ -2679,20 +2708,32 @@
 
     <div class="footer">YOUR SPACE · YOUR INTERNET</div>
     <dialog class="custom-site-dialog" id="customSiteDialog" aria-labelledby="customSiteDialogTitle">
-      <form id="customSiteForm">
-        <h2 id="customSiteDialogTitle">Add your website</h2>
-        <p>This shortcut is saved only in this browser.</p>
+      <div id="customSitePicker">
+        <h2 id="customSiteDialogTitle">Add a website</h2>
+        <p>Pick a popular site for this tile, or add any website of your own.</p>
+        <div class="custom-site-picker-label">Suggested websites</div>
+        <div class="custom-site-presets">
+          <button type="button" class="custom-site-preset" data-site="instagram"><span class="custom-site-preset-icon">◎</span><span><strong>Instagram</strong><small>Photos &amp; social</small></span></button>
+          <button type="button" class="custom-site-preset" data-site="x"><span class="custom-site-preset-icon">𝕏</span><span><strong>X / Twitter</strong><small>News &amp; conversations</small></span></button>
+          <button type="button" class="custom-site-preset" data-site="tiktok"><span class="custom-site-preset-icon">♪</span><span><strong>TikTok</strong><small>Short videos</small></span></button>
+          <button type="button" class="custom-site-preset" data-site="facebook"><span class="custom-site-preset-icon">f</span><span><strong>Facebook</strong><small>Friends &amp; groups</small></span></button>
+        </div>
+        <button type="button" class="custom-site-other" id="customSiteOther">＋ Add another website</button>
+      </div>
+      <form id="customSiteForm" hidden>
+        <h2 id="customSiteFormTitle">Your website</h2>
+        <p>Enter a name and web address. It will be saved in this browser.</p>
         <label for="customSiteName">Website name</label>
         <input id="customSiteName" name="name" maxlength="32" placeholder="My website" required>
         <label for="customSiteUrl">Website address</label>
         <input id="customSiteUrl" name="url" type="url" placeholder="https://example.com" required>
         <div class="custom-site-dialog-actions">
+          <button type="button" id="customSiteBack">Back</button>
           <button type="button" id="customSiteCancel">Cancel</button>
           <button type="submit">Save website</button>
         </div>
       </form>
-    </dialog>
-    <!-- Original Railscope and Psydechat artwork retained for future reuse. -->
+    </dialog>    <!-- Original Railscope and Psydechat artwork retained for future reuse. -->
     <template id="reserved-brand-icons">
       <img src="https://i.ibb.co/9HsKYg8T/CITYRAIL.png" alt="Railscope icon">
       <img src="https://i.ibb.co/GfjHQ5sf/icon.png" alt="Psydechat icon">
@@ -3295,64 +3336,57 @@
     const CUSTOM_SITE_SLOTS_KEY = 'nu_tab_custom_site_slots_v1';
     let activeCustomSiteSlot = null;
     function loadCustomSiteSlots() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CUSTOM_SITE_SLOTS_KEY) || '{}');
-        return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
-      } catch (error) { return {}; }
+      try { const saved=JSON.parse(localStorage.getItem(CUSTOM_SITE_SLOTS_KEY)||'{}');return saved&&typeof saved==='object'&&!Array.isArray(saved)?saved:{}; } catch(error){return{};}
     }
-    function saveCustomSiteSlots(sites) {
-      try { localStorage.setItem(CUSTOM_SITE_SLOTS_KEY, JSON.stringify(sites)); } catch (error) {}
-    }
-    function renderCustomSiteSlots() {
-      const sites = loadCustomSiteSlots();
-      document.querySelectorAll('[data-custom-site-slot]').forEach(slot => {
-        const key = slot.dataset.customSiteSlot;
-        const site = sites[key];
-        slot.replaceChildren();
-        if (site && typeof site.name === 'string' && typeof site.url === 'string') {
-          const link = document.createElement('a');
-          link.className = 'tile'; link.href = site.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
-          const icon = document.createElement('div'); icon.className = 'icon'; icon.textContent = site.name.trim().charAt(0).toUpperCase();
-          const label = document.createElement('span'); label.textContent = site.name;
-          link.append(icon, label);
-          const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'custom-site-remove';
-          remove.textContent = '×'; remove.title = 'Remove this custom website'; remove.setAttribute('aria-label', 'Remove ' + site.name);
-          remove.addEventListener('click', () => {
-            const next = loadCustomSiteSlots(); delete next[key]; saveCustomSiteSlots(next); renderCustomSiteSlots();
-          });
-          slot.append(link, remove);
-        } else {
-          const add = document.createElement('button'); add.type = 'button'; add.className = 'tile custom-site-add';
-          add.setAttribute('aria-label', 'Add your own website to this slot');
-          const plus = document.createElement('span'); plus.className = 'custom-site-plus'; plus.setAttribute('aria-hidden','true'); plus.textContent = '+';
-          const label = document.createElement('span'); label.textContent = 'Add website';
-          add.append(plus,label); add.addEventListener('click', () => openCustomSiteDialog(key)); slot.append(add);
+    function saveCustomSiteSlots(sites){try{localStorage.setItem(CUSTOM_SITE_SLOTS_KEY,JSON.stringify(sites))}catch(error){}}
+    function renderCustomSiteSlots(){
+      const sites=loadCustomSiteSlots();
+      document.querySelectorAll('[data-custom-site-slot]').forEach(slot=>{
+        const key=slot.dataset.customSiteSlot,site=sites[key];slot.replaceChildren();
+        if(site&&typeof site.name==='string'&&typeof site.url==='string'){
+          const link=document.createElement('a');link.className='tile';link.href=site.url;link.target='_blank';link.rel='noopener noreferrer';
+          const icon=document.createElement('div');icon.className='icon custom-site-tile-icon';
+          if(site.icon){const image=document.createElement('img');image.src=site.icon;image.alt='';image.loading='lazy';image.onerror=()=>{icon.textContent=site.name.trim().charAt(0).toUpperCase()};icon.append(image)}else icon.textContent=site.name.trim().charAt(0).toUpperCase();
+          const label=document.createElement('span');label.textContent=site.name;link.append(icon,label);
+          const remove=document.createElement('button');remove.type='button';remove.className='custom-site-remove';remove.textContent='×';remove.title='Remove this custom website';remove.setAttribute('aria-label','Remove '+site.name);
+          remove.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();const next=loadCustomSiteSlots();delete next[key];saveCustomSiteSlots(next);renderCustomSiteSlots()});
+          slot.append(link,remove);
+        }else{
+          const add=document.createElement('button');add.type='button';add.className='tile custom-site-add';add.setAttribute('aria-label','Add a website to this tile');
+          const plus=document.createElement('span');plus.className='custom-site-plus';plus.setAttribute('aria-hidden','true');plus.textContent='+';
+          const copy=document.createElement('span');copy.className='custom-site-add-copy';const title=document.createElement('strong');title.textContent='Add website';const hint=document.createElement('small');hint.textContent='Suggestions or your own URL';copy.append(title,hint);add.append(plus,copy);
+          add.addEventListener('click',()=>openCustomSiteDialog(key));slot.append(add);
         }
       });
     }
-    function openCustomSiteDialog(slotKey) {
-      activeCustomSiteSlot = slotKey;
-      const dialog = document.getElementById('customSiteDialog');
-      const form = document.getElementById('customSiteForm');
-      form.reset();
-      const existing = loadCustomSiteSlots()[slotKey];
-      if (existing) { document.getElementById('customSiteName').value = existing.name; document.getElementById('customSiteUrl').value = existing.url; }
-      dialog.showModal();
-      document.getElementById('customSiteName').focus();
+    let activeCustomSiteSlot=null;
+    function openCustomSiteDialog(slotKey){
+      activeCustomSiteSlot=slotKey;const dialog=document.getElementById('customSiteDialog'),picker=document.getElementById('customSitePicker'),form=document.getElementById('customSiteForm');
+      form.reset();const existing=loadCustomSiteSlots()[slotKey];picker.hidden=!!existing;form.hidden=!existing;
+      document.getElementById('customSiteFormTitle').textContent=existing?'Edit your website':'Add your website';
+      if(existing){document.getElementById('customSiteName').value=existing.name;document.getElementById('customSiteUrl').value=existing.url}
+      dialog.showModal();if(existing)document.getElementById('customSiteName').focus();
     }
-    document.getElementById('customSiteCancel')?.addEventListener('click', () => document.getElementById('customSiteDialog').close());
-    document.getElementById('customSiteForm')?.addEventListener('submit', event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const name = document.getElementById('customSiteName').value.trim();
-      let url;
-      try { url = new URL(document.getElementById('customSiteUrl').value.trim()); } catch (error) { return; }
-      if (!name || !['http:','https:'].includes(url.protocol) || !activeCustomSiteSlot) return;
-      const sites = loadCustomSiteSlots();
-      sites[activeCustomSiteSlot] = { name, url: url.href };
-      saveCustomSiteSlots(sites);
-      document.getElementById('customSiteDialog').close();
-      renderCustomSiteSlots();
+    const customSitePresets={
+      instagram:{name:'Instagram',url:'https://www.instagram.com/',icon:'https://cdn.simpleicons.org/instagram/E4405F'},
+      x:{name:'X',url:'https://x.com/',icon:'https://cdn.simpleicons.org/x/FFFFFF'},
+      tiktok:{name:'TikTok',url:'https://www.tiktok.com/',icon:'https://cdn.simpleicons.org/tiktok/FFFFFF'},
+      facebook:{name:'Facebook',url:'https://www.facebook.com/',icon:'https://cdn.simpleicons.org/facebook/0866FF'}
+    };
+    function saveSuggestedCustomSite(key){
+      const preset=customSitePresets[key];if(!preset||!activeCustomSiteSlot)return;
+      const sites=loadCustomSiteSlots();sites[activeCustomSiteSlot]={...preset};saveCustomSiteSlots(sites);document.getElementById('customSiteDialog').close();renderCustomSiteSlots();
+    }
+    document.querySelectorAll('.custom-site-preset').forEach(button=>button.addEventListener('click',()=>saveSuggestedCustomSite(button.dataset.site)));
+    document.getElementById('customSiteOther')?.addEventListener('click',()=>{document.getElementById('customSitePicker').hidden=true;document.getElementById('customSiteForm').hidden=false;document.getElementById('customSiteName').focus()});
+    document.getElementById('customSiteBack')?.addEventListener('click',()=>{document.getElementById('customSiteForm').hidden=true;document.getElementById('customSitePicker').hidden=false});
+    document.getElementById('customSiteCancel')?.addEventListener('click',()=>document.getElementById('customSiteDialog').close());
+    document.getElementById('customSiteForm')?.addEventListener('submit',event=>{
+      event.preventDefault();const name=document.getElementById('customSiteName').value.trim();let url;
+      try{url=new URL(document.getElementById('customSiteUrl').value.trim())}catch(error){return}
+      if(!name||!['http:','https:'].includes(url.protocol)||!activeCustomSiteSlot)return;
+      const sites=loadCustomSiteSlots(),previous=sites[activeCustomSiteSlot];sites[activeCustomSiteSlot]={name,url:url.href,...(previous?.icon?{icon:previous.icon}:{})};
+      saveCustomSiteSlots(sites);document.getElementById('customSiteDialog').close();renderCustomSiteSlots();
     });
     renderCustomSiteSlots();
 
