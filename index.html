@@ -4539,31 +4539,35 @@
     const mins=event=>{const date=eventDate(event);return date?Math.ceil((date.getTime()-Date.now())/60000):null};
     const countdown=event=>{const n=mins(event);return n===null?'—':n<=0?'Due':n===1?'1 min':n+' min'};
     const renderBoard=()=>{
-      const matching=state.events.filter(event=>state.selectedPlatforms.includes(platformOf(event))).filter(event=>mins(event)===null||mins(event)>=-1).sort((a,b)=>(eventDate(a)?.getTime()||Infinity)-(eventDate(b)?.getTime()||Infinity));
-      const next=matching[0];
-      if(!next){
-        $('tmCompactStation').textContent=state.stop?.name||'NEXT TRAIN';
-        $('tmCompactDestination').textContent='No upcoming services';
-        $('tmCompactMeta').textContent=state.selectedPlatforms.length?state.selectedPlatforms.join(' · '):'Choose a platform below';
-        $('tmCompactCountdown').textContent='—';
-        $('tmDepartureGroups').innerHTML='<div class="tm-alert">No upcoming services on the selected platforms right now.</div>';
+      const matching=state.events
+        .filter(event=>state.selectedPlatforms.includes(platformOf(event)))
+        .filter(event=>mins(event)===null||mins(event)>=-1)
+        .sort((a,b)=>(eventDate(a)?.getTime()||Infinity)-(eventDate(b)?.getTime()||Infinity));
+      const cards=state.selectedPlatforms.slice(0,2).map(platform=>{
+        const next=matching.find(event=>platformOf(event)===platform);
+        if(!next)return '<div class="tm-mini-card"><span class="tm-mini-platform">'+esc(platform)+'</span><span class="tm-mini-destination">No service</span><span class="tm-mini-count">—</span></div>';
+        const t=next.transportation||next.service||{};
+        const dest=t.destination?.name||next.destination?.name||next.destination||t.description||'Train';
+        return '<div class="tm-mini-card"><span class="tm-mini-platform">'+esc(platform.replace(/^Platform /,''))+'</span><span class="tm-mini-destination" title="'+esc(dest)+'">'+esc(dest)+'</span><span class="tm-mini-count">'+esc(countdown(next))+'</span></div>';
+      });
+      if(!state.enabled)return;
+      if(!state.stop){
+        $('tmCompactCard').innerHTML='<div class="tm-mini-card"><span class="tm-mini-empty">＋ Set station</span></div>';
+      }else if(!cards.length){
+        $('tmCompactCard').innerHTML='<div class="tm-mini-card"><span class="tm-mini-empty">'+esc(state.stop.name)+' · Choose platforms</span></div>';
       }else{
-        const t=next.transportation||next.service||{},dest=t.destination?.name||next.destination?.name||next.destination||t.description||'Service',number=t.number||t.name||next.number||t.product?.name||'Train';
-        $('tmCompactStation').textContent=state.stop.name+' · '+platformOf(next);
-        $('tmCompactDestination').textContent=dest;
-        $('tmCompactMeta').textContent=number+(next.departureTimeEstimated||next.estimatedDepartureTime?' · Live estimate':' · Scheduled');
-        $('tmCompactCountdown').innerHTML=esc(countdown(next)).replace(' min','<small> min</small>');
-        const groups=state.selectedPlatforms.map(platform=>({platform,events:matching.filter(event=>platformOf(event)===platform).slice(0,8)})).filter(group=>group.events.length);
-        $('tmDepartureGroups').innerHTML=groups.map(group=>'<section class="tm-platform-group"><h4>'+esc(group.platform)+'</h4><div class="tm-departures">'+group.events.map(event=>{
-          const x=event.transportation||event.service||{},d=x.destination?.name||event.destination?.name||event.destination||x.description||'Service',n=x.number||x.name||event.number||x.product?.name||'Train',live=!!(event.departureTimeEstimated||event.estimatedDepartureTime),due=mins(event)!==null&&mins(event)<=0;
-          return '<article class="tm-departure"><div class="tm-countdown '+(due?'tm-due':'')+'">'+esc(countdown(event))+'</div><div><div class="tm-destination">'+esc(d)+'</div><div class="tm-service">'+esc(n)+'</div><span class="tm-live '+(live?'':'tm-scheduled')+'">'+(live?'● LIVE':'SCHEDULED')+'</span></div></article>';
-        }).join('')+'</div></section>').join('')||'<div class="tm-alert">No services found for these platforms.</div>';
+        $('tmCompactCard').innerHTML=cards.join('');
       }
+      const groups=state.selectedPlatforms.slice(0,2).map(platform=>({platform,events:matching.filter(event=>platformOf(event)===platform).slice(0,8)}));
+      $('tmDepartureGroups').innerHTML=groups.map(group=>'<section class="tm-platform-group"><h4>'+esc(group.platform)+'</h4><div class="tm-departures">'+group.events.map(event=>{
+        const x=event.transportation||event.service||{},d=x.destination?.name||event.destination?.name||event.destination||x.description||'Service',n=x.number||x.name||event.number||x.product?.name||'Train',live=!!(event.departureTimeEstimated||event.estimatedDepartureTime),due=mins(event)!==null&&mins(event)<=0;
+        return '<article class="tm-departure"><div class="tm-countdown '+(due?'tm-due':'')+'">'+esc(countdown(event))+'</div><div><div class="tm-destination">'+esc(d)+'</div><div class="tm-service">'+esc(n)+'</div><span class="tm-live '+(live?'':'tm-scheduled')+'">'+(live?'● LIVE':'SCHEDULED')+'</span></div></article>';
+      }).join('')+'</div></section>').join('')||'<div class="tm-alert">No upcoming services on the selected platforms.</div>';
     };
     const renderPlatforms=()=>{
       $('tmPlatformFilters').innerHTML=state.platforms.map(platform=>'<label class="tm-platform-choice"><input type="checkbox" data-platform="'+esc(platform)+'" '+(state.selectedPlatforms.includes(platform)?'checked':'')+'><span>'+esc(platform)+'</span></label>').join('');
       $('tmPlatformFilters').querySelectorAll('[data-platform]').forEach(input=>input.addEventListener('change',()=>{
-        const p=input.dataset.platform;state.selectedPlatforms=input.checked?[...state.selectedPlatforms,p]:state.selectedPlatforms.filter(x=>x!==p);state.platformSelectionInitialized=true;persist();renderBoard();
+        const p=input.dataset.platform;state.selectedPlatforms=input.checked?[...state.selectedPlatforms.filter(x=>x!==p),p].slice(0,2):state.selectedPlatforms.filter(x=>x!==p);state.platformSelectionInitialized=true;persist();renderPlatforms();renderBoard();
       }));
     };
     const findStops=async query=>{
@@ -4590,7 +4594,7 @@
         const data=await api('departure_mon',{outputFormat:'rapidJSON',coordOutputFormat:'EPSG:4326',mode:'direct',type_dm:'stop',name_dm:state.stop.id,depArrMacro:'dep',itdDate:now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate()),itdTime:pad(now.getHours())+pad(now.getMinutes()),TfNSWDM:'true',TfNSWTR:'true'});
         state.events=data.stopEvents||data.departures||data.events||[];
         const platforms=[...new Set(state.events.map(platformOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-        state.platforms=platforms;if(!state.platformSelectionInitialized){state.selectedPlatforms=platforms.slice();state.platformSelectionInitialized=true}else{state.selectedPlatforms=platforms.filter(p=>state.selectedPlatforms.includes(p))}persist();
+        state.platforms=platforms;if(!state.platformSelectionInitialized){state.selectedPlatforms=platforms.slice(0,2);state.platformSelectionInitialized=true}else{state.selectedPlatforms=platforms.filter(p=>state.selectedPlatforms.includes(p)).slice(0,2)}persist();
         $('tmSelectedName').textContent=state.stop.name;$('tmUpdated').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('tmDepartureArea').hidden=false;
         renderPlatforms();renderBoard();
         const live=state.events.filter(e=>e.departureTimeEstimated||e.estimatedDepartureTime).length;
@@ -4600,7 +4604,7 @@
       finally{state.busy=false}
     };
     const init=()=>{
-      const saved=read();state.enabled=saved.enabled===true;state.stop=saved.stop||null;state.selectedPlatforms=Array.isArray(saved.selectedPlatforms)?saved.selectedPlatforms:[];state.platformSelectionInitialized=saved.platformSelectionInitialized===true;persist();
+      const saved=read();state.enabled=saved.enabled===true;state.stop=saved.stop||null;state.selectedPlatforms=Array.isArray(saved.selectedPlatforms)?saved.selectedPlatforms.slice(0,2):[];state.platformSelectionInitialized=saved.platformSelectionInitialized===true;persist();
       $('transportMonitorEnabled').checked=state.enabled;state.collapsed=false;showLauncher();
       $('transportMonitorEnabled').addEventListener('change',event=>{
         state.enabled=event.target.checked;state.collapsed=false;persist();showLauncher();
@@ -4610,7 +4614,7 @@
       $('transportMonitorLauncher').addEventListener('click',()=>{if(state.stop)loadDepartures()});
       $('tmSearchButton').addEventListener('click',()=>findStops($('tmStationSearch').value));
       $('tmStationSearch').addEventListener('keydown',event=>{if(event.key==='Enter')findStops(event.target.value)});
-      const toggleDetails=()=>{const expanded=$('tmExpanded').hidden;$('tmExpanded').hidden=!expanded;$('tmCompactCard').setAttribute('aria-expanded',String(expanded));$('tmCompactCard').querySelector('.tm-expand-hint').textContent=expanded?'TAP TO HIDE DETAILS':'TAP FOR DETAILS'};
+      const toggleDetails=()=>{const expanded=$('tmExpanded').hidden;$('tmExpanded').hidden=!expanded;$('tmCompactCard').setAttribute('aria-expanded',String(expanded));if(expanded&&state.stop)loadDepartures()};
       $('tmCompactCard').addEventListener('click',toggleDetails);
       $('tmCompactCard').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDetails()}});
       $('tmRefresh').addEventListener('click',loadDepartures);
