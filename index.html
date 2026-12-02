@@ -2651,7 +2651,7 @@
 
     <button type="button" class="transport-monitor-launcher" id="transportMonitorLauncher" aria-expanded="false"><span class="tm-live-dot"></span> TRANSPORT MONITOR · SHOW</button>
     <section class="transport-monitor-panel" id="transportMonitorPanel" aria-label="Transport Monitor">
-      <header class="tm-head"><div class="tm-brand"><span class="tm-mark">↗</span><span><strong>Transport Monitor</strong><small>Next train countdown</small></span></div><button class="tm-close" id="tmClose" aria-label="Close monitor">×</button></header>
+      <header class="tm-head"><div class="tm-brand"><span class="tm-mark">↗</span><span><strong>Transport Monitor</strong><small>Next train countdown</small></span></div></header>
       <div class="tm-body">
         <div class="tm-station-row"><input id="tmStationSearch" type="search" placeholder="Search a NSW train station…" autocomplete="off"><button class="tm-action" id="tmSearchButton">Search</button></div>
         <p class="tm-hint">Choose a station, then select the platform to watch. Tap the next-train card for more services.</p>
@@ -4512,10 +4512,11 @@
       return data;
     };
     const showLauncher=()=>{
-      $('transportMonitorLauncher').style.display=state.enabled?'flex':'none';
-      $('transportMonitorPanel').classList.toggle('open',state.enabled&&!state.collapsed);
-      $('transportMonitorLauncher').setAttribute('aria-expanded',String(state.enabled&&!state.collapsed));
-      $('transportMonitorLauncher').innerHTML='<span class="tm-live-dot"></span> TRANSPORT MONITOR · '+(state.collapsed?'SHOW BOARD':'HIDE BOARD');
+      // The next-train card stays visible whenever the plugin is enabled.
+      // Only the detail list expands/collapses; the launcher never gates visibility.
+      $('transportMonitorLauncher').style.display='none';
+      $('transportMonitorPanel').classList.toggle('open',state.enabled);
+      $('transportMonitorPanel').setAttribute('aria-hidden',String(!state.enabled));
     };
     const platformOf=event=>{
       const raw=event.location?.properties?.platform||event.location?.properties?.platformName||event.platform||event.properties?.platform||event.properties?.platformName||'';
@@ -4602,8 +4603,7 @@
         if(state.enabled){status(state.stop?'Restoring your station…':'Search for a station to begin.');clearInterval(state.timer);state.timer=setInterval(loadDepartures,20000);clearInterval(state.ticker);state.ticker=setInterval(renderBoard,10000);if(state.stop)loadDepartures()}
         else{clearInterval(state.timer);state.timer=null;clearInterval(state.ticker);state.ticker=null}
       });
-      $('transportMonitorLauncher').addEventListener('click',()=>{state.collapsed=!state.collapsed;showLauncher();if(!state.collapsed&&state.stop)loadDepartures()});
-      $('tmClose').addEventListener('click',()=>{state.collapsed=true;showLauncher()});
+      $('transportMonitorLauncher').addEventListener('click',()=>{if(state.stop)loadDepartures()});
       $('tmSearchButton').addEventListener('click',()=>findStops($('tmStationSearch').value));
       $('tmStationSearch').addEventListener('keydown',event=>{if(event.key==='Enter')findStops(event.target.value)});
       const toggleDetails=()=>{const expanded=$('tmExpanded').hidden;$('tmExpanded').hidden=!expanded;$('tmCompactCard').setAttribute('aria-expanded',String(expanded));$('tmCompactCard').querySelector('.tm-expand-hint').textContent=expanded?'TAP TO HIDE DETAILS':'TAP FOR DETAILS'};
