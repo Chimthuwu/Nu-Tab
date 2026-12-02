@@ -2212,27 +2212,32 @@
     .custom-site-dialog-actions button { padding:9px 14px; border:1px solid var(--card-border); border-radius:9px; color:var(--text-primary); background:rgba(255,255,255,.07); cursor:pointer; font:inherit; }
     .custom-site-dialog-actions button[type="submit"] { background:var(--theme-hover-bg); border-color:var(--theme-hover-border); }
   
-    /* TRANSPORT MONITOR */
-    /* Fixed overlay: this widget must never participate in the dashboard/Bento layout. */
-    .transport-monitor-launcher{position:fixed;right:18px;bottom:18px;z-index:10020;margin:0;padding:8px 12px;border:1px solid rgba(111,225,204,.25);border-radius:999px;background:rgba(10,22,27,.92);backdrop-filter:blur(16px);color:#dffcf5;font:600 .68rem Inter,sans-serif;cursor:pointer;display:none;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
-    .transport-monitor-launcher:hover{border-color:rgba(111,225,204,.55);background:rgba(10,30,31,.97)}
-    .transport-monitor-launcher .tm-live-dot{width:6px;height:6px;border-radius:50%;background:#55dfb2;box-shadow:0 0 10px #55dfb2}
-    .transport-monitor-panel{position:fixed;right:18px;bottom:64px;z-index:10019;width:min(360px,calc(100vw - 28px));max-height:min(72vh,560px);overflow-y:auto;overscroll-behavior:contain;margin:0;border:1px solid rgba(111,225,204,.2);border-radius:15px;background:rgba(10,16,23,.94);backdrop-filter:blur(22px);color:#eef7f5;box-shadow:0 18px 55px rgba(0,0,0,.48);display:none;font-family:Inter,sans-serif}
-    .transport-monitor-panel.open{display:block;animation:tm-rise .18s ease-out}
-    @keyframes tm-rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-    .tm-head{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid rgba(255,255,255,.06)}
-    .tm-brand{display:flex;align-items:center;gap:8px}.tm-mark{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;background:rgba(60,202,174,.13);border:1px solid rgba(111,225,204,.2);font-size:14px}
-    .tm-brand strong{display:block;font-size:.76rem}.tm-brand small{display:block;color:#819b9b;font-size:.59rem;margin-top:2px}
-    .tm-close{border:0;background:transparent;color:#8fa5a5;font-size:18px;cursor:pointer;padding:2px 6px}
-    .tm-body{padding:12px 13px 13px}.tm-station-row{display:flex;gap:7px;max-width:520px}.tm-station-row input{width:100%;min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:rgba(255,255,255,.05);color:#f0f8f6;padding:9px 10px;font:inherit;font-size:.72rem;outline:none}.tm-action{border:1px solid rgba(93,215,187,.25);border-radius:9px;background:rgba(57,177,154,.12);color:#baf6e8;padding:0 11px;font:600 .68rem Inter,sans-serif;cursor:pointer}
-    .tm-hint{font-size:.62rem;line-height:1.4;color:#819696;margin:7px 1px}.tm-status{font-size:.64rem;color:#9ab0ad;margin:8px 1px;min-height:14px}.tm-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px;margin-top:7px}.tm-stop-option{width:100%;text-align:left;border:1px solid rgba(255,255,255,.08);border-radius:9px;background:rgba(255,255,255,.035);padding:8px 9px;color:#e6f3f0;cursor:pointer}.tm-stop-option strong{display:block;font-size:.69rem}.tm-stop-option small{display:block;color:#839b99;font-size:.59rem;margin-top:2px}
-    .tm-compact{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 13px;cursor:pointer;border:1px solid rgba(111,225,204,.16);border-radius:12px;background:linear-gradient(110deg,rgba(42,132,117,.13),rgba(255,255,255,.025));}
-    .tm-compact-main{min-width:0}.tm-compact-station{font-size:.58rem;color:#91aaa5;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}.tm-compact-destination{font-size:.82rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-compact-meta{font-size:.61rem;color:#8da5a0;margin-top:3px}.tm-compact-count{font-size:1.45rem;line-height:1;font-weight:800;letter-spacing:-.04em;color:#bffff0;font-variant-numeric:tabular-nums;white-space:nowrap}.tm-compact-count small{font-size:.6rem;letter-spacing:0;color:#8db6a9;font-weight:600}.tm-expand-hint{font-size:.57rem;color:#7d9992;text-align:right;margin-top:5px}
-    .tm-expanded{margin-top:9px;padding:10px;border:1px solid rgba(255,255,255,.07);border-radius:11px;background:rgba(255,255,255,.025)}.tm-selected{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}.tm-selected strong{font-size:.72rem}.tm-selected small{font-size:.58rem;color:#819b96}
-    .tm-platform-heading{font-size:.59rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#92aaa6;margin:9px 0 6px}.tm-platform-filters{display:flex;flex-wrap:wrap;gap:5px}.tm-platform-choice{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border:1px solid rgba(111,225,204,.18);border-radius:7px;background:rgba(57,177,154,.07);color:#dffcf5;font-size:.61rem;cursor:pointer}.tm-platform-choice input{accent-color:#55dfb2;margin:0}
-    .tm-departure-groups{display:grid;gap:6px;margin-top:8px}.tm-platform-group{border:1px solid rgba(255,255,255,.07);border-radius:9px;overflow:hidden}.tm-platform-group h4{margin:0;padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.63rem;color:#bdf5e8}.tm-departures{display:grid}.tm-departure{display:grid;grid-template-columns:62px minmax(0,1fr);align-items:center;gap:8px;padding:7px 9px;border-bottom:1px solid rgba(255,255,255,.045)}.tm-departure:last-child{border-bottom:0}.tm-countdown{font-size:.87rem;font-weight:750;color:#bffff0;font-variant-numeric:tabular-nums}.tm-countdown.tm-due{color:#ffd58d}.tm-destination{font-size:.67rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-service{font-size:.57rem;color:#819795;margin-top:2px}.tm-live{font-size:.52rem;color:#68e5b9;margin-top:2px}.tm-scheduled{color:#d4c18b}
-    .tm-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;color:#819995;font-size:.57rem}.tm-footer button{border:0;background:transparent;color:#a9e9dc;cursor:pointer;font:inherit}.tm-alert{padding:9px;border-radius:8px;background:rgba(229,173,81,.08);border:1px solid rgba(229,173,81,.16);font-size:.63rem;color:#e8d4a8;line-height:1.4}
-    @media(max-width:480px){.transport-monitor-launcher{right:12px;bottom:12px}.transport-monitor-panel{right:10px;bottom:58px;width:calc(100vw - 20px);max-height:72vh}.tm-compact-count{font-size:1.25rem}}
+    /* TRANSPORT MONITOR — world-clock-sized, fixed overlay; never enters dashboard flow. */
+    .transport-monitor-launcher{display:none!important}
+    .transport-monitor-panel{position:fixed;top:clamp(112px,15vh,174px);left:50%;right:auto;bottom:auto;z-index:10019;width:auto;max-width:calc(100vw - 24px);max-height:calc(100vh - 140px);overflow:visible;transform:translateX(-50%);margin:0;padding:0;border:0;border-radius:0;background:transparent;backdrop-filter:none;box-shadow:none;color:#eef7f5;display:none;font-family:Inter,sans-serif}
+    .transport-monitor-panel.open{display:block}
+    .tm-head{display:none}
+    .tm-body{padding:0}
+    .tm-mini-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+    .tm-mini-card{display:flex;align-items:center;gap:9px;min-width:145px;max-width:220px;padding:6px 10px;border:1px solid var(--card-border);border-radius:1.2vmin;background:rgba(20,24,38,.78);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);box-shadow:0 8px 20px -10px rgba(0,0,0,.4);color:var(--text-primary);cursor:pointer;font:inherit;text-align:left;transition:border-color .2s,box-shadow .25s}
+    .tm-mini-card:hover{border-color:var(--theme-hover-border);box-shadow:0 8px 20px -10px rgba(0,0,0,.5),0 0 14px var(--theme-hover-glow)}
+    .tm-mini-platform{font-size:.57rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);white-space:nowrap}
+    .tm-mini-destination{font-size:.68rem;font-weight:650;max-width:94px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .tm-mini-count{margin-left:auto;font-size:.82rem;font-weight:800;letter-spacing:-.03em;color:#bffff0;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .tm-mini-empty{font-size:.66rem;color:var(--text-muted)}
+    .tm-expanded{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(340px,calc(100vw - 24px));max-height:min(62vh,460px);overflow:auto;padding:11px;border:1px solid var(--card-border);border-radius:13px;background:rgba(10,16,23,.96);backdrop-filter:blur(22px);box-shadow:0 16px 44px rgba(0,0,0,.42);color:#eef7f5}
+    .tm-expanded[hidden]{display:none}
+    .tm-settings-title{font-size:.7rem;font-weight:700;margin-bottom:8px;color:#dffcf5}
+    .tm-station-row{display:flex;gap:6px}.tm-station-row input{width:100%;min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(255,255,255,.05);color:#f0f8f6;padding:8px 9px;font:inherit;font-size:.68rem;outline:none}
+    .tm-action{border:1px solid rgba(93,215,187,.25);border-radius:8px;background:rgba(57,177,154,.12);color:#baf6e8;padding:0 10px;font:600 .65rem Inter,sans-serif;cursor:pointer}
+    .tm-hint{font-size:.59rem;line-height:1.4;color:#819696;margin:6px 1px}
+    .tm-status{font-size:.6rem;color:#9ab0ad;margin:6px 1px;min-height:12px}
+    .tm-results{display:grid;gap:5px;margin-top:6px}.tm-stop-option{width:100%;text-align:left;border:1px solid rgba(255,255,255,.08);border-radius:8px;background:rgba(255,255,255,.035);padding:7px 8px;color:#e6f3f0;cursor:pointer}.tm-stop-option strong{display:block;font-size:.66rem}.tm-stop-option small{display:block;color:#839b99;font-size:.56rem;margin-top:2px}
+    .tm-selected{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:8px 0 5px}.tm-selected strong{font-size:.65rem}.tm-selected small{font-size:.55rem;color:#819b96}
+    .tm-platform-heading{font-size:.56rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#92aaa6;margin:7px 0 5px}.tm-platform-filters{display:flex;flex-wrap:wrap;gap:5px}.tm-platform-choice{display:inline-flex;align-items:center;gap:5px;padding:4px 6px;border:1px solid rgba(111,225,204,.18);border-radius:7px;background:rgba(57,177,154,.07);color:#dffcf5;font-size:.58rem;cursor:pointer}.tm-platform-choice input{accent-color:#55dfb2;margin:0}
+    .tm-departure-groups{display:grid;gap:5px;margin-top:7px}.tm-platform-group{border:1px solid rgba(255,255,255,.07);border-radius:8px;overflow:hidden}.tm-platform-group h4{margin:0;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.6rem;color:#bdf5e8}.tm-departures{display:grid}.tm-departure{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:7px;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.045)}.tm-departure:last-child{border-bottom:0}.tm-countdown{font-size:.78rem;font-weight:750;color:#bffff0;font-variant-numeric:tabular-nums}.tm-countdown.tm-due{color:#ffd58d}.tm-destination{font-size:.62rem;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm-service{font-size:.54rem;color:#819795;margin-top:2px}.tm-live{font-size:.5rem;color:#68e5b9;margin-top:2px}.tm-scheduled{color:#d4c18b}
+    .tm-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:7px;color:#819995;font-size:.54rem}.tm-footer button{border:0;background:transparent;color:#a9e9dc;cursor:pointer;font:inherit}.tm-alert{padding:8px;border-radius:8px;background:rgba(229,173,81,.08);border:1px solid rgba(229,173,81,.16);font-size:.6rem;color:#e8d4a8;line-height:1.4}
+    @media(max-width:520px){.transport-monitor-panel{top:112px}.tm-mini-card{min-width:132px;padding:6px 8px}.tm-mini-destination{max-width:76px}}
     .transport-settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px}.transport-settings-row p{color:var(--text-muted);font-size:.82rem;line-height:1.5}.transport-settings-toggle{width:42px;height:24px;accent-color:#55cdb0;flex:0 0 auto}.transport-settings-key{margin-top:13px}.transport-settings-key label{display:block;font-size:.75rem;color:var(--text-muted);margin-bottom:6px}.transport-settings-key input{width:100%;padding:10px 12px;border:1px solid var(--card-border);border-radius:9px;background:rgba(255,255,255,.05);color:var(--text-primary);font:inherit;font-size:.8rem}.transport-settings-key small{display:block;color:var(--text-muted);font-size:.68rem;line-height:1.5;margin-top:7px}
     /* Keep the overlay anchored to the viewport at every dashboard width. */
 
@@ -2649,22 +2654,21 @@
     </div>
 
 
-    <button type="button" class="transport-monitor-launcher" id="transportMonitorLauncher" aria-expanded="false"><span class="tm-live-dot"></span> TRANSPORT MONITOR · SHOW</button>
+    <button type="button" class="transport-monitor-launcher" id="transportMonitorLauncher" aria-expanded="false"></button>
     <section class="transport-monitor-panel" id="transportMonitorPanel" aria-label="Transport Monitor">
-      <header class="tm-head"><div class="tm-brand"><span class="tm-mark">↗</span><span><strong>Transport Monitor</strong><small>Next train countdown</small></span></div></header>
       <div class="tm-body">
-        <div class="tm-station-row"><input id="tmStationSearch" type="search" placeholder="Search a NSW train station…" autocomplete="off"><button class="tm-action" id="tmSearchButton">Search</button></div>
-        <p class="tm-hint">Choose a station, then select the platform to watch. Tap the next-train card for more services.</p>
-        <div class="tm-results" id="tmResults"></div>
-        <div class="tm-status" id="tmStatus" role="status">Enable Transport Monitor in Settings to get started.</div>
-        <div id="tmDepartureArea" hidden>
-          <div class="tm-compact" id="tmCompactCard" role="button" tabindex="0" aria-expanded="false">
-            <div class="tm-compact-main"><div class="tm-compact-station" id="tmCompactStation">NEXT TRAIN</div><div class="tm-compact-destination" id="tmCompactDestination">Choose a station</div><div class="tm-compact-meta" id="tmCompactMeta">Select a platform to monitor</div></div>
-            <div><div class="tm-compact-count" id="tmCompactCountdown">--</div><div class="tm-expand-hint">TAP FOR DETAILS</div></div>
-          </div>
-          <div class="tm-expanded" id="tmExpanded" hidden>
+        <div class="tm-mini-row" id="tmCompactCard" role="button" tabindex="0" aria-label="Open transport monitor settings and more services" aria-expanded="false">
+          <div class="tm-mini-card"><span class="tm-mini-empty" id="tmMiniEmpty">Set your station</span></div>
+        </div>
+        <div class="tm-expanded" id="tmExpanded" hidden>
+          <div class="tm-settings-title">Transport Monitor</div>
+          <div class="tm-station-row"><input id="tmStationSearch" type="search" placeholder="Search a NSW train station…" autocomplete="off"><button class="tm-action" id="tmSearchButton">Search</button></div>
+          <p class="tm-hint">Choose a station and up to two platforms to show as tiny countdowns.</p>
+          <div class="tm-results" id="tmResults"></div>
+          <div class="tm-status" id="tmStatus" role="status">Choose a station to get started.</div>
+          <div id="tmDepartureArea" hidden>
             <div class="tm-selected"><strong id="tmSelectedName"></strong><small id="tmUpdated"></small></div>
-            <div class="tm-platform-heading">Platforms to monitor</div>
+            <div class="tm-platform-heading">Choose up to two platforms</div>
             <div class="tm-platform-filters" id="tmPlatformFilters"></div>
             <div class="tm-departure-groups" id="tmDepartureGroups"></div>
             <div class="tm-footer"><span id="tmDataMode">Waiting for departures</span><button type="button" id="tmRefresh">↻ Refresh</button></div>
@@ -4535,31 +4539,35 @@
     const mins=event=>{const date=eventDate(event);return date?Math.ceil((date.getTime()-Date.now())/60000):null};
     const countdown=event=>{const n=mins(event);return n===null?'—':n<=0?'Due':n===1?'1 min':n+' min'};
     const renderBoard=()=>{
-      const matching=state.events.filter(event=>state.selectedPlatforms.includes(platformOf(event))).filter(event=>mins(event)===null||mins(event)>=-1).sort((a,b)=>(eventDate(a)?.getTime()||Infinity)-(eventDate(b)?.getTime()||Infinity));
-      const next=matching[0];
-      if(!next){
-        $('tmCompactStation').textContent=state.stop?.name||'NEXT TRAIN';
-        $('tmCompactDestination').textContent='No upcoming services';
-        $('tmCompactMeta').textContent=state.selectedPlatforms.length?state.selectedPlatforms.join(' · '):'Choose a platform below';
-        $('tmCompactCountdown').textContent='—';
-        $('tmDepartureGroups').innerHTML='<div class="tm-alert">No upcoming services on the selected platforms right now.</div>';
+      const matching=state.events
+        .filter(event=>state.selectedPlatforms.includes(platformOf(event)))
+        .filter(event=>mins(event)===null||mins(event)>=-1)
+        .sort((a,b)=>(eventDate(a)?.getTime()||Infinity)-(eventDate(b)?.getTime()||Infinity));
+      const cards=state.selectedPlatforms.slice(0,2).map(platform=>{
+        const next=matching.find(event=>platformOf(event)===platform);
+        if(!next)return '<div class="tm-mini-card"><span class="tm-mini-platform">'+esc(platform)+'</span><span class="tm-mini-destination">No service</span><span class="tm-mini-count">—</span></div>';
+        const t=next.transportation||next.service||{};
+        const dest=t.destination?.name||next.destination?.name||next.destination||t.description||'Train';
+        return '<div class="tm-mini-card"><span class="tm-mini-platform">'+esc(platform.replace(/^Platform /,''))+'</span><span class="tm-mini-destination" title="'+esc(dest)+'">'+esc(dest)+'</span><span class="tm-mini-count">'+esc(countdown(next))+'</span></div>';
+      });
+      if(!state.enabled)return;
+      if(!state.stop){
+        $('tmCompactCard').innerHTML='<div class="tm-mini-card"><span class="tm-mini-empty">＋ Set station</span></div>';
+      }else if(!cards.length){
+        $('tmCompactCard').innerHTML='<div class="tm-mini-card"><span class="tm-mini-empty">'+esc(state.stop.name)+' · Choose platforms</span></div>';
       }else{
-        const t=next.transportation||next.service||{},dest=t.destination?.name||next.destination?.name||next.destination||t.description||'Service',number=t.number||t.name||next.number||t.product?.name||'Train';
-        $('tmCompactStation').textContent=state.stop.name+' · '+platformOf(next);
-        $('tmCompactDestination').textContent=dest;
-        $('tmCompactMeta').textContent=number+(next.departureTimeEstimated||next.estimatedDepartureTime?' · Live estimate':' · Scheduled');
-        $('tmCompactCountdown').innerHTML=esc(countdown(next)).replace(' min','<small> min</small>');
-        const groups=state.selectedPlatforms.map(platform=>({platform,events:matching.filter(event=>platformOf(event)===platform).slice(0,8)})).filter(group=>group.events.length);
-        $('tmDepartureGroups').innerHTML=groups.map(group=>'<section class="tm-platform-group"><h4>'+esc(group.platform)+'</h4><div class="tm-departures">'+group.events.map(event=>{
-          const x=event.transportation||event.service||{},d=x.destination?.name||event.destination?.name||event.destination||x.description||'Service',n=x.number||x.name||event.number||x.product?.name||'Train',live=!!(event.departureTimeEstimated||event.estimatedDepartureTime),due=mins(event)!==null&&mins(event)<=0;
-          return '<article class="tm-departure"><div class="tm-countdown '+(due?'tm-due':'')+'">'+esc(countdown(event))+'</div><div><div class="tm-destination">'+esc(d)+'</div><div class="tm-service">'+esc(n)+'</div><span class="tm-live '+(live?'':'tm-scheduled')+'">'+(live?'● LIVE':'SCHEDULED')+'</span></div></article>';
-        }).join('')+'</div></section>').join('')||'<div class="tm-alert">No services found for these platforms.</div>';
+        $('tmCompactCard').innerHTML=cards.join('');
       }
+      const groups=state.selectedPlatforms.slice(0,2).map(platform=>({platform,events:matching.filter(event=>platformOf(event)===platform).slice(0,8)}));
+      $('tmDepartureGroups').innerHTML=groups.map(group=>'<section class="tm-platform-group"><h4>'+esc(group.platform)+'</h4><div class="tm-departures">'+group.events.map(event=>{
+        const x=event.transportation||event.service||{},d=x.destination?.name||event.destination?.name||event.destination||x.description||'Service',n=x.number||x.name||event.number||x.product?.name||'Train',live=!!(event.departureTimeEstimated||event.estimatedDepartureTime),due=mins(event)!==null&&mins(event)<=0;
+        return '<article class="tm-departure"><div class="tm-countdown '+(due?'tm-due':'')+'">'+esc(countdown(event))+'</div><div><div class="tm-destination">'+esc(d)+'</div><div class="tm-service">'+esc(n)+'</div><span class="tm-live '+(live?'':'tm-scheduled')+'">'+(live?'● LIVE':'SCHEDULED')+'</span></div></article>';
+      }).join('')+'</div></section>').join('')||'<div class="tm-alert">No upcoming services on the selected platforms.</div>';
     };
     const renderPlatforms=()=>{
       $('tmPlatformFilters').innerHTML=state.platforms.map(platform=>'<label class="tm-platform-choice"><input type="checkbox" data-platform="'+esc(platform)+'" '+(state.selectedPlatforms.includes(platform)?'checked':'')+'><span>'+esc(platform)+'</span></label>').join('');
       $('tmPlatformFilters').querySelectorAll('[data-platform]').forEach(input=>input.addEventListener('change',()=>{
-        const p=input.dataset.platform;state.selectedPlatforms=input.checked?[...state.selectedPlatforms,p]:state.selectedPlatforms.filter(x=>x!==p);state.platformSelectionInitialized=true;persist();renderBoard();
+        const p=input.dataset.platform;state.selectedPlatforms=input.checked?[...state.selectedPlatforms.filter(x=>x!==p),p].slice(0,2):state.selectedPlatforms.filter(x=>x!==p);state.platformSelectionInitialized=true;persist();renderPlatforms();renderBoard();
       }));
     };
     const findStops=async query=>{
@@ -4586,7 +4594,7 @@
         const data=await api('departure_mon',{outputFormat:'rapidJSON',coordOutputFormat:'EPSG:4326',mode:'direct',type_dm:'stop',name_dm:state.stop.id,depArrMacro:'dep',itdDate:now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate()),itdTime:pad(now.getHours())+pad(now.getMinutes()),TfNSWDM:'true',TfNSWTR:'true'});
         state.events=data.stopEvents||data.departures||data.events||[];
         const platforms=[...new Set(state.events.map(platformOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-        state.platforms=platforms;if(!state.platformSelectionInitialized){state.selectedPlatforms=platforms.slice();state.platformSelectionInitialized=true}else{state.selectedPlatforms=platforms.filter(p=>state.selectedPlatforms.includes(p))}persist();
+        state.platforms=platforms;if(!state.platformSelectionInitialized){state.selectedPlatforms=platforms.slice(0,2);state.platformSelectionInitialized=true}else{state.selectedPlatforms=platforms.filter(p=>state.selectedPlatforms.includes(p)).slice(0,2)}persist();
         $('tmSelectedName').textContent=state.stop.name;$('tmUpdated').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('tmDepartureArea').hidden=false;
         renderPlatforms();renderBoard();
         const live=state.events.filter(e=>e.departureTimeEstimated||e.estimatedDepartureTime).length;
@@ -4596,7 +4604,7 @@
       finally{state.busy=false}
     };
     const init=()=>{
-      const saved=read();state.enabled=saved.enabled===true;state.stop=saved.stop||null;state.selectedPlatforms=Array.isArray(saved.selectedPlatforms)?saved.selectedPlatforms:[];state.platformSelectionInitialized=saved.platformSelectionInitialized===true;persist();
+      const saved=read();state.enabled=saved.enabled===true;state.stop=saved.stop||null;state.selectedPlatforms=Array.isArray(saved.selectedPlatforms)?saved.selectedPlatforms.slice(0,2):[];state.platformSelectionInitialized=saved.platformSelectionInitialized===true;persist();
       $('transportMonitorEnabled').checked=state.enabled;state.collapsed=false;showLauncher();
       $('transportMonitorEnabled').addEventListener('change',event=>{
         state.enabled=event.target.checked;state.collapsed=false;persist();showLauncher();
@@ -4606,7 +4614,7 @@
       $('transportMonitorLauncher').addEventListener('click',()=>{if(state.stop)loadDepartures()});
       $('tmSearchButton').addEventListener('click',()=>findStops($('tmStationSearch').value));
       $('tmStationSearch').addEventListener('keydown',event=>{if(event.key==='Enter')findStops(event.target.value)});
-      const toggleDetails=()=>{const expanded=$('tmExpanded').hidden;$('tmExpanded').hidden=!expanded;$('tmCompactCard').setAttribute('aria-expanded',String(expanded));$('tmCompactCard').querySelector('.tm-expand-hint').textContent=expanded?'TAP TO HIDE DETAILS':'TAP FOR DETAILS'};
+      const toggleDetails=()=>{const expanded=$('tmExpanded').hidden;$('tmExpanded').hidden=!expanded;$('tmCompactCard').setAttribute('aria-expanded',String(expanded));if(expanded&&state.stop)loadDepartures()};
       $('tmCompactCard').addEventListener('click',toggleDetails);
       $('tmCompactCard').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDetails()}});
       $('tmRefresh').addEventListener('click',loadDepartures);
