@@ -4506,9 +4506,11 @@
       $('transportMonitorLauncher').innerHTML='<span class="tm-live-dot"></span> TRANSPORT MONITOR · '+(state.collapsed?'SHOW BOARD':'HIDE BOARD');
     };
     const platformOf=event=>{
-      const raw=event.location?.properties?.platformName||event.location?.properties?.platform||event.platform||event.properties?.platformName||event.properties?.platform||'';
-      const match=String(raw).match(/(?:platform\s*)?([0-9]+[A-Za-z]?|[A-Za-z])/i);
-      return match?'Platform '+match[1].toUpperCase():(raw?String(raw):'Platform not supplied');
+      const raw=event.location?.properties?.platform||event.location?.properties?.platformName||event.platform||event.properties?.platform||event.properties?.platformName||'';
+      if(!raw)return '';
+      // TfNSW train platforms can arrive as station-code + platform, e.g. PDH4.
+      const match=String(raw).trim().match(/([0-9]+[A-Za-z]?|[A-Za-z])$/);
+      return match?'Platform '+match[1].toUpperCase():String(raw).trim();
     };
     const eventDate=event=>{
       const value=event.departureTimeEstimated||event.estimatedDepartureTime||event.departureTimePlanned||event.departureTime||event.time;
@@ -4559,7 +4561,7 @@
         const now=new Date(),pad=n=>String(n).padStart(2,'0');
         const data=await api('departure_mon',{outputFormat:'rapidJSON',coordOutputFormat:'EPSG:4326',mode:'direct',type_dm:'stop',name_dm:state.stop.id,depArrMacro:'dep',itdDate:now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate()),itdTime:pad(now.getHours())+pad(now.getMinutes()),TfNSWDM:'true',TfNSWTR:'true'});
         state.events=data.stopEvents||data.departures||data.events||[];
-        const platforms=[...new Set(state.events.map(platformOf))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+        const platforms=[...new Set(state.events.map(platformOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
         state.platforms=platforms;state.selectedPlatforms=state.selectedPlatforms.length?platforms.filter(p=>state.selectedPlatforms.includes(p)):platforms.slice();persist();
         $('tmSelectedName').textContent=state.stop.name;$('tmUpdated').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('tmDepartureArea').hidden=false;
         renderPlatforms();renderBoard();
