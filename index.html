@@ -4512,10 +4512,11 @@
       return data;
     };
     const showLauncher=()=>{
-      $('transportMonitorLauncher').style.display=state.enabled?'flex':'none';
-      $('transportMonitorPanel').classList.toggle('open',state.enabled&&!state.collapsed);
-      $('transportMonitorLauncher').setAttribute('aria-expanded',String(state.enabled&&!state.collapsed));
-      $('transportMonitorLauncher').innerHTML='<span class="tm-live-dot"></span> TRANSPORT MONITOR · '+(state.collapsed?'SHOW BOARD':'HIDE BOARD');
+      // The next-train card stays visible whenever the plugin is enabled.
+      // Only the detail list expands/collapses; the launcher never gates visibility.
+      $('transportMonitorLauncher').style.display='none';
+      $('transportMonitorPanel').classList.toggle('open',state.enabled);
+      $('transportMonitorPanel').setAttribute('aria-hidden',String(!state.enabled));
     };
     const platformOf=event=>{
       const raw=event.location?.properties?.platform||event.location?.properties?.platformName||event.platform||event.properties?.platform||event.properties?.platformName||'';
@@ -4602,8 +4603,8 @@
         if(state.enabled){status(state.stop?'Restoring your station…':'Search for a station to begin.');clearInterval(state.timer);state.timer=setInterval(loadDepartures,20000);clearInterval(state.ticker);state.ticker=setInterval(renderBoard,10000);if(state.stop)loadDepartures()}
         else{clearInterval(state.timer);state.timer=null;clearInterval(state.ticker);state.ticker=null}
       });
-      $('transportMonitorLauncher').addEventListener('click',()=>{state.collapsed=!state.collapsed;showLauncher();if(!state.collapsed&&state.stop)loadDepartures()});
-      $('tmClose').addEventListener('click',()=>{state.collapsed=true;showLauncher()});
+      $('transportMonitorLauncher').addEventListener('click',()=>{if(state.stop)loadDepartures()});
+      $('tmClose').addEventListener('click',()=>{if(!$('tmExpanded').hidden){$('tmExpanded').hidden=true;$('tmCompactCard').setAttribute('aria-expanded','false');$('tmCompactCard').querySelector('.tm-expand-hint').textContent='TAP FOR DETAILS'}else{$('tmStationSearch').focus()}});
       $('tmSearchButton').addEventListener('click',()=>findStops($('tmStationSearch').value));
       $('tmStationSearch').addEventListener('keydown',event=>{if(event.key==='Enter')findStops(event.target.value)});
       const toggleDetails=()=>{const expanded=$('tmExpanded').hidden;$('tmExpanded').hidden=!expanded;$('tmCompactCard').setAttribute('aria-expanded',String(expanded));$('tmCompactCard').querySelector('.tm-expand-hint').textContent=expanded?'TAP TO HIDE DETAILS':'TAP FOR DETAILS'};
