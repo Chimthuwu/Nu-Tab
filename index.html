@@ -4486,9 +4486,9 @@
   <script>
   (() => {
     const KEY='nu_tab_transport_monitor_v1', $=id=>document.getElementById(id);
-    const state={enabled:false,stop:null,platforms:[],selectedPlatforms:[],events:[],timer:null,ticker:null,busy:false,collapsed:false};
+    const state={enabled:false,stop:null,platforms:[],selectedPlatforms:[],platformSelectionInitialized:false,events:[],timer:null,ticker:null,busy:false,collapsed:false};
     const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){return{}}};
-    const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({enabled:state.enabled,stop:state.stop,selectedPlatforms:state.selectedPlatforms}))}catch(_){}};
+    const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({enabled:state.enabled,stop:state.stop,selectedPlatforms:state.selectedPlatforms,platformSelectionInitialized:state.platformSelectionInitialized}))}catch(_){}};
     const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
     const status=message=>{$('tmStatus').textContent=message};
     const api=async(action,params)=>{
@@ -4535,7 +4535,7 @@
     const renderPlatforms=()=>{
       $('tmPlatformFilters').innerHTML=state.platforms.map(platform=>'<label class="tm-platform-choice"><input type="checkbox" data-platform="'+esc(platform)+'" '+(state.selectedPlatforms.includes(platform)?'checked':'')+'><span>'+esc(platform)+'</span></label>').join('');
       $('tmPlatformFilters').querySelectorAll('[data-platform]').forEach(input=>input.addEventListener('change',()=>{
-        const p=input.dataset.platform;state.selectedPlatforms=input.checked?[...state.selectedPlatforms,p]:state.selectedPlatforms.filter(x=>x!==p);persist();renderBoard();
+        const p=input.dataset.platform;state.selectedPlatforms=input.checked?[...state.selectedPlatforms,p]:state.selectedPlatforms.filter(x=>x!==p);state.platformSelectionInitialized=true;persist();renderBoard();
       }));
     };
     const findStops=async query=>{
@@ -4550,7 +4550,7 @@
         $('tmResults').querySelectorAll('[data-stop-index]').forEach(button=>button.addEventListener('click',()=>{
           const loc=locations[+button.dataset.stopIndex],id=loc.id||loc.stopId||loc.identifier;
           if(!id){status('This station result did not include a usable stop ID.');return}
-          state.stop={id:String(id),name:loc.name||loc.disassembledName||'Selected station'};state.platforms=[];state.selectedPlatforms=[];state.events=[];persist();$('tmResults').replaceChildren();loadDepartures();
+          state.stop={id:String(id),name:loc.name||loc.disassembledName||'Selected station'};state.platforms=[];state.selectedPlatforms=[];state.platformSelectionInitialized=false;state.events=[];persist();$('tmResults').replaceChildren();loadDepartures();
         }));
       }catch(error){status(error.message||'Could not search stations.')}
     };
@@ -4562,7 +4562,7 @@
         const data=await api('departure_mon',{outputFormat:'rapidJSON',coordOutputFormat:'EPSG:4326',mode:'direct',type_dm:'stop',name_dm:state.stop.id,depArrMacro:'dep',itdDate:now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate()),itdTime:pad(now.getHours())+pad(now.getMinutes()),TfNSWDM:'true',TfNSWTR:'true'});
         state.events=data.stopEvents||data.departures||data.events||[];
         const platforms=[...new Set(state.events.map(platformOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-        state.platforms=platforms;state.selectedPlatforms=state.selectedPlatforms.length?platforms.filter(p=>state.selectedPlatforms.includes(p)):platforms.slice();persist();
+        state.platforms=platforms;if(!state.platformSelectionInitialized){state.selectedPlatforms=platforms.slice();state.platformSelectionInitialized=true}else{state.selectedPlatforms=platforms.filter(p=>state.selectedPlatforms.includes(p))}persist();
         $('tmSelectedName').textContent=state.stop.name;$('tmUpdated').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('tmDepartureArea').hidden=false;
         renderPlatforms();renderBoard();
         const live=state.events.filter(e=>e.departureTimeEstimated||e.estimatedDepartureTime).length;
@@ -4572,7 +4572,7 @@
       finally{state.busy=false}
     };
     const init=()=>{
-      const saved=read();state.enabled=saved.enabled===true;state.stop=saved.stop||null;state.selectedPlatforms=Array.isArray(saved.selectedPlatforms)?saved.selectedPlatforms:[];persist();
+      const saved=read();state.enabled=saved.enabled===true;state.stop=saved.stop||null;state.selectedPlatforms=Array.isArray(saved.selectedPlatforms)?saved.selectedPlatforms:[];state.platformSelectionInitialized=saved.platformSelectionInitialized===true;persist();
       $('transportMonitorEnabled').checked=state.enabled;state.collapsed=false;showLauncher();
       $('transportMonitorEnabled').addEventListener('change',event=>{
         state.enabled=event.target.checked;state.collapsed=false;persist();showLauncher();
