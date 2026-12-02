@@ -3189,7 +3189,10 @@
       dashboard.style.zoom = '1';
 
       const containerStyle = getComputedStyle(container);
-      const children = Array.from(container.children);
+      // The Transport Monitor lives below the Bento grid, but it must never
+      // participate in the grid's fit calculation. Adding it should not resize
+      // any dashboard tiles; the container can scroll to reveal the extra row.
+      const children = Array.from(container.children).filter(child => child.id !== 'transportMonitorPanel');
       const dashboardHeight = dashboard.getBoundingClientRect().height;
       if (!dashboardHeight || !container.clientHeight) return;
 
