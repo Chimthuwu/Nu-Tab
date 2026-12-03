@@ -5690,17 +5690,18 @@
     }
     async function send(event) {
       event.preventDefault(); if(busy) return;
+      busy=true; updateProviderState();
       const displayPrompt=$('aiHubPrompt').value.trim() || 'Please review the attached file(s).';
       let prompt='';
-      try { prompt=await collectPrompt(); } catch(error) { $('aiHubComposerHint').textContent=error.message; return; }
-      if(!prompt) return;
+      try { prompt=await collectPrompt(); } catch(error) { busy=false; updateProviderState(); $('aiHubComposerHint').textContent=error.message; return; }
+      if(!prompt) { busy=false; updateProviderState(); return; }
       if(!current()) newChat();
       const filesUsed=pendingFiles.map(file=>file.name);
       pendingFiles=[]; renderAttachments();
       $('aiHubPrompt').value='';
       addMessage('user',prompt,{attachments:filesUsed,displayContent:displayPrompt});
       const chat=current(), selectedProvider=provider();
-      busy=true; activeController=new AbortController();
+      activeController=new AbortController();
       $('aiHubSend').hidden=true; $('aiHubStop').hidden=false;
       $('aiHubProvider').disabled=true; $('aiHubModel').disabled=true;
       updateProviderState();
