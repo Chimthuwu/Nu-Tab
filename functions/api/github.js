@@ -82,7 +82,7 @@ async function unsealSession(value, secret) {
 }
 
 async function sessionCookie(session, env) {
-  const value = await sealSession(session, githubSessionSecret);
+  const value = await sealSession(session, String(env.GITHUB_SESSION_SECRET || '').trim());
   const now = Date.now();
   const expiry = session.refresh_expires_at || session.expires_at || (now + 30 * 24 * 60 * 60 * 1000);
   const maxAge = Math.max(60, Math.min(15552000, Math.floor((expiry - now) / 1000)));
@@ -90,6 +90,8 @@ async function sessionCookie(session, env) {
 }
 
 async function getSession(request, env) {
+  const githubClientId = String(env.GITHUB_CLIENT_ID || '').trim();
+  const githubClientSecret = String(env.GITHUB_CLIENT_SECRET || '').trim();
   const cookie = readCookies(request)[SESSION_COOKIE];
   if (!cookie) return { session: null };
   let session = await unsealSession(cookie, githubSessionSecret);
