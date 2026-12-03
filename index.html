@@ -5162,8 +5162,7 @@
         const button = event.target.closest('.wallpaper-preset');
         if (button) applyWallpaper(button.dataset.wallpaper);
       });
-      const canUsePointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canUsePointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (canUsePointerMotion) {
         let parallaxFrame = 0;
         let pointerX = 0.5;
@@ -5243,7 +5242,6 @@
 
       playDashboardEntrance();
 
-      const canUsePointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       const dashboardTiles = document.querySelector('.dashboard-container');
       if (dashboardTiles && canUsePointerMotion) {
         let previousPointer = null;
