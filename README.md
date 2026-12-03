@@ -65,3 +65,23 @@ The requested OAuth scopes are repo, read:user, and offline_access. The repo sco
 After saving the Cloudflare variables and secrets, redeploy the Pages project. Open Dev & API → REPOS, connect your GitHub account, and approve the requested access. Disconnecting in Nu-Tab clears the local session; to revoke the OAuth grant itself, remove the app under GitHub Settings → Applications → Authorized OAuth Apps.
 
 The repository workspace uses Pages Functions routes under functions/api/github.js and functions/api/github/callback.js. It will not work when opening index.html directly from disk; use the deployed Pages site or wrangler pages dev with the required environment variables.
+
+
+## AI Hub
+
+The AI Hub opens from the **AI** section on the new-tab dashboard. It provides one local chat workspace for API-backed conversations with OpenAI, Google Gemini, Anthropic Claude, and OpenRouter, plus shortcuts that open the providers' own websites in a new tab.
+
+### Connect an API provider
+
+1. Open **AI → AI HUB**.
+2. Open **API keys**, enter the key for the provider you want to use, and save.
+3. Select that provider and enter the model ID you want to call. Nu-Tab supplies a starting model ID; you can change it at any time.
+4. Send a message. The selected provider is called directly from the browser.
+
+API keys and chat history are stored in the current browser profile's local storage. Keys are not sent to Nu-Tab's Pages Functions or stored on the Nu-Tab server. Anyone who can use the same browser profile can access its saved keys, so use a dedicated browser profile on shared devices and clear the keys when finished. API usage is billed by the provider under your own account.
+
+### Hybrid account access
+
+The sidebar also opens ChatGPT, Gemini, Claude, and Grok in their own tabs. This lets you use existing website subscriptions and login sessions without asking Nu-Tab to access private cookies or embed those sites (which generally block third-party framing). Website-account conversations remain on the provider's site; API conversations remain in the Nu-Tab AI Hub.
+
+The AI Hub is optional and does not require provider API keys to use the account shortcuts. Opening the hub does not make API requests until you send a message.
