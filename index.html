@@ -2685,6 +2685,103 @@
       body.motion-fx-enabled .tile:hover .icon { animation:none!important; }
     }
 
+
+    /* Tile lighting modes and playful, repeatable hover choreography. */
+    .motion-fx-mode-setting {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(118px, .82fr);
+      align-items:center;
+      gap:.65rem;
+      padding:.38rem .1rem .2rem;
+    }
+    .motion-fx-mode-setting label { display:flex; flex-direction:column; gap:.16rem; min-width:0; cursor:pointer; }
+    .motion-fx-mode-setting label b { color:var(--skin-text); font-size:.68rem; font-weight:650; }
+    .motion-fx-mode-setting label small { color:var(--skin-muted); font-size:.57rem; line-height:1.35; }
+    .motion-fx-mode-setting select {
+      width:100%; min-width:0; padding:.55rem .58rem;
+      border:1px solid var(--theme-hover-border); border-radius:9px;
+      background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035));
+      color:var(--skin-text); font:600 .62rem Inter,sans-serif;
+      outline:none; cursor:pointer;
+      box-shadow:0 4px 13px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.06);
+      transition:border-color 180ms ease,box-shadow 180ms ease,background 180ms ease;
+    }
+    .motion-fx-mode-setting select:hover,
+    .motion-fx-mode-setting select:focus-visible {
+      border-color:var(--accent-soft);
+      box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-soft) 18%,transparent),0 0 18px var(--theme-hover-glow);
+    }
+    .motion-fx-mode-setting option { color:#f3f5ff; background:#151a29; }
+
+    /* Rainbow mode: hue-cycling light lives on the tile surface, not its content. */
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .tile:hover::before {
+      opacity:1;
+      background:
+        radial-gradient(250px circle at var(--tile-light-x,50%) var(--tile-light-y,50%),rgba(51,239,255,.42),transparent 67%),
+        radial-gradient(ellipse at 12% 4%,rgba(176,91,255,.32),transparent 60%),
+        radial-gradient(ellipse at 96% 92%,rgba(255,83,173,.27),transparent 58%),
+        linear-gradient(135deg,rgba(255,255,255,.075),transparent 52%);
+      animation:nuRainbowSurface 4.8s linear infinite;
+    }
+    @keyframes nuRainbowSurface {
+      from { filter:hue-rotate(0deg) saturate(1.65); }
+      to { filter:hue-rotate(360deg) saturate(1.65); }
+    }
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .tile:hover::after {
+      opacity:1;
+      animation:nuRainbowSheen 1050ms cubic-bezier(.16,.78,.22,1) both;
+    }
+    @keyframes nuRainbowSheen {
+      0% { opacity:0;transform:translateX(-190%) rotate(16deg); }
+      18% { opacity:.95; }
+      100% { opacity:0;transform:translateX(265%) rotate(16deg); }
+    }
+
+    /* The icon gets a different little motion personality by tile position. */
+    @media(hover:hover) and (pointer:fine) {
+      body.motion-fx-enabled .tile:nth-child(4n + 1):hover .icon { animation:nuIconRock 760ms cubic-bezier(.35,.05,.25,1) infinite alternate; }
+      body.motion-fx-enabled .tile:nth-child(4n + 2):hover .icon { animation:nuIconBounce 620ms cubic-bezier(.2,.85,.25,1) infinite; }
+      body.motion-fx-enabled .tile:nth-child(4n + 3):hover .icon { animation:nuIconTurn 880ms cubic-bezier(.2,.75,.2,1) both; }
+      body.motion-fx-enabled .tile:nth-child(4n):hover .icon { animation:nuIconPulse 760ms ease-in-out infinite alternate; }
+      body.motion-fx-enabled .tile:hover > span { text-shadow:0 0 13px color-mix(in srgb,var(--tile-highlight,var(--accent-soft)) 48%,transparent); }
+    }
+    @keyframes nuIconRock {
+      from { transform:translateY(-1px) rotate(-7deg) scale(1.08); }
+      to { transform:translateY(-4px) rotate(7deg) scale(1.16); }
+    }
+    @keyframes nuIconBounce {
+      0%,100% { transform:translateY(-1px) scale(1.08); }
+      42% { transform:translateY(-8px) scale(1.15); }
+      66% { transform:translateY(-2px) scale(1.04); }
+    }
+    @keyframes nuIconTurn {
+      0% { transform:translateY(-1px) rotateY(0) scale(1.08); }
+      55% { transform:translateY(-3px) rotateY(185deg) scale(1.17); }
+      100% { transform:translateY(-1px) rotateY(360deg) scale(1.08); }
+    }
+    @keyframes nuIconPulse {
+      from { transform:translateY(-1px) scale(1.06); }
+      to { transform:translateY(-3px) scale(1.19); }
+    }
+
+    /* Hyperspeed mode keeps idle hover restrained; only fast passes ignite colour. */
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .tile:hover::before {
+      animation:none;
+      filter:none;
+      opacity:.7;
+      background:
+        radial-gradient(250px circle at var(--tile-light-x,50%) var(--tile-light-y,50%),color-mix(in srgb,var(--accent-soft) 19%,transparent),transparent 68%),
+        linear-gradient(135deg,rgba(255,255,255,.055),transparent 48%);
+    }
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .tile:hover::after { animation:none; opacity:0; }
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .tile.hyperdrive::after { animation:nuHyperTrail 620ms cubic-bezier(.14,.78,.2,1) both; }
+
+    @media(prefers-reduced-motion:reduce) {
+      body.motion-fx-enabled .tile:hover::before { animation:none!important; }
+      body.motion-fx-enabled .tile:hover::after { animation:none!important; }
+      body.motion-fx-enabled .tile:hover .icon { animation:none!important; }
+    }
+
 </style>
 </head>
 <body>
@@ -2769,8 +2866,15 @@
       <label class="weather-ambience-toggle motion-fx-toggle">
         <input type="checkbox" id="motionFxToggle">
         <i class="toggle-track"></i>
-        <span><b>Dashboard Motion FX</b><small>3D entrances, cursor lights and hyperspeed trails</small></span>
+        <span><b>Dashboard Motion FX</b><small>3D entrances and interactive tile effects</small></span>
       </label>
+      <div class="motion-fx-mode-setting">
+        <label for="tileLightingMode"><b>Tile lighting style</b><small id="tileLightingHint">Animated rainbow glow while you hover</small></label>
+        <select id="tileLightingMode" aria-label="Tile lighting style">
+          <option value="rainbow">Rainbow Hover</option>
+          <option value="hyperspeed">Hyperspeed Only</option>
+        </select>
+      </div>
       <div class="theme-divider"></div>
       <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
       <div class="slider-row">
@@ -5187,6 +5291,27 @@
       motionFxToggle.checked = motionFxEnabled;
       document.body.classList.toggle('motion-fx-enabled', motionFxEnabled);
 
+      const tileLightingModeSelect = document.getElementById('tileLightingMode');
+      const tileLightingHint = document.getElementById('tileLightingHint');
+      let tileLightingMode = 'rainbow';
+      try {
+        const savedTileLighting = localStorage.getItem('nu_tab_tile_lighting');
+        if (savedTileLighting === 'hyperspeed') tileLightingMode = 'hyperspeed';
+      } catch (_) {}
+      function applyTileLightingMode() {
+        document.body.dataset.tileFx = tileLightingMode;
+        tileLightingModeSelect.value = tileLightingMode;
+        tileLightingHint.textContent = tileLightingMode === 'rainbow'
+          ? 'Animated rainbow glow while you hover'
+          : 'Colour bursts only when you sweep across tiles fast';
+      }
+      applyTileLightingMode();
+      tileLightingModeSelect.addEventListener('change', () => {
+        tileLightingMode = tileLightingModeSelect.value === 'hyperspeed' ? 'hyperspeed' : 'rainbow';
+        try { localStorage.setItem('nu_tab_tile_lighting', tileLightingMode); } catch (_) {}
+        applyTileLightingMode();
+      });
+
       function playDashboardEntrance() {
         if (!motionFxEnabled || !Element.prototype.animate) return;
         const panels = Array.from(document.querySelectorAll('.dashboard-row .category-group'));
@@ -5246,6 +5371,29 @@
       const dashboardTiles = document.querySelector('.dashboard-container');
       if (dashboardTiles && canUsePointerMotion) {
         let previousPointer = null;
+        let fastSweep = { lastAt: 0, seen: new Set(), pending: [] };
+        const resetFastSweep = () => { fastSweep = { lastAt: 0, seen: new Set(), pending: [] }; };
+        const igniteHyperTile = (entry) => {
+          const { tile, dx, dy, speed, now } = entry;
+          const stamp = Number(tile.dataset.hyperStamp || 0);
+          if (now - stamp <= 105) return;
+          tile.dataset.hyperStamp = String(now);
+          const direction = Math.atan2(dy, dx) * 180 / Math.PI;
+          const hue = (205 + direction + Math.min(115, speed * 48) + 720) % 360;
+          const intensity = Math.min(1, Math.max(.5, speed / 1.65));
+          tile.style.setProperty('--hyper-hue', hue.toFixed(1));
+          tile.style.setProperty('--hyper-hue-alt', ((hue + 138) % 360).toFixed(1));
+          tile.style.setProperty('--hyper-intensity', intensity.toFixed(2));
+          tile.classList.remove('hyperdrive');
+          void tile.offsetWidth;
+          tile.classList.add('hyperdrive');
+          if (!tile.dataset.hyperBound) {
+            tile.dataset.hyperBound = '1';
+            tile.addEventListener('animationend', (animationEvent) => {
+              if (animationEvent.animationName === 'nuHyperTrail') tile.classList.remove('hyperdrive');
+            });
+          }
+        };
         dashboardTiles.addEventListener('pointermove', (event) => {
           if (!motionFxEnabled) return;
           const now = event.timeStamp || performance.now();
@@ -5265,27 +5413,24 @@
           tile.style.setProperty('--tile-tilt-x', `${(((x - 50) / 50) * 5.5).toFixed(2)}deg`);
           tile.style.setProperty('--tile-tilt-y', `${(((50 - y) / 50) * 5.5).toFixed(2)}deg`);
 
-          // Fast cursor passes kick a contrasting spectral streak across each tile.
-          if (speed > 0.42) {
-            const stamp = Number(tile.dataset.hyperStamp || 0);
-            if (now - stamp > 105) {
-              tile.dataset.hyperStamp = String(now);
-              const direction = Math.atan2(dy, dx) * 180 / Math.PI;
-              const hue = (205 + direction + Math.min(115, speed * 48) + 720) % 360;
-              const intensity = Math.min(1, Math.max(.5, speed / 1.65));
-              tile.style.setProperty('--hyper-hue', hue.toFixed(1));
-              tile.style.setProperty('--hyper-hue-alt', ((hue + 138) % 360).toFixed(1));
-              tile.style.setProperty('--hyper-intensity', intensity.toFixed(2));
-              tile.classList.remove('hyperdrive');
-              void tile.offsetWidth;
-              tile.classList.add('hyperdrive');
-              if (!tile.dataset.hyperBound) {
-                tile.dataset.hyperBound = '1';
-                tile.addEventListener('animationend', (animationEvent) => {
-                  if (animationEvent.animationName === 'nuHyperTrail') tile.classList.remove('hyperdrive');
-                });
+          // Require a genuinely fast sweep across at least two different tiles.
+          // The first tile is held briefly, then both light up together once the
+          // pointer reaches a second tile in the same quick pass.
+          if (tileLightingMode === 'hyperspeed') {
+            if (fastSweep.lastAt && now - fastSweep.lastAt > 580) resetFastSweep();
+            if (speed > 0.42) {
+              fastSweep.lastAt = now;
+              if (!fastSweep.seen.has(tile)) {
+                fastSweep.seen.add(tile);
+                fastSweep.pending.push({ tile, dx, dy, speed, now });
+                if (fastSweep.seen.size >= 2) {
+                  fastSweep.pending.forEach(igniteHyperTile);
+                  fastSweep.pending.length = 0;
+                }
               }
             }
+          } else {
+            resetFastSweep();
           }
         }, { passive: true });
         dashboardTiles.addEventListener('pointerout', (event) => {
