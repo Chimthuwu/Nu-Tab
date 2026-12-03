@@ -2260,7 +2260,93 @@
     .custom-site-dialog-actions button{padding:9px 13px;border:1px solid rgba(151,190,220,.18);border-radius:9px;color:#dceaf7;background:rgba(255,255,255,.06);cursor:pointer;font:600 .68rem Inter,sans-serif}
     .custom-site-dialog-actions button[type=submit]{border-color:rgba(104,220,195,.35);background:rgba(57,177,154,.18);color:#bdf8e9}
     @media(max-width:420px){.custom-site-presets{gap:6px}.custom-site-preset{padding:8px;gap:7px}}
-</style>
+
+    /* GitHub repository workspace */
+    .dev-group .category-title{position:relative;display:flex;align-items:center;justify-content:center}
+    .repo-manager-open{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid rgba(139,193,220,.2);border-radius:8px;background:rgba(93,157,184,.09);color:var(--skin-text,var(--text-primary));font:650 .58rem Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
+    .repo-manager-open:hover{border-color:var(--theme-hover-border);background:var(--theme-hover-bg);box-shadow:0 0 14px var(--theme-hover-glow)}
+    .repo-manager-open .repo-plus{font-size:.9rem;color:#a9f4e8;line-height:1}
+    .repo-manager-dialog{width:min(780px,calc(100vw - 28px));max-width:none;max-height:min(88vh,820px);overflow:auto;padding:0;border:1px solid rgba(139,193,220,.23);border-radius:20px;color:#edf5ff;background:linear-gradient(145deg,rgba(17,25,42,.985),rgba(7,13,24,.99));box-shadow:0 30px 100px rgba(0,0,0,.72)}
+    .repo-manager-dialog::backdrop{background:rgba(2,5,12,.76);backdrop-filter:blur(9px)}
+    .repo-manager-shell{padding:22px}
+    .repo-manager-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
+    .repo-manager-kicker{color:#8ed9d0;font-size:.62rem;font-weight:750;letter-spacing:.16em}
+    .repo-manager-heading h2{margin:5px 0 4px;color:#f4f8ff;font:650 1.45rem Outfit,Inter,sans-serif;letter-spacing:-.035em}
+    .repo-manager-heading p{margin:0;color:#8da1b9;font-size:.76rem;line-height:1.45}
+    .repo-manager-close{flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.05);color:#dce8f7;font-size:1.2rem;cursor:pointer}
+    .repo-account-bar{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid rgba(160,195,222,.12);border-radius:13px;background:rgba(255,255,255,.035);margin-bottom:15px}
+    .repo-account-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.08)}
+    .repo-account-copy{display:grid;gap:3px;min-width:0}
+    .repo-account-copy strong{font-size:.78rem;color:#edf6ff}
+    .repo-account-copy small{font-size:.63rem;color:#849bb5}
+    .repo-account-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+    .repo-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:8px 12px;border:1px solid rgba(143,190,220,.2);border-radius:9px;background:rgba(255,255,255,.055);color:#eaf4ff;font:650 .69rem Inter,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    .repo-button:hover{border-color:rgba(112,224,210,.48);background:rgba(73,176,169,.12)}
+    .repo-button:disabled{opacity:.5;cursor:wait}
+    .repo-button-primary{border-color:rgba(105,224,193,.35);background:linear-gradient(135deg,rgba(51,176,147,.24),rgba(57,125,157,.16));color:#c6fff0}
+    .repo-button-primary:hover{border-color:rgba(112,244,210,.62);background:linear-gradient(135deg,rgba(51,176,147,.34),rgba(57,125,157,.23))}
+    .repo-button-muted{color:#a5b3c5;background:rgba(255,255,255,.025)}
+    .repo-setup-notice,.repo-auth-notice{padding:14px;border:1px solid rgba(133,180,216,.15);border-radius:12px;background:rgba(83,136,177,.07);color:#aebfd1;font-size:.72rem;line-height:1.55}
+    .repo-auth-notice{margin-top:12px;border-color:rgba(228,183,111,.19);background:rgba(184,135,65,.07);color:#d9c49f}
+    .repo-workspace[hidden],.repo-create-pane[hidden],.repo-connected-view[hidden],.repo-setup-notice[hidden]{display:none!important}
+    .repo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+    .repo-mode-switch{display:inline-flex;gap:4px;padding:3px;border:1px solid rgba(255,255,255,.08);border-radius:10px;background:rgba(0,0,0,.16)}
+    .repo-mode-switch button{padding:7px 10px;border:0;border-radius:7px;background:transparent;color:#8ea2b9;font:650 .65rem Inter,sans-serif;cursor:pointer}
+    .repo-mode-switch button[aria-pressed="true"]{background:rgba(104,209,190,.14);color:#c7fff0;box-shadow:inset 0 0 0 1px rgba(104,209,190,.2)}
+    .repo-search-row{display:flex;gap:8px;margin-bottom:10px}
+    .repo-search-row input,.repo-create-grid input,.repo-create-grid textarea,.repo-create-grid select{box-sizing:border-box;width:100%;min-width:0;padding:10px 11px;border:1px solid rgba(155,190,220,.16);border-radius:9px;background:rgba(2,7,15,.42);color:#eef6ff;font:400 .75rem Inter,sans-serif;outline:none}
+    .repo-search-row input:focus,.repo-create-grid input:focus,.repo-create-grid textarea:focus,.repo-create-grid select:focus{border-color:rgba(111,223,208,.6);box-shadow:0 0 0 3px rgba(77,190,177,.1)}
+    .repo-search-row input{flex:1}
+    .repo-search-row select{flex:0 0 125px;min-width:0;padding:8px;border:1px solid rgba(155,190,220,.16);border-radius:9px;background:#111c2c;color:#dce9f6;font:.68rem Inter,sans-serif}
+    .repo-search-hint{margin:-2px 0 10px;color:#6f849d;font-size:.6rem;line-height:1.4}
+    .repo-status-line{min-height:18px;margin:7px 0;color:#87a5b7;font-size:.65rem}
+    .repo-status-line a{color:#91e4d7;text-decoration:none}
+    .repo-status-line a:hover{text-decoration:underline}
+    .repo-results{display:grid;gap:8px}
+    .repo-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px;border:1px solid rgba(160,195,222,.11);border-radius:12px;background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.018));transition:border-color .18s,background .18s}
+    .repo-card:hover{border-color:rgba(112,224,210,.28);background:rgba(78,150,154,.06)}
+    .repo-card-main{min-width:0}
+    .repo-card-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+    .repo-card-title{color:#d9f6f1;font-size:.79rem;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+    .repo-card-title:hover{color:#fff;text-decoration:underline}
+    .repo-visibility{padding:3px 6px;border:1px solid rgba(255,255,255,.12);border-radius:99px;color:#9db0c4;font-size:.53rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .repo-visibility.private{border-color:rgba(229,186,110,.23);color:#e3c68f}
+    .repo-card-description{margin:6px 0 7px;color:#92a5bc;font-size:.67rem;line-height:1.4;overflow-wrap:anywhere}
+    .repo-card-meta{display:flex;flex-wrap:wrap;gap:10px;color:#7088a3;font-size:.59rem}
+    .repo-card-actions{display:flex;align-items:center;gap:6px}
+    .repo-copy-button{padding:6px 8px;border:1px solid rgba(155,190,220,.13);border-radius:8px;background:rgba(255,255,255,.035);color:#9db8cd;font:600 .58rem Inter,sans-serif;cursor:pointer;white-space:nowrap}
+    .repo-copy-button:hover{border-color:rgba(112,224,210,.38);color:#d4fff4}
+    .repo-load-more{display:flex;margin:10px auto 0}
+    .repo-empty{padding:28px 12px;text-align:center;color:#7f94ac;font-size:.72rem;border:1px dashed rgba(155,190,220,.15);border-radius:12px}
+    .repo-create-pane{margin-top:2px}
+    .repo-create-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+    .repo-create-head h3{margin:0;color:#ecf5ff;font:650 1rem Outfit,Inter,sans-serif}
+    .repo-create-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:11px}
+    .repo-create-grid label{display:flex;flex-direction:column;gap:6px;color:#9aacc0;font-size:.66rem;line-height:1.35}
+    .repo-create-grid .repo-field-wide{grid-column:1/-1}
+    .repo-create-grid textarea{resize:vertical;min-height:68px}
+    .repo-create-grid select{background:#111c2c}
+    .repo-checkbox-row{display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important;padding:3px 0}
+    .repo-checkbox-row input{width:15px!important;height:15px;accent-color:#55d5b7}
+    .repo-create-footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(255,255,255,.07)}
+    .repo-create-warning{grid-column:1/-1;color:#7f94ac;font-size:.6rem;line-height:1.45}
+    @media(max-width:560px){
+      .repo-manager-shell{padding:15px}
+      .repo-manager-heading h2{font-size:1.2rem}
+      .repo-toolbar{align-items:stretch;flex-direction:column}
+      .repo-toolbar>.repo-button{width:100%}
+      .repo-search-row{flex-wrap:wrap}
+      .repo-search-row input{flex:1 1 100%}
+      .repo-search-row select{flex:1}
+      .repo-card{grid-template-columns:1fr}
+      .repo-card-actions{justify-content:flex-end}
+      .repo-create-grid{grid-template-columns:1fr}
+      .repo-create-grid .repo-field-wide,.repo-create-warning{grid-column:auto}
+      .repo-account-actions{gap:5px}
+      .repo-button{padding:7px 9px;font-size:.63rem}
+    }
+
+  </style>
 </head>
 <body>
   <div id="ambient-wallpaper" aria-hidden="true">
@@ -2584,7 +2670,7 @@
         </div>
 
         <div class="category-group dev-group">
-          <div class="category-title">Dev & API</div>
+          <div class="category-title"><span>Dev &amp; API</span><button class="repo-manager-open" type="button" id="repoManagerOpen" aria-label="Open GitHub repository manager"><span class="repo-plus">＋</span> REPOS</button></div>
           <div class="tile-grid">
             <a class="tile" id="link-github" href="https://github.com/" target="_blank" rel="noopener">
               <div class="icon"><svg><use href="#icon-github"></use></svg></div>
@@ -2724,6 +2810,123 @@
         </div>
       </form>
     </dialog>    <!-- Original Railscope and Psydechat artwork retained for future reuse. -->
+
+    <dialog class="repo-manager-dialog" id="repoManagerDialog" aria-labelledby="repoManagerTitle">
+      <div class="repo-manager-shell">
+        <header class="repo-manager-heading">
+          <div>
+            <div class="repo-manager-kicker">GITHUB WORKSPACE</div>
+            <h2 id="repoManagerTitle">Repositories</h2>
+            <p>Browse your projects, search GitHub and create a repository without leaving Nu-Tab.</p>
+          </div>
+          <button class="repo-manager-close" type="button" id="repoManagerClose" aria-label="Close repository manager">×</button>
+        </header>
+
+        <div class="repo-account-bar">
+          <img class="repo-account-avatar" id="repoAccountAvatar" alt="" hidden>
+          <div class="repo-account-copy">
+            <strong id="repoAccountName">GitHub not connected</strong>
+            <small id="repoAccountDetail">Connect your account to manage repositories.</small>
+          </div>
+          <div class="repo-account-actions">
+            <button class="repo-button repo-button-primary" type="button" id="repoConnectButton">Connect GitHub</button>
+            <button class="repo-button repo-button-muted" type="button" id="repoDisconnectButton" hidden>Disconnect</button>
+          </div>
+        </div>
+
+        <div class="repo-setup-notice" id="repoSetupNotice" hidden>
+          GitHub integration needs to be configured for this Nu-Tab deployment. See the GitHub Repository Workspace setup section in the project README.
+        </div>
+
+        <section class="repo-workspace" id="repoWorkspace" hidden>
+          <div class="repo-toolbar">
+            <div class="repo-mode-switch" role="group" aria-label="Repository view">
+              <button type="button" data-repo-mode="mine" aria-pressed="true">My repositories</button>
+              <button type="button" data-repo-mode="search" aria-pressed="false">Search GitHub</button>
+            </div>
+            <button class="repo-button repo-button-primary" type="button" id="repoNewButton">＋ New repository</button>
+          </div>
+
+          <div class="repo-connected-view" id="repoConnectedView">
+            <form class="repo-search-row" id="repoSearchForm">
+              <input id="repoSearchInput" type="search" placeholder="Filter your repositories…" autocomplete="off">
+              <select id="repoVisibilityFilter" aria-label="Filter by visibility">
+                <option value="all">All visibility</option>
+                <option value="public">Public</option>
+                <option value="private">Private</option>
+              </select>
+              <button class="repo-button" id="repoSearchSubmit" type="submit">Search</button>
+            </form>
+            <p class="repo-search-hint" id="repoSearchHint">Showing your latest repositories. Load more to search further down your list.</p>
+            <div class="repo-status-line" id="repoStatusLine" role="status" aria-live="polite"></div>
+            <div class="repo-results" id="repoResults"></div>
+            <button class="repo-button repo-load-more" type="button" id="repoLoadMore" hidden>Load more repositories</button>
+          </div>
+
+          <section class="repo-create-pane" id="repoCreatePane" hidden>
+            <div class="repo-create-head">
+              <h3>Create a repository</h3>
+              <button class="repo-button repo-button-muted" type="button" id="repoCreateBack">← Back to repositories</button>
+            </div>
+            <form id="repoCreateForm">
+              <div class="repo-create-grid">
+                <label>Repository name *
+                  <input id="repoCreateName" name="name" maxlength="100" pattern="[A-Za-z0-9._-]+" placeholder="my-new-project" required>
+                </label>
+                <label>Visibility
+                  <select id="repoCreateVisibility" name="visibility">
+                    <option value="private" selected>Private</option>
+                    <option value="public">Public</option>
+                  </select>
+                </label>
+                <label class="repo-field-wide">Description
+                  <textarea id="repoCreateDescription" name="description" maxlength="350" placeholder="What is this repository for?"></textarea>
+                </label>
+                <label class="repo-field-wide">Homepage URL (optional)
+                  <input id="repoCreateHomepage" name="homepage" type="url" placeholder="https://example.com">
+                </label>
+                <label>.gitignore template
+                  <select id="repoCreateGitignore">
+                    <option value="">None</option>
+                    <option value="Node">Node</option>
+                    <option value="Python">Python</option>
+                    <option value="Godot">Godot</option>
+                    <option value="VisualStudioCode">Visual Studio Code</option>
+                    <option value="Unity">Unity</option>
+                    <option value="Java">Java</option>
+                    <option value="Go">Go</option>
+                    <option value="Rust">Rust</option>
+                  </select>
+                </label>
+                <label>Licence template
+                  <select id="repoCreateLicense">
+                    <option value="">None</option>
+                    <option value="mit">MIT</option>
+                    <option value="apache-2.0">Apache 2.0</option>
+                    <option value="gpl-3.0">GNU GPL v3</option>
+                    <option value="mpl-2.0">Mozilla Public License 2.0</option>
+                    <option value="unlicense">The Unlicense</option>
+                  </select>
+                </label>
+                <label class="repo-checkbox-row"><input id="repoCreateReadme" type="checkbox" checked> Initialize with a README</label>
+                <label class="repo-checkbox-row"><input id="repoCreateIssues" type="checkbox" checked> Enable Issues</label>
+                <p class="repo-create-warning">Private is selected by default. A public repository can be viewed by anyone. A README is required when adding a .gitignore or licence template.</p>
+              </div>
+              <div class="repo-status-line" id="repoCreateStatus" role="status" aria-live="polite"></div>
+              <div class="repo-create-footer">
+                <button class="repo-button repo-button-muted" type="button" id="repoCreateCancel">Cancel</button>
+                <button class="repo-button repo-button-primary" type="submit" id="repoCreateSubmit">Create repository</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <div class="repo-auth-notice" id="repoAuthNotice">
+          Nu-Tab requests GitHub's repo permission to list private repositories and create private repositories. This is a broad permission that includes read/write access to private repositories you can access. Your token is encrypted in a Secure, HttpOnly cookie and is never stored in page JavaScript or localStorage.
+        </div>
+      </div>
+    </dialog>
+
     <template id="reserved-brand-icons">
       <img src="https://i.ibb.co/9HsKYg8T/CITYRAIL.png" alt="Railscope icon">
       <img src="https://i.ibb.co/GfjHQ5sf/icon.png" alt="Psydechat icon">
@@ -4624,6 +4827,392 @@
       if(state.enabled){status(state.stop?'Restoring your station…':'Search for a station to begin.');if(state.stop)loadDepartures();state.timer=setInterval(loadDepartures,20000);state.ticker=setInterval(renderBoard,10000)}
     };
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  })();
+  </script>
+
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const dialog = $('repoManagerDialog');
+    if (!dialog) return;
+
+    let connected = false;
+    let mode = 'mine';
+    let mineRepos = [];
+    let searchRepos = [];
+    let page = 1;
+    let hasMore = false;
+    let busy = false;
+
+    const escapeHtml = value => String(value == null ? '' : value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+
+    const safeGitHubUrl = value => {
+      try {
+        const url = new URL(value);
+        return url.protocol === 'https:' && url.hostname === 'github.com' ? url.toString() : 'https://github.com/';
+      } catch (_) {
+        return 'https://github.com/';
+      }
+    };
+
+    async function api(action, options = {}) {
+      const url = new URL('/api/github', location.origin);
+      url.searchParams.set('action', action);
+      Object.entries(options.query || {}).forEach(([key, value]) => url.searchParams.set(key, String(value)));
+      const response = await fetch(url.toString(), {
+        method: options.method || 'GET',
+        credentials: 'same-origin',
+        headers: options.body ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
+        body: options.body ? JSON.stringify(options.body) : undefined,
+        cache: 'no-store'
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'GitHub request failed (' + response.status + ').');
+      return data;
+    }
+
+    function setStatus(message) {
+      $('repoStatusLine').textContent = message || '';
+    }
+
+    function dateLabel(value) {
+      const date = new Date(value);
+      if (!value || Number.isNaN(date.getTime())) return 'Updated date unavailable';
+      return 'Updated ' + date.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function repoCard(repo) {
+      const visibility = repo.private ? 'Private' : 'Public';
+      const owner = repo.owner && repo.owner.login ? repo.owner.login : '';
+      const description = repo.description || 'No description provided.';
+      return '<article class="repo-card">' +
+        '<div class="repo-card-main">' +
+          '<div class="repo-card-title-row">' +
+            '<a class="repo-card-title" href="' + escapeHtml(safeGitHubUrl(repo.html_url)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(repo.full_name || repo.name) + '</a>' +
+            '<span class="repo-visibility ' + (repo.private ? 'private' : '') + '">' + visibility + '</span>' +
+          '</div>' +
+          '<p class="repo-card-description">' + escapeHtml(description) + '</p>' +
+          '<div class="repo-card-meta">' +
+            (owner ? '<span>@' + escapeHtml(owner) + '</span>' : '') +
+            (repo.language ? '<span>' + escapeHtml(repo.language) + '</span>' : '') +
+            '<span>★ ' + Number(repo.stargazers_count || 0).toLocaleString() + '</span>' +
+            '<span>⑂ ' + Number(repo.forks_count || 0).toLocaleString() + '</span>' +
+            '<span>' + escapeHtml(dateLabel(repo.updated_at)) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="repo-card-actions">' +
+          '<button class="repo-copy-button" type="button" data-clone-url="' + escapeHtml(repo.clone_url || '') + '">Copy HTTPS clone URL</button>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function renderRepos(repositories, emptyMessage) {
+      const results = $('repoResults');
+      if (!repositories || !repositories.length) {
+        results.innerHTML = '<div class="repo-empty">' + escapeHtml(emptyMessage || 'No repositories found.') + '</div>';
+      } else {
+        results.innerHTML = repositories.map(repoCard).join('');
+      }
+      results.querySelectorAll('[data-clone-url]').forEach(button => {
+        button.addEventListener('click', async () => {
+          const cloneUrl = button.dataset.cloneUrl || '';
+          if (!cloneUrl) return;
+          try {
+            await navigator.clipboard.writeText(cloneUrl);
+            button.textContent = 'Copied!';
+            setTimeout(() => { button.textContent = 'Copy HTTPS clone URL'; }, 1400);
+          } catch (_) {
+            setStatus('Clipboard access is unavailable in this browser.');
+          }
+        });
+      });
+    }
+
+    function renderMine() {
+      const query = $('repoSearchInput').value.trim().toLowerCase();
+      const visibility = $('repoVisibilityFilter').value;
+      const filtered = mineRepos.filter(repo => {
+        const matchesQuery = !query || [repo.full_name, repo.description, repo.language].join(' ').toLowerCase().includes(query);
+        const matchesVisibility = visibility === 'all' || (visibility === 'private' ? repo.private : !repo.private);
+        return matchesQuery && matchesVisibility;
+      });
+      renderRepos(filtered, query ? 'No matches in the repositories loaded so far. Use Load more to continue.' : 'No repositories in this account yet. Create your first one.');
+      $('repoLoadMore').hidden = !hasMore;
+      $('repoSearchHint').textContent = 'Filtering your repositories. Load more to include older entries and collaborators’ repositories.';
+      setStatus(mineRepos.length + ' repositories loaded' + (hasMore ? ' · more available' : ''));
+    }
+
+    async function loadRepos(reset = false) {
+      if (busy) return;
+      busy = true;
+      $('repoLoadMore').disabled = true;
+      $('repoLoadMore').textContent = 'Loading…';
+      if (reset) {
+        page = 1;
+        mineRepos = [];
+        renderRepos([], 'Loading your repositories…');
+      }
+      try {
+        const result = await api('repos', { query: { page } });
+        mineRepos = reset ? result.repositories || [] : mineRepos.concat(result.repositories || []);
+        hasMore = !!result.has_more;
+        renderMine();
+      } catch (error) {
+        renderRepos([], error.message);
+        setStatus(error.message);
+      } finally {
+        busy = false;
+        $('repoLoadMore').disabled = false;
+        $('repoLoadMore').textContent = 'Load more repositories';
+      }
+    }
+
+    async function searchGitHub() {
+      const query = $('repoSearchInput').value.trim();
+      if (query.length < 2) {
+        setStatus('Enter at least two characters to search GitHub.');
+        renderRepos([], 'Type a repository name or description, then search.');
+        return;
+      }
+      if (busy) return;
+      busy = true;
+      $('repoSearchSubmit').disabled = true;
+      $('repoSearchSubmit').textContent = 'Searching…';
+      renderRepos([], 'Searching GitHub…');
+      try {
+        const result = await api('search', { query: { q: query } });
+        searchRepos = result.repositories || [];
+        const visibility = $('repoVisibilityFilter').value;
+        const visible = searchRepos.filter(repo => visibility === 'all' || (visibility === 'private' ? repo.private : !repo.private));
+        renderRepos(visible, 'No matching repositories were found.');
+        setStatus(Number(result.total_count || 0).toLocaleString() + ' GitHub search results · showing ' + visible.length);
+        $('repoSearchHint').textContent = result.incomplete_results ? 'GitHub marked these results as incomplete.' : 'Search results include repositories you can access and public GitHub repositories.';
+        $('repoLoadMore').hidden = true;
+      } catch (error) {
+        renderRepos([], error.message);
+        setStatus(error.message);
+      } finally {
+        busy = false;
+        $('repoSearchSubmit').disabled = false;
+        $('repoSearchSubmit').textContent = 'Search';
+      }
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode === 'search' ? 'search' : 'mine';
+      document.querySelectorAll('[data-repo-mode]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.repoMode === mode));
+      });
+      $('repoSearchInput').value = '';
+      $('repoVisibilityFilter').value = 'all';
+      $('repoVisibilityFilter').hidden = false;
+      $('repoSearchSubmit').hidden = mode !== 'search';
+      $('repoSearchHint').textContent = mode === 'mine'
+        ? 'Filter your repositories. Load more to include older entries and collaborators’ repositories.'
+        : 'Search by repository name or description. You can also use GitHub qualifiers such as user:octocat.';
+      $('repoLoadMore').hidden = mode !== 'mine' || !hasMore;
+      if (mode === 'mine') renderMine();
+      else {
+        renderRepos([], 'Search across GitHub by repository name or description.');
+        setStatus('Enter a search term to begin.');
+      }
+    }
+
+    function showCreatePane(show) {
+      $('repoConnectedView').hidden = !!show;
+      $('repoCreatePane').hidden = !show;
+      if (show) {
+        $('repoCreateStatus').textContent = '';
+        $('repoCreateName').focus();
+      }
+    }
+
+    async function loadStatus() {
+      $('repoWorkspace').hidden = true;
+      $('repoSetupNotice').hidden = true;
+      $('repoAuthNotice').hidden = false;
+      $('repoAccountName').textContent = 'Checking GitHub connection…';
+      $('repoAccountDetail').textContent = 'Verifying your saved Nu-Tab session.';
+      $('repoConnectButton').disabled = true;
+      try {
+        const result = await api('status');
+        connected = !!result.connected;
+        if (connected) {
+          $('repoAccountName').textContent = result.user.name || result.user.login;
+          $('repoAccountDetail').textContent = '@' + result.user.login + ' · Connected to GitHub';
+          if (result.user.avatar_url) {
+            $('repoAccountAvatar').src = result.user.avatar_url;
+            $('repoAccountAvatar').hidden = false;
+          }
+          $('repoConnectButton').hidden = true;
+          $('repoDisconnectButton').hidden = false;
+          $('repoAuthNotice').hidden = false;
+          $('repoWorkspace').hidden = false;
+          showCreatePane(false);
+          await loadRepos(true);
+        } else {
+          $('repoAccountName').textContent = result.setup_required ? 'GitHub integration needs setup' : 'GitHub not connected';
+          $('repoAccountDetail').textContent = result.setup_required ? 'Add the OAuth app settings to Cloudflare Pages first.' : 'Connect your account to browse and create repositories.';
+          $('repoAccountAvatar').hidden = true;
+          $('repoConnectButton').hidden = false;
+          $('repoConnectButton').disabled = !!result.setup_required;
+          $('repoDisconnectButton').hidden = true;
+          $('repoSetupNotice').hidden = !result.setup_required;
+          $('repoWorkspace').hidden = true;
+          $('repoAuthNotice').hidden = false;
+        }
+      } catch (error) {
+        connected = false;
+        $('repoAccountName').textContent = 'Could not connect to GitHub';
+        $('repoAccountDetail').textContent = error.message;
+        $('repoConnectButton').hidden = false;
+        $('repoConnectButton').disabled = false;
+      }
+    }
+
+    async function connectGitHub() {
+      $('repoConnectButton').disabled = true;
+      $('repoConnectButton').textContent = 'Opening GitHub…';
+      try {
+        const result = await api('connect');
+        if (!result.authorize_url) throw new Error('GitHub did not return an authorization URL.');
+        location.assign(result.authorize_url);
+      } catch (error) {
+        $('repoAccountDetail').textContent = error.message;
+        $('repoConnectButton').disabled = false;
+        $('repoConnectButton').textContent = 'Connect GitHub';
+      }
+    }
+
+    async function disconnectGitHub() {
+      if (!confirm('Disconnect GitHub from this Nu-Tab browser? This clears the saved session here.')) return;
+      try {
+        await api('disconnect', { method: 'POST', body: {} });
+        connected = false;
+        $('repoAccountAvatar').hidden = true;
+        $('repoWorkspace').hidden = true;
+        $('repoAccountName').textContent = 'GitHub not connected';
+        $('repoAccountDetail').textContent = 'The Nu-Tab session has been cleared.';
+        $('repoConnectButton').hidden = false;
+        $('repoConnectButton').disabled = false;
+        $('repoDisconnectButton').hidden = true;
+      } catch (error) {
+        $('repoAccountDetail').textContent = error.message;
+      }
+    }
+
+    async function createRepository(event) {
+      event.preventDefault();
+      if (busy) return;
+      const name = $('repoCreateName').value.trim();
+      const gitignore = $('repoCreateGitignore').value;
+      const license = $('repoCreateLicense').value;
+      const autoInit = $('repoCreateReadme').checked;
+      if (!autoInit && (gitignore || license)) {
+        $('repoCreateStatus').textContent = 'Enable README initialization to add a .gitignore or licence template.';
+        return;
+      }
+      const payload = {
+        name,
+        description: $('repoCreateDescription').value.trim(),
+        homepage: $('repoCreateHomepage').value.trim(),
+        private: $('repoCreateVisibility').value === 'private',
+        auto_init: autoInit,
+        has_issues: $('repoCreateIssues').checked,
+        gitignore_template: gitignore,
+        license_template: license
+      };
+      busy = true;
+      $('repoCreateSubmit').disabled = true;
+      $('repoCreateSubmit').textContent = 'Creating…';
+      $('repoCreateStatus').textContent = 'Creating repository in your GitHub account…';
+      try {
+        const result = await api('create', { method: 'POST', body: payload });
+        const created = result.repository;
+        $('repoCreateForm').reset();
+        $('repoCreateVisibility').value = 'private';
+        $('repoCreateReadme').checked = true;
+        $('repoCreateIssues').checked = true;
+        showCreatePane(false);
+        setMode('mine');
+        setStatus('Created ' + created.full_name + '. Refreshing your repository list…');
+        busy = false;
+        await loadRepos(true);
+        $('repoStatusLine').innerHTML = 'Created successfully · <a href="' + escapeHtml(safeGitHubUrl(created.html_url)) + '" target="_blank" rel="noopener noreferrer">Open ' + escapeHtml(created.full_name) + ' on GitHub ↗</a>';
+      } catch (error) {
+        $('repoCreateStatus').textContent = error.message;
+      } finally {
+        busy = false;
+        $('repoCreateSubmit').disabled = false;
+        $('repoCreateSubmit').textContent = 'Create repository';
+      }
+    }
+
+    $('repoManagerOpen').addEventListener('click', async () => {
+      if (!dialog.open) dialog.showModal();
+      await loadStatus();
+    });
+    $('repoManagerClose').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    $('repoConnectButton').addEventListener('click', connectGitHub);
+    $('repoDisconnectButton').addEventListener('click', disconnectGitHub);
+    $('repoNewButton').addEventListener('click', () => showCreatePane(true));
+    $('repoCreateBack').addEventListener('click', () => showCreatePane(false));
+    $('repoCreateCancel').addEventListener('click', () => showCreatePane(false));
+    $('repoCreateForm').addEventListener('submit', createRepository);
+    $('repoLoadMore').addEventListener('click', async () => {
+      if (!hasMore || busy) return;
+      page += 1;
+      await loadRepos(false);
+    });
+    $('repoSearchInput').addEventListener('input', () => {
+      if (mode === 'mine') renderMine();
+    });
+    $('repoVisibilityFilter').addEventListener('change', () => {
+      if (mode === 'mine') renderMine();
+      else {
+        const visibility = $('repoVisibilityFilter').value;
+        const visible = searchRepos.filter(repo => visibility === 'all' || (visibility === 'private' ? repo.private : !repo.private));
+        renderRepos(visible, 'No matching repositories were found.');
+      }
+    });
+    $('repoSearchForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (mode === 'search') searchGitHub();
+      else renderMine();
+    });
+    document.querySelectorAll('[data-repo-mode]').forEach(button => {
+      button.addEventListener('click', () => setMode(button.dataset.repoMode));
+    });
+
+    const url = new URL(location.href);
+    const githubResult = url.searchParams.get('github');
+    const githubError = url.searchParams.get('github_error');
+    if (githubResult === 'connected' || githubError) {
+      url.searchParams.delete('github');
+      url.searchParams.delete('github_error');
+      history.replaceState(null, '', url.pathname + url.hash);
+      dialog.showModal();
+      if (githubResult === 'connected') {
+        $('repoAccountDetail').textContent = 'GitHub account connected. Loading your repositories…';
+      } else {
+        const messages = {
+          denied: 'GitHub authorization was cancelled.',
+          state: 'GitHub sign-in could not be verified. Please try again.',
+          setup: 'GitHub integration needs configuration in Cloudflare Pages.',
+          token: 'GitHub did not issue an access token. Please try again.',
+          profile: 'Nu-Tab could not verify the GitHub account.',
+          callback: 'GitHub sign-in failed. Please try again.'
+        };
+        $('repoAccountDetail').textContent = messages[githubError] || 'GitHub sign-in failed. Please try again.';
+      }
+      loadStatus();
+    }
   })();
   </script>
 

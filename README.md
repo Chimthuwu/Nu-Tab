@@ -28,3 +28,40 @@ node --test
 ## Deployment
 
 The static files are hosted at [nu-tab.pages.dev](https://nu-tab.pages.dev/). No build step is required.
+
+
+## GitHub Repository Workspace
+
+Nu-Tab includes a GitHub workspace in the Dev & API heading. It can list repositories your account can access, filter them by visibility, search GitHub, copy HTTPS clone URLs, and create repositories in your personal GitHub account.
+
+### Configure GitHub OAuth
+
+Create an OAuth App in GitHub Settings → Developer settings → OAuth Apps → New OAuth App with:
+
+- Application name: Nu-Tab Repository Workspace
+- Homepage URL: https://nu-tab.pages.dev
+- Authorization callback URL: https://nu-tab.pages.dev/api/github/callback
+
+Add the following values to Cloudflare → Workers & Pages → nu-tab → Settings → Variables and Secrets:
+
+| Name | Type | Value |
+|---|---|---|
+| GITHUB_CLIENT_ID | Variable | OAuth App client ID |
+| GITHUB_CLIENT_SECRET | Secret | OAuth App client secret |
+| GITHUB_SESSION_SECRET | Secret | A random secret of at least 32 characters |
+
+Generate a session-encryption secret in PowerShell with this command:
+
+    $bytes = New-Object byte[] 32
+    $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+    $rng.GetBytes($bytes)
+    [Convert]::ToBase64String($bytes)
+    $rng.Dispose()
+
+The callback URL must exactly match the OAuth App configuration. For a different production domain, update the OAuth App callback URL and set GITHUB_CALLBACK_URL to that exact URL in Cloudflare.
+
+The requested OAuth scopes are repo, read:user, and offline_access. The repo scope is required to list private repositories and create private repositories. GitHub issues short-lived access tokens and refresh tokens for this integration; Nu-Tab encrypts the token session with AES-GCM and stores it in a Secure, HttpOnly, SameSite=Lax cookie. Tokens are not put in browser JavaScript or localStorage.
+
+After saving the Cloudflare variables and secrets, redeploy the Pages project. Open Dev & API → REPOS, connect your GitHub account, and approve the requested access. Disconnecting in Nu-Tab clears the local session; to revoke the OAuth grant itself, remove the app under GitHub Settings → Applications → Authorized OAuth Apps.
+
+The repository workspace uses Pages Functions routes under functions/api/github.js and functions/api/github/callback.js. It will not work when opening index.html directly from disk; use the deployed Pages site or wrangler pages dev with the required environment variables.
