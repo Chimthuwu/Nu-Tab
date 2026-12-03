@@ -85,3 +85,14 @@ API keys and chat history are stored in the current browser profile's local stor
 The sidebar also opens ChatGPT, Gemini, Claude, and Grok in their own tabs. This lets you use existing website subscriptions and login sessions without asking Nu-Tab to access private cookies or embed those sites (which generally block third-party framing). Website-account conversations remain on the provider's site; API conversations remain in the Nu-Tab AI Hub.
 
 The AI Hub is optional and does not require provider API keys to use the account shortcuts. Opening the hub does not make API requests until you send a message.
+
+
+## AI Hub improvements
+
+The AI Hub streams generated responses as they arrive and supports up to five text or code attachments per message (1 MB per file). Supported formats include Markdown, text, JSON, CSV, HTML, CSS, JavaScript/TypeScript, Python, SQL, YAML, TOML, shell scripts, logs and patches. File contents are included in the prompt sent directly to the selected provider. Attachments are not uploaded to Nu-Tab's server.
+
+Use **Ctrl + Shift + G** (or **⌘ + Shift + G** on Mac) from the dashboard to open the GitHub workspace and jump to the repository filter. A **My Repos** tile is also available in Dev & API. The existing REPOS heading action remains available.
+
+## Future appearance customization
+
+The planned skin and appearance architecture is documented in [docs/THEMING.md](docs/THEMING.md). It takes inspiration from Desktop Time Machine's shared-engine / interchangeable-skin approach: Nu-Tab's widgets and integrations remain stable while visual presets and user overrides control the appearance.
