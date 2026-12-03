@@ -49,6 +49,13 @@
       element.style.setProperty('--motion-y', (y * 100) + '%');
       element.style.setProperty('--motion-shadow', '0 22px 48px rgba(0,0,0,.24)');
       element.style.setProperty('--motion-border', 'rgba(255,255,255,.22)');
+      // Shortcut tiles sit in tight grids: use a simple lift instead of
+      // 3D tilt, magnetic translation and scaling that can intrude on siblings.
+      if (element.matches('.tile')) {
+        element.style.transform = 'translateY(-3px)';
+        return;
+      }
+
       element.style.transform =
         'perspective(900px) rotateX(' + tiltY.toFixed(2) + 'deg) ' +
         'rotateY(' + tiltX.toFixed(2) + 'deg) ' +
