@@ -1,0 +1,71 @@
+/* Nu-Tab depth + pointer motion layer. Intentionally uses the existing theme tokens. */
+@media (hover: hover) and (pointer: fine) {
+  .motion-depth-target {
+    position: relative;
+    isolation: isolate;
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition:
+      transform 420ms cubic-bezier(.2,.75,.25,1),
+      box-shadow 420ms cubic-bezier(.2,.75,.25,1),
+      border-color 260ms ease;
+  }
+
+  .motion-depth-target::after {
+    content: "";
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      circle at var(--motion-x, 50%) var(--motion-y, 50%),
+      rgba(255,255,255,.16),
+      rgba(255,255,255,.055) 24%,
+      transparent 62%
+    );
+    transition: opacity 260ms ease;
+  }
+
+  .motion-depth-target.motion-active::after { opacity: 1; }
+
+  .motion-depth-target.motion-active {
+    box-shadow:
+      var(--motion-shadow, 0 16px 38px rgba(0,0,0,.2)),
+      0 1px 0 rgba(255,255,255,.075) inset;
+  }
+
+  .tile.motion-depth-target .icon,
+  .world-clock.motion-depth-target > *,
+  .weather.motion-depth-target > *,
+  .action-btn.motion-depth-target > * {
+    transform: translateZ(16px);
+    transition: transform 420ms cubic-bezier(.2,.75,.25,1);
+  }
+
+  .tile.motion-active .icon { transform: translateZ(30px) scale(1.09); }
+  .world-clock.motion-active > * { transform: translateZ(22px); }
+  .weather.motion-active > * { transform: translateZ(20px); }
+
+  .motion-depth-target.motion-active {
+    border-color: var(--motion-border, rgba(255,255,255,.2));
+  }
+
+  .action-btn.motion-depth-target,
+  .search-engine-btn.motion-depth-target,
+  .theme-preset.motion-depth-target,
+  .wallpaper-preset.motion-depth-target {
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-depth-target,
+  .motion-depth-target::after,
+  .motion-depth-target > * {
+    transition: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
