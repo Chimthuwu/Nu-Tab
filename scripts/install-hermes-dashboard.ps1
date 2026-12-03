@@ -27,7 +27,7 @@ New-Item -Path $commandKey -Force | Out-Null
 Set-Item -Path $protocolRoot -Value 'URL:Nu-Tab Hermes Dashboard' -Force
 New-ItemProperty -Path $protocolRoot -Name 'URL Protocol' -PropertyType String -Value '' -Force | Out-Null
 $powerShellExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-$protocolCommand = '"' + $powerShellExe + '" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $launcherPath + '"'
+$protocolCommand = '"' + $powerShellExe + '" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $launcherPath + '" "%1"'
 Set-Item -Path $commandKey -Value $protocolCommand -Force
 
 Write-Host 'Installed the per-user Nu-Tab Hermes launcher.' -ForegroundColor Green
