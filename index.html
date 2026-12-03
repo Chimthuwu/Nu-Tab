@@ -3308,6 +3308,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
     .hermes-launch-primary { margin-top:10px;border:1px solid rgba(117,232,204,.28);background:linear-gradient(110deg,#148c79,#4d76ad 60%,#6459b6);color:#fff; }
     .hermes-launch-secondary { margin-top:7px;border:1px solid rgba(166,194,209,.13);background:rgba(255,255,255,.035);color:#a9bdc8; }
     .hermes-launch-download:hover,.hermes-launch-primary:hover,.hermes-launch-secondary:hover { transform:translateY(-2px);filter:brightness(1.12); }
+    .hermes-launch-status { min-height:2.8em;margin:12px 0 0;padding:10px 12px;border:1px solid rgba(173,203,215,.1);border-radius:11px;background:rgba(255,255,255,.035);color:#a9bdc8;font-size:.68rem;line-height:1.55; }
     .hermes-launch-footnote { margin-top:15px;color:#738b9b;font-size:.62rem;line-height:1.6;text-align:center; }
 
 </style>
@@ -3913,7 +3914,8 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         </div>
         <a class="hermes-launch-download" href="/install-hermes-dashboard.cmd" download="Nu-Tab-Hermes-Setup.cmd">Download Windows setup <span>↗</span></a>
         <button class="hermes-launch-primary" type="button" id="hermesLauncherConfirm">I've installed it — launch Hermes</button>
-        <button class="hermes-launch-secondary" type="button" id="hermesLaunchDirect">Open dashboard if it's already running</button>
+        <button class="hermes-launch-secondary" type="button" id="hermesLaunchDirect">Open local dashboard</button>
+        <p id="hermesLaunchStatus" role="status" aria-live="polite" class="hermes-launch-status">If the launcher is already installed, choose “I've installed it” to trigger Windows. Otherwise run the setup file first.</p>
         <div class="hermes-launch-footnote">The helper starts Hermes on demand and binds only to 127.0.0.1:9119. It does not expose your dashboard to your network.</div>
       </div>
     </dialog>
@@ -7012,23 +7014,30 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
     $('aiHubOpenAction').addEventListener('click',()=>openAiHub());
     const hermesLaunchDialog = $('hermesLaunchDialog');
     const hermesLauncherReadyKey = 'nu_tab_hermes_launcher_ready_v1';
+    const hermesLaunchStatus = $('hermesLaunchStatus');
     function launchHermesWithWindows() {
-      window.location.href = 'nutab-hermes://open';
+      if (!hermesLaunchDialog.open) hermesLaunchDialog.showModal();
+      hermesLaunchStatus.textContent = 'Requesting Windows to start Hermes… If nothing opens, use “Open local dashboard” below or run the setup file again.';
+      // A real anchor activation is more consistently handled by browsers'
+      // external-protocol security flow than assigning location.href.
+      const protocolLink = document.createElement('a');
+      protocolLink.href = 'nutab-hermes://open';
+      protocolLink.hidden = true;
+      document.body.appendChild(protocolLink);
+      protocolLink.click();
+      protocolLink.remove();
     }
     $('hermesDashboardOpen').addEventListener('click', () => {
-      let ready = false;
-      try { ready = localStorage.getItem(hermesLauncherReadyKey) === 'yes'; } catch (_) {}
-      if (ready) launchHermesWithWindows();
-      else hermesLaunchDialog.showModal();
+      launchHermesWithWindows();
     });
     $('hermesLaunchClose').addEventListener('click', () => hermesLaunchDialog.close());
     hermesLaunchDialog.addEventListener('click', event => { if (event.target === hermesLaunchDialog) hermesLaunchDialog.close(); });
     $('hermesLauncherConfirm').addEventListener('click', () => {
       try { localStorage.setItem(hermesLauncherReadyKey, 'yes'); } catch (_) {}
-      hermesLaunchDialog.close();
       launchHermesWithWindows();
     });
     $('hermesLaunchDirect').addEventListener('click', () => {
+      hermesLaunchStatus.textContent = 'Opening the local dashboard address. If the page cannot connect, the Hermes service has not started yet.';
       window.open('http://127.0.0.1:9119/', '_blank', 'noopener');
     });
     $('aiHubClose').addEventListener('click',()=>dialog.close());
