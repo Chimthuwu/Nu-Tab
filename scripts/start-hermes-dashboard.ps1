@@ -21,7 +21,11 @@ if ($Serve) {
     "[$(Get-Date -Format o)] Starting Hermes dashboard at 127.0.0.1:9119" |
         Out-File -LiteralPath $logPath -Append -Encoding UTF8
     try {
-        & $hermesPath dashboard --no-open --host 127.0.0.1 --port 9119 *>> $logPath
+        # Hermes writes its normal startup banner to stderr. Redirect that native
+        # stream into the log as text instead of letting PowerShell turn it into
+        # a NativeCommandError (which, with ErrorActionPreference=Stop, can
+        # terminate this long-running server immediately after it announces READY).
+        & $hermesPath dashboard --no-open --host 127.0.0.1 --port 9119 >> $logPath 2>&1
         exit $LASTEXITCODE
     } catch {
         $_ | Out-String | Out-File -LiteralPath $logPath -Append -Encoding UTF8
@@ -30,7 +34,7 @@ if ($Serve) {
 }
 
 if (-not (Test-HermesDashboard)) {
-    $powershell = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $powershell = Join-Path $env:SystemRoot 'System32\\WindowsPowerShell\\v1.0\\powershell.exe'
     $arguments = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $PSCommandPath + '" -Serve'
     Start-Process -FilePath $powershell -ArgumentList $arguments -WindowStyle Hidden | Out-Null
 
