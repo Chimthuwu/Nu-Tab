@@ -4,6 +4,8 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSCommandPath
 $hermesPathFile = Join-Path $root 'HermesCommandPath.txt'
 $logPath = Join-Path $root 'dashboard.log'
+$stdoutPath = Join-Path $root 'dashboard.stdout.log'
+$stderrPath = Join-Path $root 'dashboard.stderr.log'
 $dashboardUrl = 'http://127.0.0.1:9119/'
 $statusUrl = 'http://127.0.0.1:9119/api/status'
 $hermesPath = (Get-Content -LiteralPath $hermesPathFile -Raw).Trim()
@@ -20,9 +22,24 @@ function Test-HermesDashboard {
 if ($Serve) {
     "[$(Get-Date -Format o)] Starting Hermes dashboard at 127.0.0.1:9119" |
         Out-File -LiteralPath $logPath -Append -Encoding UTF8
+
+    # Hermes may write its normal ready banner to stderr. Launch it as a child
+    # process so PowerShell cannot promote that text to a terminating error.
     try {
-        & $hermesPath dashboard --no-open --host 127.0.0.1 --port 9119 *>> $logPath
-        exit $LASTEXITCODE
+        Remove-Item -LiteralPath $stdoutPath, $stderrPath -Force -ErrorAction SilentlyContinue
+        $process = Start-Process -FilePath $hermesPath -ArgumentList @(
+            'dashboard', '--no-open', '--host', '127.0.0.1', '--port', '9119'
+        ) -WorkingDirectory $env:USERPROFILE -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath -NoNewWindow -Wait -PassThru
+
+        "[$(Get-Date -Format o)] Hermes dashboard process exited with code $($process.ExitCode)." |
+            Out-File -LiteralPath $logPath -Append -Encoding UTF8
+        if (Test-Path -LiteralPath $stdoutPath) {
+            Get-Content -LiteralPath $stdoutPath | Out-File -LiteralPath $logPath -Append -Encoding UTF8
+        }
+        if (Test-Path -LiteralPath $stderrPath) {
+            Get-Content -LiteralPath $stderrPath | Out-File -LiteralPath $logPath -Append -Encoding UTF8
+        }
+        exit $process.ExitCode
     } catch {
         $_ | Out-String | Out-File -LiteralPath $logPath -Append -Encoding UTF8
         exit 1
