@@ -962,20 +962,25 @@
     }
 
     .category-action {
+      box-sizing: border-box;
       min-width: 0;
-      min-height: clamp(38px, 5.4vmin, 58px);
+      min-height: clamp(58px, 8.2vmin, 82px);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 0.7vmin;
-      padding: 0.7vmin 0.8vmin;
+      gap: 1vmin;
+      padding: 1.5vmin 0.5vmin;
       border: 1px solid var(--card-border);
-      border-radius: 1.2vmin;
-      background: linear-gradient(135deg, rgba(24, 38, 54, .88), rgba(26, 23, 43, .88));
+      border-radius: 1.5vmin;
+      background: var(--card-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       color: var(--text-primary);
       font: 650 clamp(.65rem, 1.25vmin, .82rem)/1.2 'Inter', sans-serif;
       cursor: pointer;
-      transition: transform var(--transition-smooth), border-color .2s, box-shadow .25s, background .25s;
+      box-shadow: 0 8px 16px -8px rgba(0,0,0,.5);
+      transition: transform var(--transition-smooth), border-color .25s, box-shadow .3s, background .25s;
     }
 
     .category-action:hover {
@@ -987,10 +992,12 @@
 
     .category-action:active { transform: translateY(0) scale(.985); }
     .category-action-primary {
-      border-color: color-mix(in srgb, var(--accent-soft) 38%, var(--card-border));
-      background: linear-gradient(120deg, color-mix(in srgb, var(--accent-soft) 17%, rgba(20,30,44,.92)), rgba(27,24,46,.92));
+      border-color: var(--card-border);
+      background: var(--card-bg);
     }
-    .category-action-icon { color: var(--accent-soft); font-size: 1.1em; line-height: 1; }
+    .category-action-icon { color: var(--accent-soft); font-size: 1.35em; line-height: 1; }
+    .category-action:hover { border-color: var(--theme-hover-border); background: var(--theme-hover-bg); box-shadow: 0 0 18px var(--theme-hover-glow), 0 8px 16px -8px rgba(0,0,0,.5); }
+    .category-action-primary:hover { border-color: var(--theme-hover-border); }
 
     /* ----- MAIL SHRUNK STRIP ----- */
     .mail-group {
@@ -2306,9 +2313,41 @@
     .repo-manager-open{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid rgba(139,193,220,.2);border-radius:8px;background:rgba(93,157,184,.09);color:var(--skin-text,var(--text-primary));font:650 .58rem Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
     .repo-manager-open:hover{border-color:var(--theme-hover-border);background:var(--theme-hover-bg);box-shadow:0 0 14px var(--theme-hover-glow)}
     .repo-manager-open .repo-plus{font-size:.9rem;color:#a9f4e8;line-height:1}
-    .repo-manager-dialog{width:min(780px,calc(100vw - 28px));max-width:none;max-height:min(88vh,820px);overflow:auto;padding:0;border:1px solid rgba(139,193,220,.23);border-radius:20px;color:#edf5ff;background:linear-gradient(145deg,rgba(17,25,42,.985),rgba(7,13,24,.99));box-shadow:0 30px 100px rgba(0,0,0,.72)}
-    .repo-manager-dialog::backdrop{background:rgba(2,5,12,.76);backdrop-filter:blur(9px)}
-    .repo-manager-shell{padding:22px}
+    .repo-manager-dialog{width:min(720px,calc(100vw - 28px));max-width:none;max-height:min(84vh,760px);overflow:auto;padding:0;border:1px solid rgba(139,193,220,.25);border-radius:22px;color:#edf5ff;background:linear-gradient(145deg,rgba(17,25,42,.985),rgba(7,13,24,.99));box-shadow:0 34px 110px rgba(0,0,0,.76),0 0 42px rgba(75,192,177,.08);transform-origin:center; scrollbar-width:thin;scrollbar-color:rgba(112,190,190,.28) transparent}
+    .repo-manager-dialog::backdrop{background:rgba(2,5,12,.72);backdrop-filter:blur(13px)}
+    .repo-manager-dialog[open]{animation:repoWorkspaceArrive .32s cubic-bezier(.2,.85,.25,1) both}
+    @keyframes repoWorkspaceArrive{from{opacity:0;transform:translateY(18px) scale(.965);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+    .repo-manager-shell{padding:clamp(16px,2.2vw,25px)}
+    .repo-manager-heading{margin-bottom:13px}
+    .repo-manager-heading h2{font-size:1.55rem}
+    .repo-manager-heading p{display:none}
+    .repo-account-bar{padding:8px 10px;margin-bottom:12px;background:rgba(255,255,255,.025)}
+    .repo-toolbar{margin-bottom:10px}
+    .repo-mode-switch{border:0;background:transparent;padding:0}
+    .repo-mode-switch button{padding:7px 11px}
+    .repo-search-row{padding:5px;border:1px solid rgba(155,190,220,.15);border-radius:12px;background:rgba(2,7,15,.34);margin-bottom:8px}
+    .repo-search-row input{border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 12px}
+    .repo-search-row select{border:0;background:rgba(255,255,255,.05)}
+    .repo-search-row .repo-button{min-height:34px}
+    .repo-search-hint{display:none}
+    .repo-status-line{min-height:15px;margin:5px 2px;color:#7894a9;font-size:.61rem}
+    .repo-results{gap:6px;max-height:48vh;overflow:auto;padding:1px 3px 3px 1px}
+    .repo-card{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:10px 12px;border-radius:11px;background:linear-gradient(100deg,rgba(89,154,166,.075),rgba(255,255,255,.018));}
+    .repo-card-description{display:none}
+    .repo-card-meta{gap:9px;font-size:.56rem}
+    .repo-card-title{font-size:.75rem}
+    .repo-copy-button{font-size:.55rem;padding:6px 8px}
+    .repo-empty{padding:22px 12px}
+    .repo-top-suggestions{position:absolute;top:calc(100% + 9px);left:0;right:0;z-index:130;display:none;padding:7px;border:1px solid rgba(135,203,207,.25);border-radius:15px;background:rgba(10,17,29,.97);backdrop-filter:blur(22px);box-shadow:0 22px 55px rgba(0,0,0,.62),0 0 26px rgba(67,184,166,.1)}
+    .repo-top-suggestions.open{display:grid;gap:3px;animation:repoWorkspaceArrive .18s ease both}
+    .repo-top-suggestion{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:9px;background:transparent;color:#e8f5fb;text-align:left;cursor:pointer}
+    .repo-top-suggestion:hover,.repo-top-suggestion:focus-visible{outline:0;background:rgba(91,190,178,.12)}
+    .repo-top-suggestion-mark{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:1px solid rgba(143,195,210,.15);border-radius:8px;color:#a6e9dc;background:rgba(100,170,180,.1)}
+    .repo-top-suggestion-copy{display:grid;gap:3px;min-width:0}
+    .repo-top-suggestion-copy strong{font-size:.68rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .repo-top-suggestion-copy small{font-size:.56rem;color:#829bb2}
+    .repo-top-suggestion-footer{padding:6px 10px 3px;color:#71869d;font-size:.55rem;letter-spacing:.05em}
+
     .repo-manager-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
     .repo-manager-kicker{color:#8ed9d0;font-size:.62rem;font-weight:750;letter-spacing:.16em}
     .repo-manager-heading h2{margin:5px 0 4px;color:#f4f8ff;font:650 1.45rem Outfit,Inter,sans-serif;letter-spacing:-.035em}
@@ -2723,6 +2762,7 @@
         <div class="slash-menu" id="slashMenu">
           <!-- Injected via JS -->
         </div>
+        <div class="repo-top-suggestions" id="repoTopSuggestions" role="listbox" aria-label="Matching GitHub repositories"></div>
       </div>
       
       <button class="action-btn" id="blackoutBtn" title="BlankScreen">
@@ -2904,12 +2944,12 @@
               <span id="text-aistudio">AI Studio</span>
             </a>
           </div>
-          <div class="category-actions" aria-label="AI chat actions">
+          <div class="category-actions" aria-label="AI workspace actions">
             <button class="category-action" type="button" id="aiHubOpenAction">
               <span class="category-action-icon">✦</span><span>AI Hub</span>
             </button>
-            <button class="category-action category-action-primary" type="button" id="aiHubNewAction">
-              <span class="category-action-icon">＋</span><span>New Chat</span>
+            <button class="category-action" type="button" id="hermesDashboardOpen">
+              <span class="category-action-icon">⌘</span><span>Hermes Dashboard</span>
             </button>
           </div>
         </div>
@@ -5539,6 +5579,61 @@
     };
     $('repoManagerOpen').addEventListener('click', async () => openRepoManager());
     $('repoQuickOpen').addEventListener('click', async () => openRepoManager(true));
+
+    // Suggest repositories directly from the dashboard search field without
+    // changing the selected web search engine or hijacking ordinary searches.
+    const topSearch = $('searchInput');
+    const topSuggestions = $('repoTopSuggestions');
+    let topSuggestionItems = [];
+    const closeTopSuggestions = () => {
+      topSuggestions.classList.remove('open');
+      topSuggestions.innerHTML = '';
+      topSuggestionItems = [];
+    };
+    function renderTopSuggestions(query) {
+      const term = query.trim().toLowerCase();
+      if (!connected || term.length < 2) { closeTopSuggestions(); return; }
+      const matches = mineRepos
+        .filter(repo => [repo.full_name, repo.name, repo.description].some(value => String(value || '').toLowerCase().includes(term)))
+        .sort((a,b) => {
+          const aName = String(a.full_name || a.name).toLowerCase();
+          const bName = String(b.full_name || b.name).toLowerCase();
+          return (aName.startsWith(term) ? 0 : 1) - (bName.startsWith(term) ? 0 : 1);
+        })
+        .slice(0,5);
+      topSuggestionItems = matches;
+      if (!matches.length) { closeTopSuggestions(); return; }
+      topSuggestions.innerHTML = matches.map((repo,index) =>
+        '<button class="repo-top-suggestion" type="button" role="option" data-top-repo-index="' + index + '">' +
+          '<span class="repo-top-suggestion-mark">⌘</span>' +
+          '<span class="repo-top-suggestion-copy"><strong>' + escapeHtml(repo.full_name || repo.name) + '</strong><small>' + escapeHtml(repo.description || (repo.private ? 'Private repository' : 'GitHub repository')) + '</small></span>' +
+        '</button>'
+      ).join('') + '<div class="repo-top-suggestion-footer">YOUR GITHUB REPOSITORIES · OPEN IN A NEW TAB</div>';
+      topSuggestions.classList.add('open');
+    }
+    topSearch.addEventListener('input', () => renderTopSuggestions(topSearch.value));
+    topSuggestions.addEventListener('click', event => {
+      const button = event.target.closest('[data-top-repo-index]');
+      if (!button) return;
+      const repo = topSuggestionItems[Number(button.dataset.topRepoIndex)];
+      if (repo) window.open(safeGitHubUrl(repo.html_url), '_blank', 'noopener');
+      closeTopSuggestions();
+    });
+    topSearch.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeTopSuggestions();
+      if (event.key === 'Enter' && topSuggestions.classList.contains('open') && topSuggestionItems.length) {
+        const query = topSearch.value.trim().toLowerCase();
+        const exact = topSuggestionItems.find(repo => [repo.full_name,repo.name].some(value => String(value || '').toLowerCase() === query));
+        if (exact) {
+          event.preventDefault();
+          window.open(safeGitHubUrl(exact.html_url), '_blank', 'noopener');
+          closeTopSuggestions();
+        }
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.search-wrapper')) closeTopSuggestions();
+    });
     $('repoCreateQuickOpen').addEventListener('click', async () => {
       await openRepoManager();
       if (!$('repoWorkspace').hidden) showCreatePane(true);
@@ -5806,7 +5901,7 @@
       }
     }
     $('aiHubOpenAction').addEventListener('click',()=>openAiHub());
-    $('aiHubNewAction').addEventListener('click',()=>openAiHub(true));
+    $('hermesDashboardOpen').addEventListener('click',()=>window.open('http://localhost:9119','_blank','noopener'));
     $('aiHubClose').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
     $('aiHubNew').addEventListener('click',newChat);
