@@ -2346,6 +2346,77 @@
       .repo-button{padding:7px 9px;font-size:.63rem}
     }
 
+
+    /* ----- NU-TAB AI HUB ----- */
+    .ai-hub-launch{margin-left:auto;border:1px solid rgba(126,231,201,.28);background:linear-gradient(135deg,rgba(38,179,164,.18),rgba(125,110,255,.16));color:#c8fff0;border-radius:999px;padding:5px 11px;font-size:.58rem;font-weight:800;letter-spacing:.12em;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .ai-hub-launch:hover{transform:translateY(-1px);border-color:rgba(126,231,201,.65);box-shadow:0 0 22px rgba(38,179,164,.2)}
+    .ai-hub-dialog{width:min(1120px,96vw);height:min(820px,90dvh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(145,170,205,.2);border-radius:22px;background:linear-gradient(145deg,rgba(17,24,37,.98),rgba(10,14,24,.985));color:#edf4ff;box-shadow:0 35px 110px rgba(0,0,0,.72),0 0 70px rgba(76,194,174,.09);overflow:hidden}
+    .ai-hub-dialog::backdrop{background:rgba(3,6,12,.76);backdrop-filter:blur(12px)}
+    .ai-hub-shell{height:100%;display:flex;flex-direction:column;min-height:0}
+    .ai-hub-head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;border-bottom:1px solid rgba(255,255,255,.075);background:linear-gradient(100deg,rgba(38,179,164,.075),transparent 48%,rgba(139,124,255,.08))}
+    .ai-hub-brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .ai-hub-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#2ab7a4,#7771ed);box-shadow:0 5px 22px rgba(38,179,164,.24);font-size:19px;color:white}
+    .ai-hub-kicker{font-size:.57rem;letter-spacing:.2em;color:#75dcca;font-weight:800}
+    .ai-hub-title{font-size:1.15rem;font-weight:750;letter-spacing:-.04em;margin-top:2px}
+    .ai-hub-subtitle{font-size:.68rem;color:#8291a8;margin-top:3px}
+    .ai-hub-close{width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(255,255,255,.04);color:#aab6c8;font-size:22px;cursor:pointer}
+    .ai-hub-body{display:grid;grid-template-columns:205px minmax(0,1fr);flex:1;min-height:0}
+    .ai-hub-sidebar{padding:15px 12px;border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:12px;min-height:0;background:rgba(4,8,16,.2)}
+    .ai-hub-new{width:100%;padding:10px 12px;border:1px solid rgba(91,216,190,.34);border-radius:11px;background:rgba(38,179,164,.12);color:#c8fff0;font-weight:700;font-size:.75rem;cursor:pointer;text-align:left}
+    .ai-hub-side-label{font-size:.55rem;letter-spacing:.16em;color:#71819a;font-weight:800;padding:5px 6px 0}
+    .ai-hub-history{overflow:auto;min-height:0;display:flex;flex-direction:column;gap:4px}
+    .ai-hub-history button{width:100%;text-align:left;padding:9px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:#aab7ca;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+    .ai-hub-history button:hover,.ai-hub-history button.active{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.07);color:#f2f7ff}
+    .ai-hub-shortcuts{display:grid;gap:5px;margin-top:auto}
+    .ai-hub-shortcuts a{display:flex;align-items:center;gap:8px;padding:8px;border-radius:9px;color:#9ba9bd;text-decoration:none;font-size:.67rem;border:1px solid transparent}
+    .ai-hub-shortcuts a:hover{background:rgba(255,255,255,.05);color:#fff;border-color:rgba(255,255,255,.07)}
+    .ai-hub-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+    .ai-hub-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .ai-hub-select,.ai-hub-model{height:34px;border:1px solid rgba(255,255,255,.12);border-radius:9px;background:#151e2d;color:#e8f1ff;padding:0 10px;font-size:.7rem;min-width:130px}
+    .ai-hub-model{flex:1;min-width:150px}
+    .ai-hub-state{font-size:.6rem;color:#7e91a9;white-space:nowrap}
+    .ai-hub-state.ready{color:#75dcca}
+    .ai-hub-key-toggle{height:34px;padding:0 11px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.045);color:#b8c6d9;font-size:.65rem;cursor:pointer}
+    .ai-hub-key-panel{display:none;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(5,10,18,.55)}
+    .ai-hub-key-panel.open{display:block}
+    .ai-hub-key-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .ai-hub-key-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+    .ai-hub-key-field label{font-size:.6rem;color:#9aa9be}
+    .ai-hub-key-field input{width:100%;height:34px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:#0c1421;color:#e9f2ff;padding:0 10px;font-size:.68rem}
+    .ai-hub-key-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+    .ai-hub-key-actions small{color:#73849b;font-size:.58rem;line-height:1.4}
+    .ai-hub-save{border:1px solid rgba(91,216,190,.32);border-radius:8px;padding:7px 12px;background:rgba(38,179,164,.14);color:#bff8e9;font-size:.65rem;font-weight:700;cursor:pointer}
+    .ai-hub-messages{flex:1;min-height:0;overflow:auto;padding:22px clamp(14px,4vw,52px);display:flex;flex-direction:column;gap:17px;scroll-behavior:smooth}
+    .ai-hub-welcome{margin:auto;max-width:540px;text-align:center;padding:24px 12px}
+    .ai-hub-welcome-icon{font-size:2.4rem;filter:drop-shadow(0 0 22px rgba(73,210,181,.25))}
+    .ai-hub-welcome h3{font-size:1.35rem;letter-spacing:-.04em;margin:12px 0 7px}
+    .ai-hub-welcome p{font-size:.75rem;color:#8291a8;line-height:1.6}
+    .ai-hub-suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:18px}
+    .ai-hub-suggestions button{border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:8px 11px;background:rgba(255,255,255,.04);color:#aebbd0;font-size:.63rem;cursor:pointer}
+    .ai-hub-message{max-width:850px;width:100%;margin:0 auto;display:grid;grid-template-columns:30px minmax(0,1fr);gap:11px;animation:aiHubFade .22s ease both}
+    @keyframes aiHubFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+    .ai-hub-avatar{width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.08);font-size:.72rem;font-weight:800;color:#c7d5e9}
+    .ai-hub-message.assistant .ai-hub-avatar{background:linear-gradient(145deg,rgba(38,179,164,.25),rgba(125,110,255,.25));color:#9cf0dc}
+    .ai-hub-message-content{min-width:0;color:#d9e3f1;font-size:.79rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+    .ai-hub-message.user .ai-hub-message-content{color:#f5f8ff}
+    .ai-hub-message-meta{font-size:.56rem;color:#71819a;letter-spacing:.08em;margin-bottom:4px;font-weight:800;text-transform:uppercase}
+    .ai-hub-message.error .ai-hub-message-content{color:#ffaaa8}
+    .ai-hub-typing{display:inline-flex;gap:4px;padding:8px 0}
+    .ai-hub-typing i{width:5px;height:5px;border-radius:50%;background:#79dcca;animation:aiHubDot .9s infinite alternate}
+    .ai-hub-typing i:nth-child(2){animation-delay:.2s}.ai-hub-typing i:nth-child(3){animation-delay:.4s}
+    @keyframes aiHubDot{to{opacity:.25;transform:translateY(-3px)}}
+    .ai-hub-composer-wrap{padding:12px clamp(12px,3vw,32px) 16px;border-top:1px solid rgba(255,255,255,.07);background:rgba(5,9,17,.35)}
+    .ai-hub-composer{max-width:900px;margin:auto;border:1px solid rgba(255,255,255,.13);border-radius:15px;background:rgba(19,28,43,.9);box-shadow:0 10px 30px rgba(0,0,0,.18);padding:9px 10px 8px;transition:border-color .2s,box-shadow .2s}
+    .ai-hub-composer:focus-within{border-color:rgba(91,216,190,.45);box-shadow:0 0 0 3px rgba(38,179,164,.08),0 10px 30px rgba(0,0,0,.2)}
+    .ai-hub-composer textarea{width:100%;min-height:54px;max-height:160px;resize:vertical;border:0;outline:0;background:transparent;color:#f0f5ff;font:inherit;font-size:.77rem;line-height:1.5;padding:4px 5px}
+    .ai-hub-composer textarea::placeholder{color:#6e7e94}
+    .ai-hub-composer-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 3px 0}
+    .ai-hub-composer-foot small{font-size:.57rem;color:#72839a}
+    .ai-hub-send{border:1px solid rgba(91,216,190,.4);border-radius:9px;padding:8px 14px;background:linear-gradient(120deg,#168f80,#5d69c9);color:white;font-size:.67rem;font-weight:800;cursor:pointer}
+    .ai-hub-send:disabled{opacity:.45;cursor:wait}
+    .ai-hub-account-note{font-size:.58rem;color:#71829a;text-align:center;margin-top:7px}
+    @media(max-width:700px){.ai-hub-dialog{width:100vw;height:100dvh;border-radius:0}.ai-hub-body{grid-template-columns:1fr}.ai-hub-sidebar{display:none}.ai-hub-head{padding:13px 15px}.ai-hub-toolbar{padding:9px 11px}.ai-hub-key-grid{grid-template-columns:1fr}.ai-hub-state{width:100%}.ai-hub-messages{padding:16px 12px}}
+
   </style>
 </head>
 <body>
@@ -2714,7 +2785,7 @@
         </div>
 
         <div class="category-group ai-group">
-          <div class="category-title">AI</div>
+          <div class="category-title">AI <button class="ai-hub-launch" type="button" id="aiHubOpen">✦ AI HUB</button></div>
           <div class="tile-grid">
             <a class="tile" id="link-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">
               <div class="icon"><svg><use href="#icon-chatgpt"></use></svg></div>
@@ -2810,6 +2881,56 @@
         </div>
       </form>
     </dialog>    <!-- Original Railscope and Psydechat artwork retained for future reuse. -->
+
+
+    <dialog class="ai-hub-dialog" id="aiHubDialog" aria-labelledby="aiHubTitle">
+      <div class="ai-hub-shell">
+        <header class="ai-hub-head">
+          <div class="ai-hub-brand"><div class="ai-hub-mark">✦</div><div><div class="ai-hub-kicker">NU-TAB / INTELLIGENCE</div><div class="ai-hub-title" id="aiHubTitle">AI Hub</div><div class="ai-hub-subtitle">One workspace. Multiple models. Your choice.</div></div></div>
+          <button class="ai-hub-close" type="button" id="aiHubClose" aria-label="Close AI Hub">×</button>
+        </header>
+        <div class="ai-hub-body">
+          <aside class="ai-hub-sidebar">
+            <button class="ai-hub-new" type="button" id="aiHubNew">＋ New conversation</button>
+            <div class="ai-hub-side-label">RECENT CHATS</div>
+            <div class="ai-hub-history" id="aiHubHistory"></div>
+            <div class="ai-hub-shortcuts">
+              <div class="ai-hub-side-label">OPEN YOUR ACCOUNT</div>
+              <a href="https://chatgpt.com/" target="_blank" rel="noopener">◉ ChatGPT <span>↗</span></a>
+              <a href="https://gemini.google.com/" target="_blank" rel="noopener">✧ Gemini <span>↗</span></a>
+              <a href="https://claude.ai/" target="_blank" rel="noopener">✳ Claude <span>↗</span></a>
+              <a href="https://grok.com/" target="_blank" rel="noopener">𝕏 Grok <span>↗</span></a>
+            </div>
+          </aside>
+          <main class="ai-hub-main">
+            <div class="ai-hub-toolbar">
+              <select class="ai-hub-select" id="aiHubProvider" aria-label="AI provider">
+                <option value="openai">OpenAI / ChatGPT API</option><option value="gemini">Google Gemini API</option><option value="anthropic">Anthropic / Claude API</option><option value="openrouter">OpenRouter API</option>
+              </select>
+              <input class="ai-hub-model" id="aiHubModel" aria-label="Model name" value="gpt-4.1-mini" spellcheck="false">
+              <span class="ai-hub-state" id="aiHubProviderState">API key not set</span>
+              <button class="ai-hub-key-toggle" type="button" id="aiHubKeysToggle">⚙ API keys</button>
+            </div>
+            <section class="ai-hub-key-panel" id="aiHubKeyPanel" aria-label="Provider API keys">
+              <div class="ai-hub-key-grid">
+                <div class="ai-hub-key-field"><label for="aiHubKeyOpenAI">OpenAI API key</label><input id="aiHubKeyOpenAI" type="password" autocomplete="off" placeholder="sk-…"></div>
+                <div class="ai-hub-key-field"><label for="aiHubKeyGemini">Google AI Studio API key</label><input id="aiHubKeyGemini" type="password" autocomplete="off" placeholder="AIza…"></div>
+                <div class="ai-hub-key-field"><label for="aiHubKeyAnthropic">Anthropic API key</label><input id="aiHubKeyAnthropic" type="password" autocomplete="off" placeholder="sk-ant-…"></div>
+                <div class="ai-hub-key-field"><label for="aiHubKeyOpenRouter">OpenRouter API key</label><input id="aiHubKeyOpenRouter" type="password" autocomplete="off" placeholder="sk-or-…"></div>
+              </div>
+              <div class="ai-hub-key-actions"><small>Keys stay in this browser's local storage and are sent directly to the selected provider. They are not sent to Nu-Tab's server. Anyone with access to this browser profile can use them.</small><button class="ai-hub-save" type="button" id="aiHubSaveKeys">Save keys</button></div>
+            </section>
+            <div class="ai-hub-messages" id="aiHubMessages" aria-live="polite">
+              <div class="ai-hub-welcome"><div class="ai-hub-welcome-icon">✦</div><h3>Your AI workspace</h3><p>Chat with OpenAI, Gemini, Claude or models through OpenRouter. Add an API key to chat here, or open your existing signed-in account from the left.</p><div class="ai-hub-suggestions"><button type="button" data-ai-prompt="Help me plan and prioritise my projects.">Plan my projects</button><button type="button" data-ai-prompt="Explain this code and suggest improvements.">Review some code</button><button type="button" data-ai-prompt="Give me three creative ideas for a new browser dashboard feature.">Brainstorm ideas</button></div></div>
+            </div>
+            <div class="ai-hub-composer-wrap">
+              <form class="ai-hub-composer" id="aiHubForm"><textarea id="aiHubPrompt" rows="2" placeholder="Message your AI… (Enter to send, Shift + Enter for a new line)" aria-label="Message your AI"></textarea><div class="ai-hub-composer-foot"><small id="aiHubComposerHint">Add an API key in ⚙ API keys to start chatting.</small><button class="ai-hub-send" type="submit" id="aiHubSend">Send ↗</button></div></form>
+              <div class="ai-hub-account-note">Account shortcuts open the provider's own website in a new tab; Nu-Tab does not read or embed their private login sessions.</div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </dialog>
 
     <dialog class="repo-manager-dialog" id="repoManagerDialog" aria-labelledby="repoManagerTitle">
       <div class="repo-manager-shell">
@@ -5381,6 +5502,125 @@
       }
       loadStatus();
     }
+  })();
+  </script>
+
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    const dialog = $('aiHubDialog');
+    if (!dialog) return;
+    const STORAGE = 'nu_tab_ai_hub_v1';
+    const KEY_STORAGE = 'nu_tab_ai_keys_v1';
+    const MODEL_DEFAULTS = {openai:'gpt-4.1-mini',gemini:'gemini-2.5-flash',anthropic:'claude-sonnet-4-20250514',openrouter:'openai/gpt-4.1-mini'};
+    const PROVIDER_LABELS = {openai:'OpenAI',gemini:'Gemini',anthropic:'Claude',openrouter:'OpenRouter'};
+    let keys = read(KEY_STORAGE, {});
+    let chats = read(STORAGE, []);
+    let currentId = null;
+    let busy = false;
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    function read(key, fallback) { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch (_) { return fallback; } }
+    function save() { try { localStorage.setItem(STORAGE, JSON.stringify(chats.slice(0,40))); } catch (_) {} }
+    function current() { return chats.find(chat => chat.id === currentId); }
+    function newChat() {
+      const chat = {id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), title:'New conversation', updatedAt:Date.now(), messages:[]};
+      chats.unshift(chat); currentId = chat.id; save(); renderAll(); $('aiHubPrompt').focus();
+    }
+    function renderHistory() {
+      $('aiHubHistory').innerHTML = chats.map(chat => '<button type="button" data-ai-chat="' + esc(chat.id) + '" class="' + (chat.id === currentId ? 'active' : '') + '">' + esc(chat.title || 'New conversation') + '</button>').join('') || '<div style="padding:8px;color:#6f8198;font-size:.65rem">Your chats will appear here.</div>';
+      $('aiHubHistory').querySelectorAll('[data-ai-chat]').forEach(button => button.addEventListener('click', () => { currentId=button.dataset.aiChat; renderAll(); }));
+    }
+    function renderMessages() {
+      const chat = current();
+      if (!chat || !chat.messages.length) {
+        $('aiHubMessages').innerHTML = '<div class="ai-hub-welcome"><div class="ai-hub-welcome-icon">✦</div><h3>Your AI workspace</h3><p>Chat with OpenAI, Gemini, Claude or models through OpenRouter. Add an API key to chat here, or open your existing signed-in account from the left.</p><div class="ai-hub-suggestions"><button type="button" data-ai-prompt="Help me plan and prioritise my projects.">Plan my projects</button><button type="button" data-ai-prompt="Explain this code and suggest improvements.">Review some code</button><button type="button" data-ai-prompt="Give me three creative ideas for a new browser dashboard feature.">Brainstorm ideas</button></div></div>';
+        $('aiHubMessages').querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => { $('aiHubPrompt').value=button.dataset.aiPrompt; $('aiHubPrompt').focus(); }));
+        return;
+      }
+      $('aiHubMessages').innerHTML = chat.messages.map(message => '<article class="ai-hub-message ' + (message.role === 'user' ? 'user' : message.error ? 'error' : 'assistant') + '"><div class="ai-hub-avatar">' + (message.role === 'user' ? 'YOU' : message.error ? '!' : '✦') + '</div><div><div class="ai-hub-message-meta">' + esc(message.role === 'user' ? 'YOU' : message.error ? 'NOTICE' : message.provider || 'AI') + '</div><div class="ai-hub-message-content">' + esc(message.content) + '</div></div></article>').join('');
+      $('aiHubMessages').scrollTop = $('aiHubMessages').scrollHeight;
+    }
+    function renderAll() { renderHistory(); renderMessages(); updateProviderState(); }
+    function provider() { return $('aiHubProvider').value; }
+    function updateProviderState() {
+      const ready = !!(keys[provider()] || '').trim();
+      $('aiHubProviderState').textContent = ready ? '● API key saved' : '○ API key not set';
+      $('aiHubProviderState').classList.toggle('ready', ready);
+      $('aiHubComposerHint').textContent = ready ? 'Your key is stored locally in this browser.' : 'Add an API key in ⚙ API keys to start chatting.';
+      $('aiHubSend').disabled = busy;
+    }
+    function loadKeyInputs() {
+      $('aiHubKeyOpenAI').value = keys.openai || '';
+      $('aiHubKeyGemini').value = keys.gemini || '';
+      $('aiHubKeyAnthropic').value = keys.anthropic || '';
+      $('aiHubKeyOpenRouter').value = keys.openrouter || '';
+    }
+    function saveKeys() {
+      keys = {openai:$('aiHubKeyOpenAI').value.trim(),gemini:$('aiHubKeyGemini').value.trim(),anthropic:$('aiHubKeyAnthropic').value.trim(),openrouter:$('aiHubKeyOpenRouter').value.trim()};
+      try { localStorage.setItem(KEY_STORAGE, JSON.stringify(keys)); } catch (_) { alert('Could not save keys in this browser. Check local storage permissions.'); return; }
+      $('aiHubKeyPanel').classList.remove('open'); updateProviderState();
+    }
+    function addMessage(role, content, extra={}) {
+      const chat=current(); if (!chat) return;
+      chat.messages.push({role,content,...extra}); chat.updatedAt=Date.now();
+      if (role==='user' && chat.title==='New conversation') chat.title=content.trim().slice(0,48) || 'New conversation';
+      save(); renderAll();
+    }
+    function apiMessages(messages) { return messages.filter(m => m.role === 'user' || m.role === 'assistant').map(m => ({role:m.role,content:m.content})); }
+    async function requestOpenAI(base, key, model, messages, extraHeaders={}) {
+      const response = await fetch(base + '/chat/completions', {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key,...extraHeaders},body:JSON.stringify({model,messages:apiMessages(messages),temperature:0.7})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(data.error?.message || data.message || 'Provider returned HTTP '+response.status);
+      return data.choices?.[0]?.message?.content || 'The provider returned an empty response.';
+    }
+    async function askProvider(messages) {
+      const p=provider(), key=(keys[p]||'').trim(), model=$('aiHubModel').value.trim() || MODEL_DEFAULTS[p];
+      if(!key) throw new Error('Add your '+PROVIDER_LABELS[p]+' API key using ⚙ API keys first.');
+      if(p==='openai') return requestOpenAI('https://api.openai.com/v1',key,model,messages);
+      if(p==='openrouter') return requestOpenAI('https://openrouter.ai/api/v1',key,model,messages,{'HTTP-Referer':location.origin,'X-Title':'Nu-Tab AI Hub'});
+      if(p==='anthropic') {
+        const response=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:1400,messages:apiMessages(messages).map(m=>({role:m.role,content:m.content}))})});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok) throw new Error(data.error?.message || 'Anthropic returned HTTP '+response.status);
+        return (data.content||[]).filter(part=>part.type==='text').map(part=>part.text).join('\n') || 'The provider returned an empty response.';
+      }
+      const contents=apiMessages(messages).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+      const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents,generationConfig:{temperature:0.7,maxOutputTokens:1400}})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok) throw new Error(data.error?.message || 'Gemini returned HTTP '+response.status);
+      return (data.candidates?.[0]?.content?.parts||[]).map(part=>part.text||'').join('\n') || 'The provider returned an empty response.';
+    }
+    async function send(event) {
+      event.preventDefault(); if(busy) return;
+      const prompt=$('aiHubPrompt').value.trim(); if(!prompt) return;
+      if(!current()) newChat();
+      $('aiHubPrompt').value='';
+      addMessage('user',prompt);
+      const chat=current();
+      busy=true; updateProviderState();
+      const pending=document.createElement('article'); pending.className='ai-hub-message assistant'; pending.id='aiHubPending'; pending.innerHTML='<div class="ai-hub-avatar">✦</div><div><div class="ai-hub-message-meta">'+esc(PROVIDER_LABELS[provider()])+'</div><div class="ai-hub-typing"><i></i><i></i><i></i></div></div>';
+      $('aiHubMessages').appendChild(pending); $('aiHubMessages').scrollTop=$('aiHubMessages').scrollHeight;
+      try {
+        const answer=await askProvider(chat.messages);
+        addMessage('assistant',answer,{provider:PROVIDER_LABELS[provider()]});
+      } catch(error) {
+        addMessage('assistant',error.message || 'Something went wrong.',{error:true});
+      } finally {
+        busy=false; updateProviderState();
+      }
+    }
+    $('aiHubOpen').addEventListener('click',()=>{dialog.showModal(); if(!currentId && chats.length) currentId=chats[0].id; if(!currentId) newChat(); renderAll();});
+    $('aiHubClose').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+    $('aiHubNew').addEventListener('click',newChat);
+    $('aiHubForm').addEventListener('submit',send);
+    $('aiHubPrompt').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('aiHubForm').requestSubmit();}});
+    $('aiHubProvider').addEventListener('change',()=>{$('aiHubModel').value=MODEL_DEFAULTS[provider()];updateProviderState();});
+    $('aiHubKeysToggle').addEventListener('click',()=>{$('aiHubKeyPanel').classList.toggle('open');loadKeyInputs();});
+    $('aiHubSaveKeys').addEventListener('click',saveKeys);
+    if(!currentId && chats.length) currentId=chats[0].id;
+    renderAll();
   })();
   </script>
 
