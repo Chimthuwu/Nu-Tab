@@ -2262,7 +2262,7 @@
     @media(max-width:420px){.custom-site-presets{gap:6px}.custom-site-preset{padding:8px;gap:7px}}
 
     /* GitHub repository workspace */
-    .dev-group .category-title{position:relative;display:flex;align-items:center;justify-content:center;min-height:26px}
+    .dev-group .category-title{position:relative;display:flex;align-items:center;justify-content:center}
     .repo-manager-open{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border:1px solid rgba(139,193,220,.2);border-radius:8px;background:rgba(93,157,184,.09);color:var(--skin-text,var(--text-primary));font:650 .58rem Inter,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
     .repo-manager-open:hover{border-color:var(--theme-hover-border);background:var(--theme-hover-bg);box-shadow:0 0 14px var(--theme-hover-glow)}
     .repo-manager-open .repo-plus{font-size:.9rem;color:#a9f4e8;line-height:1}
@@ -5139,6 +5139,7 @@
         showCreatePane(false);
         setMode('mine');
         setStatus('Created ' + created.full_name + '. Refreshing your repository list…');
+        busy = false;
         await loadRepos(true);
         $('repoStatusLine').innerHTML = 'Created successfully · <a href="' + escapeHtml(safeGitHubUrl(created.html_url)) + '" target="_blank" rel="noopener noreferrer">Open ' + escapeHtml(created.full_name) + ' on GitHub ↗</a>';
       } catch (error) {
