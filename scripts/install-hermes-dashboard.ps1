@@ -22,15 +22,32 @@ $launcherPath = Join-Path $installDir 'Start-HermesDashboard.ps1'
 Set-Content -LiteralPath (Join-Path $installDir 'HermesCommandPath.txt') -Value $hermesPath -Encoding UTF8
 Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Chimthuwu/Nu-Tab/main/scripts/start-hermes-dashboard.ps1' -OutFile $launcherPath
 
+# Use Windows Script Host as the protocol bridge. This prevents Windows from
+# displaying a PowerShell console when the browser invokes nutab-hermes://.
+$vbsPath = Join-Path $installDir 'Launch-Hermes-Hidden.vbs'
+$vbsLines = @(
+    'Option Explicit',
+    'Dim shell, fso, root, powershell, launcher, command',
+    'Set shell = CreateObject("WScript.Shell")',
+    'Set fso = CreateObject("Scripting.FileSystemObject")',
+    'root = fso.GetParentFolderName(WScript.ScriptFullName)',
+    'powershell = shell.ExpandEnvironmentStrings("%SystemRoot%") & "\System32\WindowsPowerShell\v1.0\powershell.exe"',
+    'launcher = root & "\Start-HermesDashboard.ps1"',
+    'command = Chr(34) & powershell & Chr(34) & " -NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File " & Chr(34) & launcher & Chr(34)',
+    'shell.Run command, 0, False'
+)
+Set-Content -LiteralPath $vbsPath -Value ($vbsLines -join "`r`n") -Encoding ASCII
+
 $protocolRoot = 'HKCU:\Software\Classes\nutab-hermes'
 $commandKey = Join-Path $protocolRoot 'shell\open\command'
 New-Item -Path $commandKey -Force | Out-Null
 Set-Item -Path $protocolRoot -Value 'URL:Nu-Tab Hermes Dashboard' -Force
 New-ItemProperty -Path $protocolRoot -Name 'URL Protocol' -PropertyType String -Value '' -Force | Out-Null
-$powerShellExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
-$protocolCommand = '"' + $powerShellExe + '" -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $launcherPath + '" "%1"'
+$wscriptExe = Join-Path $env:SystemRoot 'System32\wscript.exe'
+$protocolCommand = '"' + $wscriptExe + '" "' + $vbsPath + '" "%1"'
 Set-Item -Path $commandKey -Value $protocolCommand -Force
 
 Write-Host 'Installed the per-user Nu-Tab Hermes launcher.' -ForegroundColor Green
+Write-Host 'The Windows protocol now launches through a hidden script host; no PowerShell console should appear.'
 Write-Host 'The dashboard remains local to this PC at 127.0.0.1:9119.'
 & $launcherPath
