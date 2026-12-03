@@ -7,7 +7,7 @@ echo  Nu-Tab / Hermes Dashboard launcher setup
 echo  -----------------------------------------
 echo.
 echo  Downloading the one-time installer...
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Chimthuwu/Nu-Tab/main/scripts/install-hermes-dashboard.ps1' -OutFile '%INSTALLER%'"
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command "[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12; $ProgressPreference='SilentlyContinue'; Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Chimthuwu/Nu-Tab/main/scripts/install-hermes-dashboard.ps1' -OutFile '%INSTALLER%'"
 if errorlevel 1 (
   echo.
   echo  Could not download the installer. Check your internet connection.
