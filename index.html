@@ -3033,6 +3033,86 @@ body.motion-fx-enabled .world-clock.hyperdrive,body.motion-fx-enabled .search-fo
 body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .search-form.hyperdrive::after,body.motion-fx-enabled .search-engine-btn.hyperdrive::after,body.motion-fx-enabled .weather.hyperdrive::after,body.motion-fx-enabled .action-btn.hyperdrive::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(105deg,transparent 10%,hsl(var(--hyper-hue-alt,330) 100% 72% / .12) 34%,hsl(var(--hyper-hue,190) 100% 72% / .58) 50%,transparent 72%);animation:nuHyperSweepSurface 850ms cubic-bezier(.12,.78,.18,1) both}
 @keyframes nuHyperSweepSurface{0%{transform:translateX(-110%);opacity:0}20%{opacity:1}100%{transform:translateX(110%);opacity:0}}
 
+
+    /* CRAZY 3D MOTION LAB — intentionally bold, selectable hover choreography. */
+    body.motion-fx-enabled[data-motion-style] .tile:hover { scale:var(--motion-scale,1); }
+    body.motion-fx-enabled[data-motion-style] .weather:hover,
+    body.motion-fx-enabled[data-motion-style] .world-clock:hover,
+    body.motion-fx-enabled[data-motion-style] .search-form:hover { scale:var(--motion-scale,1); }
+
+    @media (hover:hover) and (pointer:fine) {
+      body.motion-fx-enabled[data-motion-style="orbit"] .tile:hover {
+        transform:perspective(760px) translateY(-18px) rotateX(13deg) rotateY(-13deg) scale(1.09)!important;
+        box-shadow:0 28px 55px rgba(0,0,0,.58),0 0 34px var(--theme-hover-glow)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="flip"] .tile:hover {
+        transform:perspective(650px) translateY(-10px) rotateY(180deg) rotateX(8deg) scale(1.12)!important;
+        box-shadow:0 22px 48px rgba(0,0,0,.62),0 0 30px rgba(80,220,255,.35)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="zero-g"] .tile:hover {
+        transform:perspective(900px) translateY(-28px) rotateX(22deg) rotateY(12deg) rotateZ(-4deg) scale(1.13)!important;
+        filter:brightness(1.22) saturate(1.45)!important;
+        box-shadow:0 34px 65px rgba(0,0,0,.62),0 0 38px rgba(106,224,255,.4)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="rubber"] .tile:hover {
+        animation:nuRubberCard 720ms cubic-bezier(.2,.9,.25,1) both!important;
+        box-shadow:0 20px 48px rgba(0,0,0,.62),0 0 30px rgba(255,100,190,.35)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="glitch"] .tile:hover {
+        animation:nuGlitchCard 480ms steps(2,end) infinite!important;
+        filter:saturate(1.8) contrast(1.12)!important;
+        box-shadow:0 0 0 1px #54f4ff,8px 0 28px rgba(255,50,170,.38),-8px 0 28px rgba(50,230,255,.3)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="vortex"] .tile:hover {
+        animation:nuVortexCard 900ms cubic-bezier(.2,.8,.2,1) infinite alternate!important;
+        box-shadow:0 26px 54px rgba(0,0,0,.65),0 0 38px rgba(163,100,255,.42)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="hyperpop"] .tile:hover {
+        animation:nuHyperPopCard 620ms ease-in-out infinite alternate!important;
+        box-shadow:0 0 0 2px rgba(255,255,255,.22) inset,0 0 28px rgba(255,70,180,.52),0 0 48px rgba(65,230,255,.32)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="chaos"] .tile:hover {
+        animation:nuChaosCard 1.1s cubic-bezier(.25,.8,.25,1) infinite!important;
+        filter:saturate(1.8) brightness(1.13)!important;
+        box-shadow:0 24px 55px rgba(0,0,0,.65),0 0 42px rgba(255,110,190,.42)!important;
+      }
+      body.motion-fx-enabled[data-motion-style="orbit"] .tile:hover .icon,
+      body.motion-fx-enabled[data-motion-style="zero-g"] .tile:hover .icon { animation:nuIconOrbit 1.25s ease-in-out infinite alternate!important; }
+      body.motion-fx-enabled[data-motion-style="flip"] .tile:hover .icon { transform:rotateY(360deg) scale(1.18); transition:transform 650ms ease!important; }
+      body.motion-fx-enabled[data-motion-style="hyperpop"] .tile:hover .icon { animation:nuIconPop 420ms ease-in-out infinite alternate!important; }
+      body.motion-fx-enabled[data-motion-style="chaos"] .tile:hover .icon { animation:nuIconChaos 780ms ease-in-out infinite!important; }
+      body.motion-fx-enabled[data-motion-style="glitch"] .tile:hover::after { opacity:1!important; animation:nuGlitchShear 420ms steps(2,end) infinite!important; }
+      body.motion-fx-enabled[data-motion-style="vortex"] .tile:hover::before { opacity:1!important; animation:nuVortexGlow 1.8s linear infinite!important; }
+      body.motion-fx-enabled[data-motion-style="hyperpop"] .tile:hover::before { opacity:1!important; animation:nuHyperPopGlow 1.2s linear infinite!important; }
+      body.motion-fx-enabled[data-motion-style="chaos"] .tile:hover::before { opacity:1!important; animation:nuChaosGlow 1.1s ease-in-out infinite!important; }
+      body.motion-fx-enabled[data-motion-style="orbit"] .weather:hover,
+      body.motion-fx-enabled[data-motion-style="orbit"] .world-clock:hover,
+      body.motion-fx-enabled[data-motion-style="orbit"] .search-form:hover { transform:perspective(850px) translateY(-10px) rotateX(8deg) rotateY(-5deg) scale(1.035)!important; }
+      body.motion-fx-enabled[data-motion-style="flip"] .weather:hover,
+      body.motion-fx-enabled[data-motion-style="flip"] .world-clock:hover,
+      body.motion-fx-enabled[data-motion-style="flip"] .search-form:hover { transform:perspective(700px) translateY(-8px) rotateY(8deg) scale(1.04)!important; }
+      body.motion-fx-enabled[data-motion-style="zero-g"] .weather:hover,
+      body.motion-fx-enabled[data-motion-style="zero-g"] .world-clock:hover,
+      body.motion-fx-enabled[data-motion-style="zero-g"] .search-form:hover { transform:perspective(900px) translateY(-16px) rotateX(12deg) rotateZ(-1.5deg) scale(1.045)!important; }
+    }
+    @keyframes nuRubberCard { 0%,100%{transform:perspective(700px) translateY(-7px) scale(1.04) rotateX(0)} 25%{transform:perspective(700px) translateY(-20px) scale(1.12) rotateX(12deg) rotateZ(-3deg)} 55%{transform:perspective(700px) translateY(-12px) scale(.98) rotateX(-8deg) rotateZ(2deg)} 78%{transform:perspective(700px) translateY(-17px) scale(1.08) rotateX(5deg)} }
+    @keyframes nuGlitchCard { 0%,100%{transform:perspective(700px) translateY(-8px) rotateX(5deg) translateX(0)} 25%{transform:perspective(700px) translateY(-12px) rotateY(9deg) translateX(-4px)} 50%{transform:perspective(700px) translateY(-5px) rotateY(-8deg) translateX(4px)} 75%{transform:perspective(700px) translateY(-15px) rotateX(-7deg) translateX(-2px)} }
+    @keyframes nuVortexCard { from{transform:perspective(760px) translateY(-8px) rotateX(8deg) rotateY(-12deg) rotateZ(-2deg) scale(1.04)} to{transform:perspective(760px) translateY(-22px) rotateX(-12deg) rotateY(14deg) rotateZ(3deg) scale(1.12)} }
+    @keyframes nuHyperPopCard { from{transform:perspective(700px) translateY(-8px) rotateX(8deg) scale(1.04)} to{transform:perspective(700px) translateY(-19px) rotateX(-8deg) rotateY(9deg) scale(1.14)} }
+    @keyframes nuChaosCard { 0%{transform:perspective(700px) translateY(-8px) rotateX(8deg) rotateY(-8deg) scale(1.04)} 25%{transform:perspective(700px) translateY(-21px) rotateX(-12deg) rotateY(14deg) rotateZ(-4deg) scale(1.13)} 50%{transform:perspective(700px) translateY(-12px) rotateX(14deg) rotateY(-15deg) rotateZ(3deg) scale(1.07)} 75%{transform:perspective(700px) translateY(-24px) rotateX(-8deg) rotateY(8deg) rotateZ(4deg) scale(1.16)} 100%{transform:perspective(700px) translateY(-8px) rotateX(8deg) rotateY(-8deg) scale(1.04)} }
+    @keyframes nuIconOrbit { from{transform:translateY(0) rotate(-12deg) scale(1.04)} to{transform:translateY(-9px) rotate(12deg) scale(1.22)} }
+    @keyframes nuIconPop { from{transform:translateY(0) scale(.88) rotate(-8deg)} to{transform:translateY(-8px) scale(1.32) rotate(8deg)} }
+    @keyframes nuIconChaos { 0%,100%{transform:translateY(0) rotate(0) scale(1)} 30%{transform:translateY(-8px) rotate(18deg) scale(1.2)} 65%{transform:translateY(3px) rotate(-16deg) scale(.92)} }
+    @keyframes nuGlitchShear { 0%{transform:translateX(-180%) skewX(-22deg);opacity:0} 30%{opacity:1} 100%{transform:translateX(240%) skewX(-22deg);opacity:0} }
+    @keyframes nuVortexGlow { to{filter:hue-rotate(360deg) saturate(1.8)} }
+    @keyframes nuHyperPopGlow { to{filter:hue-rotate(360deg) brightness(1.35) saturate(2)} }
+    @keyframes nuChaosGlow { 0%,100%{filter:hue-rotate(0) brightness(1)} 50%{filter:hue-rotate(170deg) brightness(1.35)} }
+    @media(prefers-reduced-motion:reduce) {
+      body.motion-fx-enabled[data-motion-style] .tile:hover { animation:none!important; transform:translateY(-3px) scale(1.015)!important; }
+      body.motion-fx-enabled[data-motion-style] .tile:hover .icon,
+      body.motion-fx-enabled[data-motion-style] .tile:hover::before,
+      body.motion-fx-enabled[data-motion-style] .tile:hover::after { animation:none!important; }
+    }
 </style>
 </head>
 <body>
@@ -3138,6 +3218,23 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
           <option value="glitch">Glitch Warp</option>
           <option value="random">Surprise Me</option>
         </select>
+      </div>
+      <div class="motion-fx-mode-setting">
+        <label for="motionStyleSelect"><b>3D motion personality</b><small>Big, unmistakable hover choreography for every shortcut tile</small></label>
+        <select id="motionStyleSelect" aria-label="3D motion personality">
+          <option value="orbit">Orbit Tilt — floating 3D cards</option>
+          <option value="flip">Full Flip — 180° card turns</option>
+          <option value="zero-g">Zero-G — deep levitation</option>
+          <option value="rubber">Rubber Bounce — elastic squash</option>
+          <option value="glitch">Glitch Warp — digital distortion</option>
+          <option value="vortex">Vortex — spinning gravity</option>
+          <option value="hyperpop">Hyper Pop — explosive pulses</option>
+          <option value="chaos">Chaos Mode — unpredictable motion</option>
+        </select>
+      </div>
+      <div class="motion-fx-mode-setting">
+        <label for="motionIntensity"><b>Motion intensity</b><small>Controls how far cards lift and tilt</small></label>
+        <input id="motionIntensity" type="range" min="1" max="3" step="1" value="2" aria-label="Motion intensity">
       </div>
       <div class="theme-divider"></div>
       <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
@@ -5595,6 +5692,35 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         try { localStorage.setItem('nu_tab_hyperspeed', hyperspeedEnabled ? 'on' : 'off'); } catch (_) {}
         applyMotionLayers();
       });
+      // Dramatic 3D hover presets are independent of the rainbow and trail layers.
+      const motionStyleSelect = document.getElementById('motionStyleSelect');
+      const motionIntensity = document.getElementById('motionIntensity');
+      const motionStyles = ['orbit','flip','zero-g','rubber','glitch','vortex','hyperpop','chaos'];
+      let motionStyle = 'orbit';
+      let motionPower = '2';
+      try {
+        const storedStyle = localStorage.getItem('nu_tab_motion_style');
+        if (motionStyles.includes(storedStyle)) motionStyle = storedStyle;
+        motionPower = localStorage.getItem('nu_tab_motion_intensity') || '2';
+      } catch (_) {}
+      motionStyleSelect.value = motionStyle;
+      motionIntensity.value = motionPower;
+      document.body.dataset.motionStyle = motionStyle;
+      document.body.dataset.motionIntensity = motionPower;
+      motionStyleSelect.addEventListener('change', () => {
+        motionStyle = motionStyles.includes(motionStyleSelect.value) ? motionStyleSelect.value : 'orbit';
+        document.body.dataset.motionStyle = motionStyle;
+        try { localStorage.setItem('nu_tab_motion_style',motionStyle); } catch (_) {}
+      });
+      motionIntensity.addEventListener('input', () => {
+        motionPower = motionIntensity.value;
+        document.body.dataset.motionIntensity = motionPower;
+        document.documentElement.style.setProperty('--motion-depth', motionPower === '1' ? '.65' : motionPower === '3' ? '1.45' : '1');
+        document.documentElement.style.setProperty('--motion-scale', motionPower === '1' ? '1.025' : motionPower === '3' ? '1.13' : '1.07');
+        try { localStorage.setItem('nu_tab_motion_intensity',motionPower); } catch (_) {}
+      });
+      document.documentElement.style.setProperty('--motion-depth', motionPower === '1' ? '.65' : motionPower === '3' ? '1.45' : '1');
+      document.documentElement.style.setProperty('--motion-scale', motionPower === '1' ? '1.025' : motionPower === '3' ? '1.13' : '1.07');
 
       function playDashboardEntrance() {
         if (!motionFxEnabled || !Element.prototype.animate) return;
