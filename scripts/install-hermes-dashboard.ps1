@@ -1,5 +1,6 @@
 #requires -Version 5.1
 $ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 Write-Host ''
 Write-Host 'Nu-Tab / Hermes Dashboard launcher setup' -ForegroundColor Cyan
 
@@ -12,7 +13,7 @@ if (-not $hermesCommand) {
     Read-Host 'Press Enter to close'
     exit 1
 }
-$hermesPath = if ($hermesCommand.Source) { $hermesCommand.Source } else { $hermesCommand.Path }
+$hermesPath = if ($hermesCommand.Path) { $hermesCommand.Path } else { $hermesCommand.Source }
 if (-not $hermesPath -or -not (Test-Path -LiteralPath $hermesPath)) { throw "Could not resolve Hermes executable: $hermesPath" }
 
 $installDir = Join-Path $env:LOCALAPPDATA 'NuTab\HermesDashboard'
