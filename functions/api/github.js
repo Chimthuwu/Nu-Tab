@@ -20,7 +20,9 @@ function readCookies(request) {
   (request.headers.get('Cookie') || '').split(';').forEach(part => {
     const index = part.indexOf('=');
     if (index < 1) return;
-    result[part.slice(0, index).trim()] = decodeURIComponent(part.slice(index + 1).trim());
+    const key = part.slice(0, index).trim();
+    const value = part.slice(index + 1).trim();
+    try { result[key] = decodeURIComponent(value); } catch (_) { result[key] = value; }
   });
   return result;
 }
@@ -291,6 +293,7 @@ export async function onRequest(context) {
   if (request.method === 'POST' && action === 'create') {
     let input;
     try { input = await request.json(); } catch (_) { return jsonResponse({ error: 'A valid JSON request is required.' }, 400); }
+    if (!input || typeof input !== 'object' || Array.isArray(input)) return jsonResponse({ error: 'A repository configuration object is required.' }, 400);
     const name = String(input.name || '').trim();
     if (!repositoryNameIsValid(name)) {
       return jsonResponse({ error: 'Use 1–100 letters, numbers, dots, hyphens or underscores for the repository name.' }, 400);
