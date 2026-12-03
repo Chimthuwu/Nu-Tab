@@ -5178,13 +5178,12 @@
           });
         }, { passive: true });
       }
-      // Dashboard motion is an explicit preference. Respect the OS setting by
-      // default, but let the user deliberately opt into the full visual mode.
+      // Motion FX is on by default because this dashboard is intentionally
+      // expressive; users can switch it off and the preference is remembered.
       const motionFxToggle = document.getElementById('motionFxToggle');
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       let savedMotionFx = null;
       try { savedMotionFx = localStorage.getItem('nu_tab_motion_fx'); } catch (_) {}
-      let motionFxEnabled = savedMotionFx === 'on' || (savedMotionFx !== 'off' && !reducedMotionQuery.matches);
+      let motionFxEnabled = savedMotionFx !== 'off';
       motionFxToggle.checked = motionFxEnabled;
       document.body.classList.toggle('motion-fx-enabled', motionFxEnabled);
 
