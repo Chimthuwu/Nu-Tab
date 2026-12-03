@@ -3035,6 +3035,11 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
 
 
     /* CRAZY 3D MOTION LAB — intentionally bold, selectable hover choreography. */
+    body.motion-fx-enabled[data-motion-style] .tile:hover { scale:var(--motion-scale,1); }
+    body.motion-fx-enabled[data-motion-style] .weather:hover,
+    body.motion-fx-enabled[data-motion-style] .world-clock:hover,
+    body.motion-fx-enabled[data-motion-style] .search-form:hover { scale:var(--motion-scale,1); }
+
     @media (hover:hover) and (pointer:fine) {
       body.motion-fx-enabled[data-motion-style="orbit"] .tile:hover {
         transform:perspective(760px) translateY(-18px) rotateX(13deg) rotateY(-13deg) scale(1.09)!important;
@@ -5711,6 +5716,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         motionPower = motionIntensity.value;
         document.body.dataset.motionIntensity = motionPower;
         document.documentElement.style.setProperty('--motion-depth', motionPower === '1' ? '.65' : motionPower === '3' ? '1.45' : '1');
+        document.documentElement.style.setProperty('--motion-scale', motionPower === '1' ? '1.025' : motionPower === '3' ? '1.13' : '1.07');
         try { localStorage.setItem('nu_tab_motion_intensity',motionPower); } catch (_) {}
       });
       document.documentElement.style.setProperty('--motion-depth', motionPower === '1' ? '.65' : motionPower === '3' ? '1.45' : '1');
