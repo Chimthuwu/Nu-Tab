@@ -1,6 +1,6 @@
 @echo off
 setlocal
- title Nu-Tab Hermes Dashboard setup
+title Nu-Tab Hermes Dashboard setup
 set "INSTALLER=%TEMP%\NuTab-Hermes-Installer-%RANDOM%.ps1"
 echo.
 echo  Nu-Tab / Hermes Dashboard launcher setup
