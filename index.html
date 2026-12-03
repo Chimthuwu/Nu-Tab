@@ -946,11 +946,51 @@
 
     .tile-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.2vmin;
-      height: 100%;
-      align-content: start;
+      height: auto;
+      flex: 1 1 auto;
+      align-content: space-between;
     }
+
+    .category-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2vmin;
+      margin-top: auto;
+      flex: 0 0 auto;
+    }
+
+    .category-action {
+      min-width: 0;
+      min-height: clamp(38px, 5.4vmin, 58px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7vmin;
+      padding: 0.7vmin 0.8vmin;
+      border: 1px solid var(--card-border);
+      border-radius: 1.2vmin;
+      background: linear-gradient(135deg, rgba(24, 38, 54, .88), rgba(26, 23, 43, .88));
+      color: var(--text-primary);
+      font: 650 clamp(.65rem, 1.25vmin, .82rem)/1.2 'Inter', sans-serif;
+      cursor: pointer;
+      transition: transform var(--transition-smooth), border-color .2s, box-shadow .25s, background .25s;
+    }
+
+    .category-action:hover {
+      transform: translateY(-2px);
+      border-color: var(--theme-hover-border);
+      background: linear-gradient(135deg, rgba(30, 65, 70, .92), rgba(43, 35, 70, .92));
+      box-shadow: 0 0 18px var(--theme-hover-glow), inset 0 1px rgba(255,255,255,.08);
+    }
+
+    .category-action:active { transform: translateY(0) scale(.985); }
+    .category-action-primary {
+      border-color: color-mix(in srgb, var(--accent-soft) 38%, var(--card-border));
+      background: linear-gradient(120deg, color-mix(in srgb, var(--accent-soft) 17%, rgba(20,30,44,.92)), rgba(27,24,46,.92));
+    }
+    .category-action-icon { color: var(--accent-soft); font-size: 1.1em; line-height: 1; }
 
     /* ----- MAIL SHRUNK STRIP ----- */
     .mail-group {
@@ -2757,16 +2797,24 @@
                 <span>Add website</span>
               </div>
             </div>
+            <div class="custom-site-slot" data-custom-site-slot="custom-3">
+              <div class="tile">
+                <button class="icon custom-site-plus" type="button" data-add-custom-site="custom-3" aria-label="Add a website to this tile">+</button>
+                <span>Add website</span>
+              </div>
+            </div>
+            <div class="custom-site-slot" data-custom-site-slot="custom-4">
+              <div class="tile">
+                <button class="icon custom-site-plus" type="button" data-add-custom-site="custom-4" aria-label="Add a website to this tile">+</button>
+                <span>Add website</span>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="category-group dev-group">
           <div class="category-title"><span>Dev &amp; API</span><button class="repo-manager-open" type="button" id="repoManagerOpen" aria-label="Open GitHub repository manager"><span class="repo-plus">＋</span> REPOS</button></div>
           <div class="tile-grid">
-            <button class="tile repo-quick-tile" type="button" id="repoQuickOpen" aria-label="Open your GitHub repositories">
-              <div class="icon"><svg><use href="#icon-github"></use></svg></div>
-              <span>My Repos</span>
-            </button>
             <a class="tile" id="link-github" href="https://github.com/" target="_blank" rel="noopener">
               <div class="icon"><svg><use href="#icon-github"></use></svg></div>
               <span id="text-github">GitHub</span>
@@ -2806,10 +2854,18 @@
               <span id="text-htmlviewer">HTML Viewer</span>
             </a>
           </div>
+          <div class="category-actions" aria-label="GitHub actions">
+            <button class="category-action" type="button" id="repoQuickOpen">
+              <span class="category-action-icon">⌂</span><span>My Repos</span>
+            </button>
+            <button class="category-action category-action-primary" type="button" id="repoCreateQuickOpen">
+              <span class="category-action-icon">＋</span><span>New Repo</span>
+            </button>
+          </div>
         </div>
 
         <div class="category-group ai-group">
-          <div class="category-title">AI <button class="ai-hub-launch" type="button" id="aiHubOpen">✦ AI HUB</button></div>
+          <div class="category-title">AI</div>
           <div class="tile-grid">
             <a class="tile" id="link-chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener">
               <div class="icon"><svg><use href="#icon-chatgpt"></use></svg></div>
@@ -2847,6 +2903,14 @@
               </div>
               <span id="text-aistudio">AI Studio</span>
             </a>
+          </div>
+          <div class="category-actions" aria-label="AI chat actions">
+            <button class="category-action" type="button" id="aiHubOpenAction">
+              <span class="category-action-icon">✦</span><span>AI Hub</span>
+            </button>
+            <button class="category-action category-action-primary" type="button" id="aiHubNewAction">
+              <span class="category-action-icon">＋</span><span>New Chat</span>
+            </button>
           </div>
         </div>
 
@@ -5475,6 +5539,10 @@
     };
     $('repoManagerOpen').addEventListener('click', async () => openRepoManager());
     $('repoQuickOpen').addEventListener('click', async () => openRepoManager(true));
+    $('repoCreateQuickOpen').addEventListener('click', async () => {
+      await openRepoManager();
+      if (!$('repoWorkspace').hidden) showCreatePane(true);
+    });
     document.addEventListener('keydown',event=>{
       if((event.ctrlKey||event.metaKey)&&event.shiftKey&&event.key.toLowerCase()==='g'){
         event.preventDefault(); openRepoManager(true);
@@ -5728,7 +5796,18 @@
         updateProviderState();
       }
     }
-    $('aiHubOpen').addEventListener('click',()=>{dialog.showModal(); if(!currentId && chats.length) currentId=chats[0].id; if(!currentId) newChat(); renderAll();});
+    function openAiHub(startNew=false) {
+      dialog.showModal();
+      if (startNew) newChat();
+      else {
+        if(!currentId && chats.length) currentId=chats[0].id;
+        if(!currentId) newChat();
+        renderAll();
+      }
+    }
+    $('aiHubOpen').addEventListener('click',()=>openAiHub());
+    $('aiHubOpenAction').addEventListener('click',()=>openAiHub());
+    $('aiHubNewAction').addEventListener('click',()=>openAiHub(true));
     $('aiHubClose').addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
     $('aiHubNew').addEventListener('click',newChat);
