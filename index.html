@@ -2552,7 +2552,74 @@
     .repo-manager-open{padding:6px 10px;font-size:.62rem}
     @media(max-width:700px){.ai-hub-file-chip{max-width:160px}.ai-hub-attach-row{padding-bottom:6px}}
 
-  </style>
+  
+    /* ----- NU-TAB MOTION PLAYGROUND ----- */
+    .world-clocks { gap:clamp(6px,.85vmin,11px); max-width:min(1080px,96vw); }
+    .world-clock { padding:clamp(6px,.8vmin,9px) clamp(10px,1.2vmin,15px); gap:clamp(8px,1vmin,12px); }
+    .wc-zone { font-size:clamp(.62rem,1.25vmin,.84rem); letter-spacing:.105em; }
+    .wc-time { font-size:clamp(.94rem,2vmin,1.28rem); font-weight:700; letter-spacing:-.025em; }
+    @media(max-width:560px) {
+      .world-clocks { gap:6px; max-width:100%; padding:0 8px; }
+      .world-clock { padding:6px 9px; gap:7px; }
+      .wc-zone { font-size:clamp(.56rem,1.7vmin,.7rem); }
+      .wc-time { font-size:clamp(.84rem,2.25vmin,1.02rem); }
+    }
+    .footer { display:none!important; }
+
+    /* Entry choreography: random variations on every new tab load. */
+    .nu-panel-enter { animation:nuPanelArrival 720ms cubic-bezier(.16,.84,.24,1) var(--nu-entry-delay,0ms) both; }
+    .nu-tile-enter { animation-duration:780ms; animation-timing-function:cubic-bezier(.16,.84,.24,1); animation-delay:var(--nu-entry-delay,0ms); animation-fill-mode:both; backface-visibility:hidden; transform-style:preserve-3d; }
+    .nu-tile-enter[data-entry-fx="flip"] { animation-name:nuTileFlipIn; }
+    .nu-tile-enter[data-entry-fx="unfold"] { animation-name:nuTileUnfoldIn; }
+    .nu-tile-enter[data-entry-fx="orbit"] { animation-name:nuTileOrbitIn; }
+    .nu-tile-enter[data-entry-fx="rise"] { animation-name:nuTileRiseIn; }
+    @keyframes nuPanelArrival { from { opacity:0; transform:translateY(14px) scale(.975); filter:blur(8px); } to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); } }
+    @keyframes nuTileFlipIn { 0% { opacity:0; transform:perspective(900px) rotateX(-72deg) translateY(24px) scale(.94); filter:blur(5px); } 72% { opacity:1; transform:perspective(900px) rotateX(7deg) translateY(-2px) scale(1.01); filter:blur(0); } 100% { opacity:1; transform:translateZ(0); } }
+    @keyframes nuTileUnfoldIn { 0% { opacity:0; transform:perspective(900px) rotateY(-78deg) scaleX(.55); filter:blur(5px); } 70% { opacity:1; transform:perspective(900px) rotateY(7deg) scaleX(1.02); filter:blur(0); } 100% { opacity:1; transform:translateZ(0); } }
+    @keyframes nuTileOrbitIn { 0% { opacity:0; transform:perspective(900px) rotateZ(18deg) rotateY(42deg) scale(.62) translateY(14px); filter:blur(6px); } 72% { opacity:1; transform:perspective(900px) rotateZ(-3deg) rotateY(-5deg) scale(1.025); filter:blur(0); } 100% { opacity:1; transform:translateZ(0); } }
+    @keyframes nuTileRiseIn { 0% { opacity:0; transform:translateY(38px) scale(.88); filter:blur(7px); } 72% { opacity:1; transform:translateY(-3px) scale(1.015); filter:blur(0); } 100% { opacity:1; transform:translateY(0) scale(1); } }
+
+    /* Cursor-following spotlights, 3D tilt and a moving spectral sheen. */
+    .tile { transform-style:preserve-3d; will-change:transform; }
+    .tile::before {
+      background:
+        radial-gradient(250px circle at var(--tile-light-x,50%) var(--tile-light-y,50%),color-mix(in srgb,var(--accent-soft) 30%,transparent),transparent 68%),
+        radial-gradient(ellipse at 50% 0%,var(--tile-highlight-glow,rgba(157,255,35,.16)),transparent 70%),
+        linear-gradient(135deg,rgba(255,255,255,.06),transparent 48%);
+      mix-blend-mode:screen;
+    }
+    .tile::after {
+      inset:-120% -42%; top:auto; left:auto; right:auto; height:auto;
+      opacity:0; transform:translateX(-62%) rotate(16deg);
+      background:linear-gradient(112deg,transparent 43%,rgba(255,255,255,.025) 47%,rgba(147,255,238,.18) 49%,rgba(184,145,255,.18) 51%,rgba(255,255,255,.04) 54%,transparent 59%);
+      transition:transform 850ms cubic-bezier(.2,.8,.2,1),opacity 220ms ease;
+    }
+    @media(hover:hover) and (pointer:fine) {
+      .tile:hover {
+        transform:translateY(-4px) perspective(900px) rotateX(var(--tile-tilt-y,0deg)) rotateY(var(--tile-tilt-x,0deg)) scale(1.025);
+        animation:nuTileGlow 1.65s ease-in-out infinite alternate;
+      }
+      .tile:hover::before { opacity:1; }
+      .tile:hover::after { opacity:1; transform:translateX(62%) rotate(16deg); }
+      .tile:hover .icon { animation:nuIconFloat 950ms ease-in-out infinite alternate; }
+      .world-clock:hover { transform:translateY(-2px) scale(1.045); box-shadow:0 10px 26px -10px rgba(0,0,0,.75),0 0 20px var(--theme-hover-glow); }
+      .world-clock { transition:transform 260ms cubic-bezier(.2,.9,.3,1),border-color .2s,box-shadow .25s; }
+    }
+    @keyframes nuTileGlow {
+      from { box-shadow:0 18px 32px -18px rgba(0,0,0,.95),0 0 12px var(--tile-highlight-glow,var(--theme-hover-glow)),0 0 0 1px color-mix(in srgb,var(--tile-highlight) 24%,transparent) inset; filter:saturate(1.05); }
+      to { box-shadow:0 22px 40px -16px rgba(0,0,0,.96),0 0 28px var(--tile-highlight-glow,var(--theme-hover-glow)),0 0 0 1px color-mix(in srgb,var(--tile-highlight) 46%,transparent) inset; filter:saturate(1.32); }
+    }
+    @keyframes nuIconFloat { from { transform:translateY(-1px) rotate(-4deg) scale(1.08); } to { transform:translateY(-4px) rotate(4deg) scale(1.14); } }
+    .world-clock:hover .wc-time { text-shadow:0 0 16px var(--theme-hover-glow); }
+    .repo-button,.ai-hub-key-toggle,.ai-hub-attach,.ai-hub-send,.ai-hub-new,.repo-manager-close,.ai-hub-close { transition:transform .22s ease,border-color .22s ease,box-shadow .25s ease,background .22s ease; }
+    .repo-button:hover,.ai-hub-key-toggle:hover,.ai-hub-attach:hover,.ai-hub-send:hover,.ai-hub-new:hover { box-shadow:0 0 20px var(--theme-hover-glow,rgba(82,218,190,.17)); }
+    @media(prefers-reduced-motion:reduce) {
+      .nu-panel-enter,.nu-tile-enter { animation:none!important; }
+      .tile,.tile::before,.tile::after,.tile .icon,.world-clock { animation:none!important; transition:none!important; }
+      .tile:hover,.world-clock:hover { transform:none!important; }
+    }
+
+</style>
 </head>
 <body>
   <div id="ambient-wallpaper" aria-hidden="true">
@@ -2889,7 +2956,7 @@
         </div>
 
         <div class="category-group dev-group">
-          <div class="category-title"><span>Dev &amp; API</span><button class="repo-manager-open" type="button" id="repoManagerOpen" aria-label="Open GitHub repository manager"><span class="repo-plus">＋</span> REPOS</button></div>
+          <div class="category-title">Dev &amp; API</div>
           <div class="tile-grid">
             <a class="tile" id="link-github" href="https://github.com/" target="_blank" rel="noopener">
               <div class="icon"><svg><use href="#icon-github"></use></svg></div>
@@ -3017,7 +3084,6 @@
       </div>
     </section>
 
-    <div class="footer">YOUR SPACE · YOUR INTERNET</div>
     <dialog class="custom-site-dialog" id="customSiteDialog" aria-labelledby="customSiteDialogTitle">
       <div id="customSitePicker">
         <h2 id="customSiteDialogTitle">Add a website</h2>
@@ -5042,6 +5108,24 @@
           });
         }, { passive: true });
       }
+      // Give each new tab load a fresh mix of entrance choreography.
+      // Reduced-motion users skip these automatically.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const entryStyles = ['flip', 'unfold', 'orbit', 'rise'];
+        const panels = Array.from(document.querySelectorAll('.dashboard-row .category-group'));
+        panels.forEach((panel, panelIndex) => {
+          panel.classList.add('nu-panel-enter');
+          panel.style.setProperty('--nu-entry-delay', `${panelIndex * 90}ms`);
+          panel.addEventListener('animationend', () => panel.classList.remove('nu-panel-enter'), { once: true });
+          Array.from(panel.querySelectorAll('.tile')).forEach((tile, tileIndex) => {
+            tile.dataset.entryFx = entryStyles[Math.floor(Math.random() * entryStyles.length)];
+            tile.classList.add('nu-tile-enter');
+            tile.style.setProperty('--nu-entry-delay', `${150 + panelIndex * 90 + tileIndex * 34}ms`);
+            tile.addEventListener('animationend', () => tile.classList.remove('nu-tile-enter'), { once: true });
+          });
+        });
+      }
+
       const dashboardTiles = document.querySelector('.dashboard-container');
       if (dashboardTiles && canUsePointerMotion) {
         dashboardTiles.addEventListener('pointermove', (event) => {
@@ -5052,12 +5136,18 @@
           const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
           tile.style.setProperty('--tile-light-x', `${x.toFixed(1)}%`);
           tile.style.setProperty('--tile-light-y', `${y.toFixed(1)}%`);
+          const tiltX = ((x - 50) / 50) * 3.4;
+          const tiltY = ((50 - y) / 50) * 3.4;
+          tile.style.setProperty('--tile-tilt-x', `${tiltX.toFixed(2)}deg`);
+          tile.style.setProperty('--tile-tilt-y', `${tiltY.toFixed(2)}deg`);
         }, { passive: true });
         dashboardTiles.addEventListener('pointerout', (event) => {
           const tile = event.target.closest('.tile');
           if (tile && !tile.contains(event.relatedTarget)) {
             tile.style.removeProperty('--tile-light-x');
             tile.style.removeProperty('--tile-light-y');
+            tile.style.removeProperty('--tile-tilt-x');
+            tile.style.removeProperty('--tile-tilt-y');
           }
         });
       }
@@ -5620,7 +5710,6 @@
       await loadStatus();
       if(focusSearch && !$('repoWorkspace').hidden) setTimeout(()=>$('repoSearchInput').focus(),80);
     };
-    $('repoManagerOpen').addEventListener('click', async () => openRepoManager());
     $('repoQuickOpen').addEventListener('click', async () => openRepoManager(true));
 
     // Suggest repositories directly from the dashboard search field without
