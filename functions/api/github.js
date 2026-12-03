@@ -82,7 +82,7 @@ async function unsealSession(value, secret) {
 }
 
 async function sessionCookie(session, env) {
-  const value = await sealSession(session, env.GITHUB_SESSION_SECRET);
+  const value = await sealSession(session, String(env.GITHUB_SESSION_SECRET || '').trim());
   const now = Date.now();
   const expiry = session.refresh_expires_at || session.expires_at || (now + 30 * 24 * 60 * 60 * 1000);
   const maxAge = Math.max(60, Math.min(15552000, Math.floor((expiry - now) / 1000)));
@@ -90,19 +90,21 @@ async function sessionCookie(session, env) {
 }
 
 async function getSession(request, env) {
+  const githubClientId = String(env.GITHUB_CLIENT_ID || '').trim();
+  const githubClientSecret = String(env.GITHUB_CLIENT_SECRET || '').trim();
   const cookie = readCookies(request)[SESSION_COOKIE];
   if (!cookie) return { session: null };
-  let session = await unsealSession(cookie, env.GITHUB_SESSION_SECRET);
+  let session = await unsealSession(cookie, githubSessionSecret);
   if (!session) return { session: null, clear: true };
 
   if (session.expires_at && session.expires_at <= Date.now() + 90000) {
-    if (!session.refresh_token || !env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+    if (!session.refresh_token || !githubClientId || !githubClientSecret) {
       return { session: null, clear: true };
     }
     try {
       const body = new URLSearchParams({
-        client_id: env.GITHUB_CLIENT_ID,
-        client_secret: env.GITHUB_CLIENT_SECRET,
+        client_id: githubClientId,
+        client_secret: githubClientSecret,
         grant_type: 'refresh_token',
         refresh_token: session.refresh_token
       });
@@ -186,16 +188,20 @@ const ALLOWED_LICENSE = new Set(['mit', 'apache-2.0', 'gpl-3.0', 'mpl-2.0', 'unl
 
 export async function onRequest(context) {
   const { request, env } = context;
+  // Cloudflare dashboard copy/paste can leave surrounding whitespace in secrets.
+  const githubClientId = String(env.GITHUB_CLIENT_ID || '').trim();
+  const githubClientSecret = String(env.GITHUB_CLIENT_SECRET || '').trim();
+  const githubSessionSecret = String(env.GITHUB_SESSION_SECRET || '').trim();
   const url = new URL(request.url);
   const action = url.searchParams.get('action') || '';
 
   if (request.method === 'GET' && action === 'connect') {
-    if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET || !env.GITHUB_SESSION_SECRET) {
+    if (!githubClientId || !githubClientSecret || !githubSessionSecret) {
       return jsonResponse({ error: 'GitHub integration is not configured yet. Follow the GitHub setup steps in the Nu-Tab README.' }, 503);
     }
     const state = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
     const authorize = new URL('https://github.com/login/oauth/authorize');
-    authorize.searchParams.set('client_id', env.GITHUB_CLIENT_ID);
+    authorize.searchParams.set('client_id', githubClientId);
     authorize.searchParams.set('redirect_uri', callbackUrl(request, env));
     authorize.searchParams.set('scope', 'repo read:user offline_access');
     authorize.searchParams.set('state', state);
@@ -213,7 +219,7 @@ export async function onRequest(context) {
   }
 
   if (request.method === 'GET' && action === 'status') {
-    if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET || !env.GITHUB_SESSION_SECRET) {
+    if (!githubClientId || !githubClientSecret || !githubSessionSecret) {
       return jsonResponse({ connected: false, setup_required: true });
     }
     const auth = await getSession(request, env);

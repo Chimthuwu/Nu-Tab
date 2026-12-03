@@ -68,6 +68,10 @@ function tokenSession(token) {
 
 export async function onRequestGet(context) {
   const { request, env } = context;
+  // Normalize values copied into Cloudflare secrets to avoid invalid OAuth credentials.
+  const githubClientId = String(env.GITHUB_CLIENT_ID || '').trim();
+  const githubClientSecret = String(env.GITHUB_CLIENT_SECRET || '').trim();
+  const githubSessionSecret = String(env.GITHUB_SESSION_SECRET || '').trim();
   const url = new URL(request.url);
   const cookies = readCookies(request);
   const query = url.searchParams;
@@ -81,15 +85,15 @@ export async function onRequestGet(context) {
   if (!query.get('code') || !constantTimeEqual(state, savedState)) {
     return redirectResponse(request, '/?github_error=state#repositories', [clearState]);
   }
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET || !env.GITHUB_SESSION_SECRET) {
+  if (!githubClientId || !githubClientSecret || !githubSessionSecret) {
     return redirectResponse(request, '/?github_error=setup#repositories', [clearState]);
   }
 
   try {
     const redirectUri = env.GITHUB_CALLBACK_URL || new URL('/api/github/callback', request.url).toString();
     const body = new URLSearchParams({
-      client_id: env.GITHUB_CLIENT_ID,
-      client_secret: env.GITHUB_CLIENT_SECRET,
+      client_id: githubClientId,
+      client_secret: githubClientSecret,
       code: query.get('code'),
       redirect_uri: redirectUri
     });
@@ -117,7 +121,7 @@ export async function onRequestGet(context) {
     }
 
     const session = tokenSession(token);
-    const sealed = await sealSession(session, env.GITHUB_SESSION_SECRET);
+    const sealed = await sealSession(session, githubSessionSecret);
     const now = Date.now();
     const expiry = session.refresh_expires_at || session.expires_at || (now + 30 * 24 * 60 * 60 * 1000);
     const maxAge = Math.max(60, Math.min(15552000, Math.floor((expiry - now) / 1000)));
