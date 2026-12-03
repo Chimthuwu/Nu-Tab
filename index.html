@@ -2621,6 +2621,70 @@
       .tile:hover,.world-clock:hover { transform:none!important; }
     }
 
+
+    /* HIGH-ENERGY DASHBOARD FX — motion is user-toggleable in Theme controls. */
+    body.motion-fx-enabled .tile { transform-style:preserve-3d; }
+    @media(hover:hover) and (pointer:fine) {
+      body.motion-fx-enabled .tile:hover {
+        transform:translateY(-5px) perspective(850px) rotateX(var(--tile-tilt-y,0deg)) rotateY(var(--tile-tilt-x,0deg)) scale(1.035);
+        animation:nuTileGlow 1.25s ease-in-out infinite alternate;
+        filter:saturate(1.22);
+      }
+      body.motion-fx-enabled .tile:hover .icon { animation:nuIconFloat 700ms ease-in-out infinite alternate; }
+    }
+    body.motion-fx-enabled .tile::after {
+      top:-42%;left:-82%;right:auto;bottom:auto;width:64%;height:184%;
+      opacity:0;transform:translateX(-190%) rotate(16deg);
+      background:linear-gradient(108deg,transparent 23%,rgba(255,255,255,.04) 40%,rgba(147,255,238,.28) 48%,rgba(184,145,255,.32) 53%,rgba(255,255,255,.05) 61%,transparent 76%);
+      transition:none;
+    }
+    body.motion-fx-enabled .tile.hyperdrive {
+      border-color:hsl(var(--hyper-hue,190) 100% 76% / .95)!important;
+      box-shadow:
+        0 0 0 1px hsl(var(--hyper-hue,190) 100% 76% / .7) inset,
+        0 0 22px hsl(var(--hyper-hue,190) 100% 65% / calc(var(--hyper-intensity,.8) * .75)),
+        0 0 48px hsl(var(--hyper-hue-alt,330) 100% 65% / calc(var(--hyper-intensity,.8) * .42)),
+        0 18px 34px -16px rgba(0,0,0,.95)!important;
+      filter:saturate(1.65) brightness(1.08);
+      z-index:8;
+    }
+    body.motion-fx-enabled .tile.hyperdrive::before {
+      opacity:1;
+      background:
+        radial-gradient(260px circle at var(--tile-light-x,50%) var(--tile-light-y,50%),hsl(var(--hyper-hue,190) 100% 68% / .42),transparent 67%),
+        radial-gradient(ellipse at 50% 0%,hsl(var(--hyper-hue-alt,330) 100% 65% / .24),transparent 72%),
+        linear-gradient(135deg,rgba(255,255,255,.09),transparent 52%);
+    }
+    body.motion-fx-enabled .tile.hyperdrive::after {
+      opacity:1;
+      animation:nuHyperTrail 620ms cubic-bezier(.14,.78,.2,1) both;
+    }
+    body.motion-fx-enabled .tile.hyperdrive .icon {
+      filter:drop-shadow(0 0 11px hsl(var(--hyper-hue,190) 100% 70% / .85));
+      transform:translateY(-3px) scale(1.13);
+    }
+    @keyframes nuHyperTrail {
+      0% { opacity:0;transform:translateX(-190%) rotate(16deg); }
+      16% { opacity:1; }
+      75% { opacity:.92; }
+      100% { opacity:0;transform:translateX(265%) rotate(16deg); }
+    }
+    @keyframes nuHyperPulse {
+      0% { filter:saturate(1) brightness(1); }
+      45% { filter:saturate(1.9) brightness(1.2); }
+      100% { filter:saturate(1.1) brightness(1); }
+    }
+    .motion-fx-toggle { margin-top:2px; }
+    .motion-fx-toggle b { color:#a6f1e1; }
+    @media(prefers-reduced-motion:reduce) {
+      body.motion-fx-enabled .tile:hover {
+        transform:translateY(-3px) scale(1.015)!important;
+        animation:none!important;
+      }
+      body.motion-fx-enabled .tile.hyperdrive::after { animation:nuHyperTrail 620ms ease-out both!important; }
+      body.motion-fx-enabled .tile:hover .icon { animation:none!important; }
+    }
+
 </style>
 </head>
 <body>
@@ -2701,6 +2765,11 @@
         <input type="checkbox" id="weatherAmbienceToggle" checked>
         <i class="toggle-track"></i>
         <span><b>Atmosphere animation</b><small>Toggle background motion and particles</small></span>
+      </label>
+      <label class="weather-ambience-toggle motion-fx-toggle">
+        <input type="checkbox" id="motionFxToggle">
+        <i class="toggle-track"></i>
+        <span><b>Dashboard Motion FX</b><small>3D entrances, cursor lights and hyperspeed trails</small></span>
       </label>
       <div class="theme-divider"></div>
       <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
@@ -5093,8 +5162,7 @@
         const button = event.target.closest('.wallpaper-preset');
         if (button) applyWallpaper(button.dataset.wallpaper);
       });
-      const canUsePointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canUsePointerMotion = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
       if (canUsePointerMotion) {
         let parallaxFrame = 0;
         let pointerX = 0.5;
@@ -5110,27 +5178,83 @@
           });
         }, { passive: true });
       }
-      // Give each new tab load a fresh mix of entrance choreography.
-      // Reduced-motion users skip these automatically.
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const entryStyles = ['flip', 'unfold', 'orbit', 'rise'];
+      // Motion FX is on by default because this dashboard is intentionally
+      // expressive; users can switch it off and the preference is remembered.
+      const motionFxToggle = document.getElementById('motionFxToggle');
+      let savedMotionFx = null;
+      try { savedMotionFx = localStorage.getItem('nu_tab_motion_fx'); } catch (_) {}
+      let motionFxEnabled = savedMotionFx !== 'off';
+      motionFxToggle.checked = motionFxEnabled;
+      document.body.classList.toggle('motion-fx-enabled', motionFxEnabled);
+
+      function playDashboardEntrance() {
+        if (!motionFxEnabled || !Element.prototype.animate) return;
         const panels = Array.from(document.querySelectorAll('.dashboard-row .category-group'));
-        panels.forEach((panel, panelIndex) => {
-          panel.classList.add('nu-panel-enter');
-          panel.style.setProperty('--nu-entry-delay', `${panelIndex * 90}ms`);
-          panel.addEventListener('animationend', () => panel.classList.remove('nu-panel-enter'), { once: true });
-          Array.from(panel.querySelectorAll('.tile')).forEach((tile, tileIndex) => {
-            tile.dataset.entryFx = entryStyles[Math.floor(Math.random() * entryStyles.length)];
-            tile.classList.add('nu-tile-enter');
-            tile.style.setProperty('--nu-entry-delay', `${150 + panelIndex * 90 + tileIndex * 34}ms`);
-            tile.addEventListener('animationend', () => tile.classList.remove('nu-tile-enter'), { once: true });
+        panels.forEach((panel, index) => {
+          const entrance = panel.animate([
+            { opacity: 0, transform: 'translateY(24px) scale(.94)', filter: 'blur(12px)' },
+            { opacity: 1, transform: 'translateY(-3px) scale(1.012)', filter: 'blur(0)' , offset: .78 },
+            { opacity: 1, transform: 'none', filter: 'none' }
+          ], { duration: 1050, delay: index * 100, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+          entrance.addEventListener('finish', () => entrance.cancel(), { once: true });
+        });
+
+        const tileVariants = [
+          [
+            { opacity: 0, transform: 'perspective(1000px) rotateX(-88deg) translateY(48px) scale(.78)', filter: 'blur(9px)' },
+            { opacity: 1, transform: 'perspective(1000px) rotateX(13deg) translateY(-7px) scale(1.055)', filter: 'blur(0)', offset: .72 },
+            { opacity: 1, transform: 'none', filter: 'none' }
+          ],
+          [
+            { opacity: 0, transform: 'perspective(1000px) rotateY(-96deg) scaleX(.18) translateX(-30px)', filter: 'blur(8px)' },
+            { opacity: 1, transform: 'perspective(1000px) rotateY(13deg) scaleX(1.06)', filter: 'blur(0)', offset: .72 },
+            { opacity: 1, transform: 'none', filter: 'none' }
+          ],
+          [
+            { opacity: 0, transform: 'perspective(1000px) rotateZ(32deg) rotateY(58deg) scale(.32) translateY(42px)', filter: 'blur(10px)' },
+            { opacity: 1, transform: 'perspective(1000px) rotateZ(-5deg) rotateY(-8deg) scale(1.07)', filter: 'blur(0)', offset: .72 },
+            { opacity: 1, transform: 'none', filter: 'none' }
+          ],
+          [
+            { opacity: 0, transform: 'translateY(76px) scale(.56)', filter: 'blur(11px)' },
+            { opacity: 1, transform: 'translateY(-8px) scale(1.08)', filter: 'blur(0)', offset: .7 },
+            { opacity: 1, transform: 'none', filter: 'none' }
+          ]
+        ];
+        const tiles = Array.from(document.querySelectorAll('.dashboard-container .tile'));
+        tiles.forEach((tile, index) => {
+          const frames = tileVariants[Math.floor(Math.random() * tileVariants.length)];
+          const entrance = tile.animate(frames, {
+            duration: 1180,
+            delay: 140 + index * 54 + Math.random() * 80,
+            easing: 'cubic-bezier(.16,1,.3,1)',
+            fill: 'both'
           });
+          entrance.addEventListener('finish', () => entrance.cancel(), { once: true });
         });
       }
 
+      motionFxToggle.addEventListener('change', () => {
+        motionFxEnabled = motionFxToggle.checked;
+        document.body.classList.toggle('motion-fx-enabled', motionFxEnabled);
+        try { localStorage.setItem('nu_tab_motion_fx', motionFxEnabled ? 'on' : 'off'); } catch (_) {}
+        if (motionFxEnabled) playDashboardEntrance();
+      });
+
+      playDashboardEntrance();
+
       const dashboardTiles = document.querySelector('.dashboard-container');
       if (dashboardTiles && canUsePointerMotion) {
+        let previousPointer = null;
         dashboardTiles.addEventListener('pointermove', (event) => {
+          if (!motionFxEnabled) return;
+          const now = event.timeStamp || performance.now();
+          const dx = previousPointer ? event.clientX - previousPointer.x : 0;
+          const dy = previousPointer ? event.clientY - previousPointer.y : 0;
+          const elapsed = previousPointer ? Math.max(8, now - previousPointer.time) : 16;
+          const speed = Math.hypot(dx, dy) / elapsed;
+          previousPointer = { x: event.clientX, y: event.clientY, time: now };
+
           const tile = event.target.closest('.tile');
           if (!tile) return;
           const rect = tile.getBoundingClientRect();
@@ -5138,10 +5262,31 @@
           const y = ((event.clientY - rect.top) / Math.max(1, rect.height)) * 100;
           tile.style.setProperty('--tile-light-x', `${x.toFixed(1)}%`);
           tile.style.setProperty('--tile-light-y', `${y.toFixed(1)}%`);
-          const tiltX = ((x - 50) / 50) * 3.4;
-          const tiltY = ((50 - y) / 50) * 3.4;
-          tile.style.setProperty('--tile-tilt-x', `${tiltX.toFixed(2)}deg`);
-          tile.style.setProperty('--tile-tilt-y', `${tiltY.toFixed(2)}deg`);
+          tile.style.setProperty('--tile-tilt-x', `${(((x - 50) / 50) * 5.5).toFixed(2)}deg`);
+          tile.style.setProperty('--tile-tilt-y', `${(((50 - y) / 50) * 5.5).toFixed(2)}deg`);
+
+          // Fast cursor passes kick a contrasting spectral streak across each tile.
+          if (speed > 0.42) {
+            const stamp = Number(tile.dataset.hyperStamp || 0);
+            if (now - stamp > 105) {
+              tile.dataset.hyperStamp = String(now);
+              const direction = Math.atan2(dy, dx) * 180 / Math.PI;
+              const hue = (205 + direction + Math.min(115, speed * 48) + 720) % 360;
+              const intensity = Math.min(1, Math.max(.5, speed / 1.65));
+              tile.style.setProperty('--hyper-hue', hue.toFixed(1));
+              tile.style.setProperty('--hyper-hue-alt', ((hue + 138) % 360).toFixed(1));
+              tile.style.setProperty('--hyper-intensity', intensity.toFixed(2));
+              tile.classList.remove('hyperdrive');
+              void tile.offsetWidth;
+              tile.classList.add('hyperdrive');
+              if (!tile.dataset.hyperBound) {
+                tile.dataset.hyperBound = '1';
+                tile.addEventListener('animationend', (animationEvent) => {
+                  if (animationEvent.animationName === 'nuHyperTrail') tile.classList.remove('hyperdrive');
+                });
+              }
+            }
+          }
         }, { passive: true });
         dashboardTiles.addEventListener('pointerout', (event) => {
           const tile = event.target.closest('.tile');
@@ -5151,6 +5296,7 @@
             tile.style.removeProperty('--tile-tilt-x');
             tile.style.removeProperty('--tile-tilt-y');
           }
+          if (!event.relatedTarget?.closest?.('.tile')) previousPointer = null;
         });
       }
       document.getElementById('weatherAmbienceToggle').addEventListener('change', (event) => {
