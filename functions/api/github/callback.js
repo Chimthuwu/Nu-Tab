@@ -7,7 +7,9 @@ function readCookies(request) {
   (request.headers.get('Cookie') || '').split(';').forEach(part => {
     const index = part.indexOf('=');
     if (index < 1) return;
-    result[part.slice(0, index).trim()] = decodeURIComponent(part.slice(index + 1).trim());
+    const key = part.slice(0, index).trim();
+    const value = part.slice(index + 1).trim();
+    try { result[key] = decodeURIComponent(value); } catch (_) { result[key] = value; }
   });
   return result;
 }
