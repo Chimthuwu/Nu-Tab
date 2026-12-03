@@ -1,4 +1,4 @@
-param([switch]$Serve)
+param([string]$LaunchUri, [switch]$Serve)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSCommandPath
