@@ -2418,6 +2418,25 @@
     .ai-hub-account-note{font-size:.58rem;color:#71829a;text-align:center;margin-top:7px}
     @media(max-width:700px){.ai-hub-dialog{width:100vw;height:100dvh;border-radius:0}.ai-hub-body{grid-template-columns:1fr}.ai-hub-sidebar{display:none}.ai-hub-head{padding:13px 15px}.ai-hub-toolbar{padding:9px 11px}.ai-hub-key-grid{grid-template-columns:1fr}.ai-hub-state{width:100%}.ai-hub-messages{padding:16px 12px}}
 
+
+    /* AI Hub: streaming, attachments and generation controls */
+    .ai-hub-attach-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:3px 4px 8px}
+    .ai-hub-attach{border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 9px;background:rgba(255,255,255,.045);color:#b8c6d9;font-size:.62rem;cursor:pointer}
+    .ai-hub-attach:hover{border-color:rgba(91,216,190,.4);color:#d8fff4}
+    .ai-hub-attachment-list{display:flex;gap:6px;flex-wrap:wrap;min-width:0}
+    .ai-hub-file-chip{display:inline-flex;align-items:center;gap:6px;max-width:230px;padding:5px 8px;border:1px solid rgba(91,216,190,.2);border-radius:7px;background:rgba(38,179,164,.08);color:#bceadd;font-size:.58rem}
+    .ai-hub-file-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .ai-hub-file-chip button{border:0;background:transparent;color:#9ab7b2;cursor:pointer;font-size:.8rem}
+    .ai-hub-stop{border:1px solid rgba(255,132,132,.3);border-radius:9px;padding:8px 11px;background:rgba(200,70,70,.12);color:#ffb4b4;font-size:.65rem;font-weight:750;cursor:pointer}
+    .ai-hub-stop[hidden]{display:none}
+    .ai-hub-composer-foot{flex-wrap:wrap}
+    .ai-hub-message-content.streaming:after{content:"";display:inline-block;width:6px;height:13px;margin-left:3px;vertical-align:-2px;background:#83e4cf;animation:aiHubCursor .8s steps(2,end) infinite}
+    @keyframes aiHubCursor{50%{opacity:0}}
+    .repo-quick-tile{appearance:none;width:100%;font:inherit;color:inherit;cursor:pointer}
+    .repo-quick-tile .icon{color:#a9f4e8}
+    .repo-manager-open{padding:6px 10px;font-size:.62rem}
+    @media(max-width:700px){.ai-hub-file-chip{max-width:160px}.ai-hub-attach-row{padding-bottom:6px}}
+
   </style>
 </head>
 <body>
@@ -2744,6 +2763,10 @@
         <div class="category-group dev-group">
           <div class="category-title"><span>Dev &amp; API</span><button class="repo-manager-open" type="button" id="repoManagerOpen" aria-label="Open GitHub repository manager"><span class="repo-plus">＋</span> REPOS</button></div>
           <div class="tile-grid">
+            <button class="tile repo-quick-tile" type="button" id="repoQuickOpen" aria-label="Open your GitHub repositories">
+              <div class="icon"><svg><use href="#icon-github"></use></svg></div>
+              <span>My Repos</span>
+            </button>
             <a class="tile" id="link-github" href="https://github.com/" target="_blank" rel="noopener">
               <div class="icon"><svg><use href="#icon-github"></use></svg></div>
               <span id="text-github">GitHub</span>
@@ -2925,7 +2948,11 @@
               <div class="ai-hub-welcome"><div class="ai-hub-welcome-icon">✦</div><h3>Your AI workspace</h3><p>Chat with OpenAI, Gemini, Claude or models through OpenRouter. Add an API key to chat here, or open your existing signed-in account from the left.</p><div class="ai-hub-suggestions"><button type="button" data-ai-prompt="Help me plan and prioritise my projects.">Plan my projects</button><button type="button" data-ai-prompt="Explain this code and suggest improvements.">Review some code</button><button type="button" data-ai-prompt="Give me three creative ideas for a new browser dashboard feature.">Brainstorm ideas</button></div></div>
             </div>
             <div class="ai-hub-composer-wrap">
-              <form class="ai-hub-composer" id="aiHubForm"><textarea id="aiHubPrompt" rows="2" placeholder="Message your AI… (Enter to send, Shift + Enter for a new line)" aria-label="Message your AI"></textarea><div class="ai-hub-composer-foot"><small id="aiHubComposerHint">Add an API key in ⚙ API keys to start chatting.</small><button class="ai-hub-send" type="submit" id="aiHubSend">Send ↗</button></div></form>
+              <form class="ai-hub-composer" id="aiHubForm">
+                <div class="ai-hub-attach-row"><input id="aiHubFiles" type="file" multiple hidden accept=".txt,.md,.markdown,.json,.csv,.tsv,.html,.htm,.css,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.pyw,.sh,.bat,.ps1,.sql,.xml,.yaml,.yml,.toml,.ini,.log,.diff,.patch,.svg"><button class="ai-hub-attach" type="button" id="aiHubAttach">＋ Attach files</button><div class="ai-hub-attachment-list" id="aiHubAttachmentList"></div><small style="color:#71829a;font-size:.55rem">Text &amp; code files · up to 1 MB each</small></div>
+                <textarea id="aiHubPrompt" rows="2" placeholder="Message your AI… (Enter to send, Shift + Enter for a new line)" aria-label="Message your AI"></textarea>
+                <div class="ai-hub-composer-foot"><small id="aiHubComposerHint">Add an API key in ⚙ API keys to start chatting.</small><div style="display:flex;gap:7px"><button class="ai-hub-stop" type="button" id="aiHubStop" hidden>Stop</button><button class="ai-hub-send" type="submit" id="aiHubSend">Send ↗</button></div></div>
+              </form>
               <div class="ai-hub-account-note">Account shortcuts open the provider's own website in a new tab; Nu-Tab does not read or embed their private login sessions.</div>
             </div>
           </main>
@@ -5441,9 +5468,17 @@
       }
     }
 
-    $('repoManagerOpen').addEventListener('click', async () => {
+    const openRepoManager = async (focusSearch=false) => {
       if (!dialog.open) dialog.showModal();
       await loadStatus();
+      if(focusSearch && !$('repoWorkspace').hidden) setTimeout(()=>$('repoSearchInput').focus(),80);
+    };
+    $('repoManagerOpen').addEventListener('click', async () => openRepoManager());
+    $('repoQuickOpen').addEventListener('click', async () => openRepoManager(true));
+    document.addEventListener('keydown',event=>{
+      if((event.ctrlKey||event.metaKey)&&event.shiftKey&&event.key.toLowerCase()==='g'){
+        event.preventDefault(); openRepoManager(true);
+      }
     });
     $('repoManagerClose').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
@@ -5569,46 +5604,123 @@
       save(); renderAll();
     }
     function apiMessages(messages) { return messages.filter(m => m.role === 'user' || m.role === 'assistant').map(m => ({role:m.role,content:m.content})); }
-    async function requestOpenAI(base, key, model, messages, extraHeaders={}) {
-      const response = await fetch(base + '/chat/completions', {method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key,...extraHeaders},body:JSON.stringify({model,messages:apiMessages(messages),temperature:0.7})});
-      const data=await response.json().catch(()=>({}));
-      if(!response.ok) throw new Error(data.error?.message || data.message || 'Provider returned HTTP '+response.status);
-      return data.choices?.[0]?.message?.content || 'The provider returned an empty response.';
+    let pendingFiles = [];
+    let activeController = null;
+    const MAX_FILE_BYTES = 1024 * 1024;
+    const ALLOWED_FILE = /\.(txt|md|markdown|json|csv|tsv|html?|css|mjs|cjs|js|tsx?|jsx|pyw?|sh|bat|ps1|sql|xml|ya?ml|toml|ini|log|diff|patch|svg)$/i;
+    function renderAttachments() {
+      $('aiHubAttachmentList').innerHTML = pendingFiles.map((file,index) => '<span class="ai-hub-file-chip"><span title="' + esc(file.name) + '">' + esc(file.name) + '</span><button type="button" data-ai-remove-file="' + index + '" aria-label="Remove ' + esc(file.name) + '">×</button></span>').join('');
+      $('aiHubAttachmentList').querySelectorAll('[data-ai-remove-file]').forEach(button => button.addEventListener('click', () => { pendingFiles.splice(Number(button.dataset.aiRemoveFile),1); renderAttachments(); }));
     }
-    async function askProvider(messages) {
+    function readTextFile(file) {
+      return new Promise((resolve,reject) => {
+        const reader=new FileReader();
+        reader.onload=()=>resolve(String(reader.result||''));
+        reader.onerror=()=>reject(new Error('Could not read ' + file.name + '.'));
+        reader.readAsText(file);
+      });
+    }
+    async function collectPrompt() {
+      const prompt=$('aiHubPrompt').value.trim();
+      if(!prompt && !pendingFiles.length) return '';
+      const sections=[];
+      for(const file of pendingFiles) {
+        if(file.size>MAX_FILE_BYTES) throw new Error(file.name+' is larger than the 1 MB per-file limit.');
+        if(!ALLOWED_FILE.test(file.name)) throw new Error(file.name+' is not a supported text or code file.');
+        const content=await readTextFile(file);
+        sections.push('\n\n--- ATTACHED FILE: '+file.name+' ---\n'+content+'\n--- END FILE ---');
+      }
+      return (prompt || 'Please review the attached file(s).') + sections.join('');
+    }
+    function updateStreamingMessage(node,content) {
+      const target=node.querySelector('.ai-hub-message-content');
+      if(target){target.textContent=content;target.classList.add('streaming');}
+      $('aiHubMessages').scrollTop=$('aiHubMessages').scrollHeight;
+    }
+    async function consumeSSE(response,onEvent,signal) {
+      if(!response.ok) {
+        const data=await response.json().catch(()=>({}));
+        throw new Error(data.error?.message || data.message || 'Provider returned HTTP '+response.status);
+      }
+      if(!response.body) throw new Error('This browser could not read the provider stream.');
+      const reader=response.body.getReader(), decoder=new TextDecoder();
+      let buffer='';
+      while(true) {
+        if(signal.aborted) throw new DOMException('Generation stopped.','AbortError');
+        const {value,done}=await reader.read();
+        buffer+=decoder.decode(value||new Uint8Array(),{stream:!done});
+        const lines=buffer.split(/\r?\n/); buffer=lines.pop()||'';
+        for(const line of lines) {
+          if(!line.startsWith('data:')) continue;
+          const raw=line.slice(5).trim();
+          if(!raw || raw==='[DONE]') continue;
+          try { onEvent(JSON.parse(raw)); } catch(error) { if(error instanceof SyntaxError) continue; throw error; }
+        }
+        if(done) break;
+      }
+      if(buffer.startsWith('data:')) {
+        const raw=buffer.slice(5).trim();
+        if(raw && raw!=='[DONE]') { try { onEvent(JSON.parse(raw)); } catch(_) {} }
+      }
+    }
+    async function streamProvider(messages,onDelta,signal) {
       const p=provider(), key=(keys[p]||'').trim(), model=$('aiHubModel').value.trim() || MODEL_DEFAULTS[p];
       if(!key) throw new Error('Add your '+PROVIDER_LABELS[p]+' API key using ⚙ API keys first.');
-      if(p==='openai') return requestOpenAI('https://api.openai.com/v1',key,model,messages);
-      if(p==='openrouter') return requestOpenAI('https://openrouter.ai/api/v1',key,model,messages,{'HTTP-Referer':location.origin,'X-Title':'Nu-Tab AI Hub'});
+      if(p==='openai' || p==='openrouter') {
+        const base=p==='openai'?'https://api.openai.com/v1':'https://openrouter.ai/api/v1';
+        const headers={'Content-Type':'application/json','Authorization':'Bearer '+key};
+        if(p==='openrouter'){headers['HTTP-Referer']=location.origin;headers['X-Title']='Nu-Tab AI Hub';}
+        const response=await fetch(base+'/chat/completions',{method:'POST',headers,signal,body:JSON.stringify({model,messages:apiMessages(messages),temperature:0.7,stream:true})});
+        let answer='';
+        await consumeSSE(response,data=>{const part=data.choices?.[0]?.delta?.content;if(typeof part==='string'&&part){answer+=part;onDelta(part);}},signal);
+        return answer;
+      }
       if(p==='anthropic') {
-        const response=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:1400,messages:apiMessages(messages).map(m=>({role:m.role,content:m.content}))})});
-        const data=await response.json().catch(()=>({}));
-        if(!response.ok) throw new Error(data.error?.message || 'Anthropic returned HTTP '+response.status);
-        return (data.content||[]).filter(part=>part.type==='text').map(part=>part.text).join('\n') || 'The provider returned an empty response.';
+        const response=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:4000,stream:true,messages:apiMessages(messages).map(m=>({role:m.role,content:m.content}))})});
+        let answer='';
+        await consumeSSE(response,data=>{if(data.type==='content_block_delta'&&data.delta?.type==='text_delta'){answer+=data.delta.text;onDelta(data.delta.text);}},signal);
+        return answer;
       }
       const contents=apiMessages(messages).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
-      const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents,generationConfig:{temperature:0.7,maxOutputTokens:1400}})});
-      const data=await response.json().catch(()=>({}));
-      if(!response.ok) throw new Error(data.error?.message || 'Gemini returned HTTP '+response.status);
-      return (data.candidates?.[0]?.content?.parts||[]).map(part=>part.text||'').join('\n') || 'The provider returned an empty response.';
+      const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':streamGenerateContent?alt=sse&key='+encodeURIComponent(key);
+      const response=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({contents,generationConfig:{temperature:0.7,maxOutputTokens:4000}})});
+      let answer='';
+      await consumeSSE(response,data=>{const part=(data.candidates?.[0]?.content?.parts||[]).map(item=>item.text||'').join('');if(part){answer+=part;onDelta(part);}},signal);
+      return answer;
     }
     async function send(event) {
       event.preventDefault(); if(busy) return;
-      const prompt=$('aiHubPrompt').value.trim(); if(!prompt) return;
+      let prompt='';
+      try { prompt=await collectPrompt(); } catch(error) { $('aiHubComposerHint').textContent=error.message; return; }
+      if(!prompt) return;
       if(!current()) newChat();
+      const filesUsed=pendingFiles.map(file=>file.name);
+      pendingFiles=[]; renderAttachments();
       $('aiHubPrompt').value='';
-      addMessage('user',prompt);
-      const chat=current();
-      busy=true; updateProviderState();
-      const pending=document.createElement('article'); pending.className='ai-hub-message assistant'; pending.id='aiHubPending'; pending.innerHTML='<div class="ai-hub-avatar">✦</div><div><div class="ai-hub-message-meta">'+esc(PROVIDER_LABELS[provider()])+'</div><div class="ai-hub-typing"><i></i><i></i><i></i></div></div>';
-      $('aiHubMessages').appendChild(pending); $('aiHubMessages').scrollTop=$('aiHubMessages').scrollHeight;
+      addMessage('user',prompt,{attachments:filesUsed});
+      const chat=current(), selectedProvider=provider();
+      busy=true; activeController=new AbortController();
+      $('aiHubSend').hidden=true; $('aiHubStop').hidden=false;
+      $('aiHubProvider').disabled=true; $('aiHubModel').disabled=true;
+      updateProviderState();
+      const pending=document.createElement('article'); pending.className='ai-hub-message assistant'; pending.innerHTML='<div class="ai-hub-avatar">✦</div><div><div class="ai-hub-message-meta">'+esc(PROVIDER_LABELS[selectedProvider])+'</div><div class="ai-hub-message-content streaming"></div></div>';
+      $('aiHubMessages').appendChild(pending);
+      let answer='';
       try {
-        const answer=await askProvider(chat.messages);
-        addMessage('assistant',answer,{provider:PROVIDER_LABELS[provider()]});
+        answer=await streamProvider(chat.messages,part=>{answer+=part;updateStreamingMessage(pending,answer);},activeController.signal);
+        pending.remove();
+        addMessage('assistant',answer || 'The provider returned an empty response.',{provider:PROVIDER_LABELS[selectedProvider]});
       } catch(error) {
-        addMessage('assistant',error.message || 'Something went wrong.',{error:true});
+        pending.remove();
+        if(error.name==='AbortError') {
+          if(answer) addMessage('assistant',answer+'\n\n[Generation stopped]',{provider:PROVIDER_LABELS[selectedProvider]});
+          else addMessage('assistant','Generation stopped.',{error:true});
+        } else addMessage('assistant',(answer ? answer+'\n\n' : '')+(error.message||'Something went wrong.'),{error:true});
       } finally {
-        busy=false; updateProviderState();
+        busy=false; activeController=null;
+        $('aiHubSend').hidden=false; $('aiHubStop').hidden=true;
+        $('aiHubProvider').disabled=false; $('aiHubModel').disabled=false;
+        updateProviderState();
       }
     }
     $('aiHubOpen').addEventListener('click',()=>{dialog.showModal(); if(!currentId && chats.length) currentId=chats[0].id; if(!currentId) newChat(); renderAll();});
@@ -5616,6 +5728,16 @@
     dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
     $('aiHubNew').addEventListener('click',newChat);
     $('aiHubForm').addEventListener('submit',send);
+    $('aiHubAttach').addEventListener('click',()=>$('aiHubFiles').click());
+    $('aiHubFiles').addEventListener('change',event=>{
+      const incoming=Array.from(event.target.files||[]);
+      const available=Math.max(0,5-pendingFiles.length);
+      pendingFiles=pendingFiles.concat(incoming.slice(0,available));
+      renderAttachments(); event.target.value='';
+      if(incoming.length>available) $('aiHubComposerHint').textContent='You can attach up to 5 files per message.';
+    });
+    $('aiHubStop').addEventListener('click',()=>{if(activeController)activeController.abort();});
+
     $('aiHubPrompt').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('aiHubForm').requestSubmit();}});
     $('aiHubProvider').addEventListener('change',()=>{$('aiHubModel').value=MODEL_DEFAULTS[provider()];updateProviderState();});
     $('aiHubKeysToggle').addEventListener('click',()=>{$('aiHubKeyPanel').classList.toggle('open');loadKeyInputs();});
