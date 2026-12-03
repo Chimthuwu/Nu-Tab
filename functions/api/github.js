@@ -92,6 +92,7 @@ async function sessionCookie(session, env) {
 async function getSession(request, env) {
   const githubClientId = String(env.GITHUB_CLIENT_ID || '').trim();
   const githubClientSecret = String(env.GITHUB_CLIENT_SECRET || '').trim();
+  const githubSessionSecret = String(env.GITHUB_SESSION_SECRET || '').trim();
   const cookie = readCookies(request)[SESSION_COOKIE];
   if (!cookie) return { session: null };
   let session = await unsealSession(cookie, githubSessionSecret);
