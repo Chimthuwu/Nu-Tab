@@ -944,6 +944,17 @@
       text-align: center;
     }
 
+    /* Shared grid rules for General, Mail and other tile groups. */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 1.2vmin;
+      min-height: 0;
+      flex: 1 1 auto;
+      align-content: stretch;
+    }
+
     /* Dev & API and AI share the same five equal-height rows as General:
        four rows of shortcuts and a fifth row for the two bottom actions. */
     .dev-group,
