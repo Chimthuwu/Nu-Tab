@@ -5579,6 +5579,61 @@
     };
     $('repoManagerOpen').addEventListener('click', async () => openRepoManager());
     $('repoQuickOpen').addEventListener('click', async () => openRepoManager(true));
+
+    // Suggest repositories directly from the dashboard search field without
+    // changing the selected web search engine or hijacking ordinary searches.
+    const topSearch = $('searchInput');
+    const topSuggestions = $('repoTopSuggestions');
+    let topSuggestionItems = [];
+    const closeTopSuggestions = () => {
+      topSuggestions.classList.remove('open');
+      topSuggestions.innerHTML = '';
+      topSuggestionItems = [];
+    };
+    function renderTopSuggestions(query) {
+      const term = query.trim().toLowerCase();
+      if (!connected || term.length < 2) { closeTopSuggestions(); return; }
+      const matches = mineRepos
+        .filter(repo => [repo.full_name, repo.name, repo.description].some(value => String(value || '').toLowerCase().includes(term)))
+        .sort((a,b) => {
+          const aName = String(a.full_name || a.name).toLowerCase();
+          const bName = String(b.full_name || b.name).toLowerCase();
+          return (aName.startsWith(term) ? 0 : 1) - (bName.startsWith(term) ? 0 : 1);
+        })
+        .slice(0,5);
+      topSuggestionItems = matches;
+      if (!matches.length) { closeTopSuggestions(); return; }
+      topSuggestions.innerHTML = matches.map((repo,index) =>
+        '<button class="repo-top-suggestion" type="button" role="option" data-top-repo-index="' + index + '">' +
+          '<span class="repo-top-suggestion-mark">⌘</span>' +
+          '<span class="repo-top-suggestion-copy"><strong>' + escapeHtml(repo.full_name || repo.name) + '</strong><small>' + escapeHtml(repo.description || (repo.private ? 'Private repository' : 'GitHub repository')) + '</small></span>' +
+        '</button>'
+      ).join('') + '<div class="repo-top-suggestion-footer">YOUR GITHUB REPOSITORIES · OPEN IN A NEW TAB</div>';
+      topSuggestions.classList.add('open');
+    }
+    topSearch.addEventListener('input', () => renderTopSuggestions(topSearch.value));
+    topSuggestions.addEventListener('click', event => {
+      const button = event.target.closest('[data-top-repo-index]');
+      if (!button) return;
+      const repo = topSuggestionItems[Number(button.dataset.topRepoIndex)];
+      if (repo) window.open(safeGitHubUrl(repo.html_url), '_blank', 'noopener');
+      closeTopSuggestions();
+    });
+    topSearch.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeTopSuggestions();
+      if (event.key === 'Enter' && topSuggestions.classList.contains('open') && topSuggestionItems.length) {
+        const query = topSearch.value.trim().toLowerCase();
+        const exact = topSuggestionItems.find(repo => [repo.full_name,repo.name].some(value => String(value || '').toLowerCase() === query));
+        if (exact) {
+          event.preventDefault();
+          window.open(safeGitHubUrl(exact.html_url), '_blank', 'noopener');
+          closeTopSuggestions();
+        }
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!event.target.closest('.search-wrapper')) closeTopSuggestions();
+    });
     $('repoCreateQuickOpen').addEventListener('click', async () => {
       await openRepoManager();
       if (!$('repoWorkspace').hidden) showCreatePane(true);
