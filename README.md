@@ -53,10 +53,10 @@ Add the following values to Cloudflare → Workers & Pages → nu-tab → Settin
 Generate a session-encryption secret in PowerShell with this command:
 
     $bytes = New-Object byte[] 32
-$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
-$rng.GetBytes($bytes)
-[Convert]::ToBase64String($bytes)
-$rng.Dispose()
+    $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+    $rng.GetBytes($bytes)
+    [Convert]::ToBase64String($bytes)
+    $rng.Dispose()
 
 The callback URL must exactly match the OAuth App configuration. For a different production domain, update the OAuth App callback URL and set GITHUB_CALLBACK_URL to that exact URL in Cloudflare.
 
