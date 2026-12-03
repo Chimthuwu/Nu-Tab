@@ -5192,11 +5192,12 @@
         if (!motionFxEnabled || !Element.prototype.animate) return;
         const panels = Array.from(document.querySelectorAll('.dashboard-row .category-group'));
         panels.forEach((panel, index) => {
-          panel.animate([
+          const entrance = panel.animate([
             { opacity: 0, transform: 'translateY(24px) scale(.94)', filter: 'blur(12px)' },
             { opacity: 1, transform: 'translateY(-3px) scale(1.012)', filter: 'blur(0)' , offset: .78 },
             { opacity: 1, transform: 'none', filter: 'none' }
           ], { duration: 1050, delay: index * 100, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+          entrance.addEventListener('finish', () => entrance.cancel(), { once: true });
         });
 
         const tileVariants = [
@@ -5224,12 +5225,13 @@
         const tiles = Array.from(document.querySelectorAll('.dashboard-container .tile'));
         tiles.forEach((tile, index) => {
           const frames = tileVariants[Math.floor(Math.random() * tileVariants.length)];
-          tile.animate(frames, {
+          const entrance = tile.animate(frames, {
             duration: 1180,
             delay: 140 + index * 54 + Math.random() * 80,
             easing: 'cubic-bezier(.16,1,.3,1)',
             fill: 'both'
           });
+          entrance.addEventListener('finish', () => entrance.cancel(), { once: true });
         });
       }
 
