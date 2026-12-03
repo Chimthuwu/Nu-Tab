@@ -2782,7 +2782,108 @@
       body.motion-fx-enabled .tile:hover .icon { animation:none!important; }
     }
 
-</style>
+
+    /* EXTENDED MOTION FX — weather, clocks and search are part of the same dashboard. */
+    body.motion-fx-enabled .weather,
+    body.motion-fx-enabled .world-clock,
+    body.motion-fx-enabled .search-form,
+    body.motion-fx-enabled .search-engine-btn,
+    body.motion-fx-enabled .action-btn {
+      --ui-light-x: 50%;
+      --ui-light-y: 50%;
+      transition:
+        transform 320ms cubic-bezier(.2,.9,.25,1),
+        border-color 240ms ease,
+        box-shadow 280ms ease,
+        background-color 240ms ease,
+        filter 280ms ease;
+    }
+    @media(hover:hover) and (pointer:fine) {
+      body.motion-fx-enabled .weather:hover {
+        transform:translateY(-4px) scale(1.012);
+        border-color:var(--theme-hover-border);
+        background:
+          radial-gradient(230px circle at var(--ui-light-x) var(--ui-light-y),color-mix(in srgb,var(--accent-soft) 22%,transparent),transparent 72%),
+          rgba(20,24,38,.76);
+        box-shadow:0 25px 48px -14px rgba(0,0,0,.72),0 0 0 1px var(--theme-hover-border) inset,0 0 30px var(--theme-hover-glow);
+      }
+      body.motion-fx-enabled .weather:hover .weather-icon {
+        animation:nuWeatherSpark 820ms cubic-bezier(.2,.8,.2,1) infinite alternate;
+      }
+      body.motion-fx-enabled .weather:hover .clock {
+        filter:drop-shadow(0 0 13px var(--theme-hover-glow));
+        animation:shimmer 3.4s linear infinite,nuClockFloat 2.4s ease-in-out infinite alternate;
+      }
+      body.motion-fx-enabled .world-clock:hover {
+        transform:translateY(-4px) scale(1.065) rotateX(5deg);
+        border-color:var(--theme-hover-border);
+        background:
+          radial-gradient(110px circle at var(--ui-light-x) var(--ui-light-y),color-mix(in srgb,var(--accent-soft) 24%,transparent),transparent 72%),
+          rgba(20,24,38,.82);
+        box-shadow:0 13px 28px -10px rgba(0,0,0,.75),0 0 20px var(--theme-hover-glow),inset 0 1px rgba(255,255,255,.1);
+      }
+      body.motion-fx-enabled .world-clock:hover .wc-time { animation:nuClockTick 560ms cubic-bezier(.2,.9,.3,1) both; }
+      body.motion-fx-enabled .search-form:hover,
+      body.motion-fx-enabled .search-form:focus-within {
+        border-color:var(--theme-hover-border);
+        background:
+          radial-gradient(260px circle at var(--ui-light-x) var(--ui-light-y),color-mix(in srgb,var(--accent-soft) 16%,transparent),transparent 72%),
+          rgba(18,20,32,.88);
+        box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-soft) 22%,transparent),0 0 26px var(--theme-hover-glow),0 12px 28px -12px rgba(0,0,0,.8);
+      }
+      body.motion-fx-enabled .search-form:focus-within {
+        animation:nuSearchFocus 2.8s ease-in-out infinite alternate;
+      }
+      body.motion-fx-enabled .search-engine-btn:hover {
+        transform:translateY(-3px) scale(1.055);
+        border-color:var(--theme-hover-border);
+        background:linear-gradient(115deg,color-mix(in srgb,var(--accent-soft) 26%,rgba(40,44,70,.72)),rgba(40,44,70,.78));
+        box-shadow:0 8px 24px -9px rgba(0,0,0,.8),0 0 22px var(--theme-hover-glow),inset 0 1px rgba(255,255,255,.12);
+      }
+      body.motion-fx-enabled .search-engine-btn:hover span:last-child { display:inline-block; animation:nuChevronNudge 650ms ease-in-out infinite alternate; }
+      body.motion-fx-enabled .action-btn:hover {
+        transform:translateY(-3px) scale(1.09) rotate(5deg);
+        border-color:var(--theme-hover-border);
+        box-shadow:0 9px 26px -9px rgba(0,0,0,.8),0 0 24px var(--theme-hover-glow),inset 0 1px rgba(255,255,255,.12);
+        filter:saturate(1.35) brightness(1.12);
+      }
+    }
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .weather:hover,
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .world-clock:hover,
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .search-form:hover,
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .search-form:focus-within,
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .search-engine-btn:hover,
+    body.motion-fx-enabled[data-tile-fx="rainbow"] .action-btn:hover {
+      border-color:color-mix(in srgb,var(--accent-soft) 68%,#54e9ef);
+    }
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .weather:hover,
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .world-clock:hover,
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .search-form:hover,
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .search-engine-btn:hover,
+    body.motion-fx-enabled[data-tile-fx="hyperspeed"] .action-btn:hover {
+      box-shadow:0 10px 26px -10px rgba(0,0,0,.78),0 0 15px var(--theme-hover-glow);
+    }
+    @keyframes nuWeatherSpark {
+      from { transform:translateY(0) rotate(-5deg) scale(1); filter:drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+      to { transform:translateY(-5px) rotate(5deg) scale(1.13); filter:drop-shadow(0 0 12px var(--theme-hover-glow)); }
+    }
+    @keyframes nuClockFloat { from { transform:translateY(0); } to { transform:translateY(-2px); } }
+    @keyframes nuClockTick { 0% { transform:translateY(5px);opacity:.45; } 100% { transform:translateY(0);opacity:1; } }
+    @keyframes nuSearchFocus { from { box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-soft) 18%,transparent),0 0 17px var(--theme-hover-glow); } to { box-shadow:0 0 0 2px color-mix(in srgb,var(--accent-soft) 26%,transparent),0 0 30px var(--theme-hover-glow); } }
+    @keyframes nuChevronNudge { from { transform:translateY(-1px); } to { transform:translateY(2px); } }
+    @media(prefers-reduced-motion:reduce) {
+      body.motion-fx-enabled .weather:hover .weather-icon,
+      body.motion-fx-enabled .weather:hover .clock,
+      body.motion-fx-enabled .world-clock:hover .wc-time,
+      body.motion-fx-enabled .search-form:focus-within { animation:none!important; }
+      body.motion-fx-enabled .weather,
+      body.motion-fx-enabled .world-clock,
+      body.motion-fx-enabled .search-form,
+      body.motion-fx-enabled .search-engine-btn,
+      body.motion-fx-enabled .action-btn { transition:none!important; }
+    }
+
+  </style>
 </head>
 <body>
   <div id="ambient-wallpaper" aria-hidden="true">
@@ -5442,6 +5543,30 @@
             tile.style.removeProperty('--tile-tilt-y');
           }
           if (!event.relatedTarget?.closest?.('.tile')) previousPointer = null;
+        });
+      }
+
+      // Share the cursor-following light with the top dashboard controls.
+      // Hyperspeed ignition intentionally remains limited to fast multi-tile sweeps.
+      const upperMotionTargets = '.weather, .world-clock, .search-form, .search-engine-btn, .action-btn';
+      const upperMotionRoot = document.querySelector('.container');
+      if (upperMotionRoot && canUsePointerMotion) {
+        upperMotionRoot.addEventListener('pointermove', (event) => {
+          if (!motionFxEnabled) return;
+          const target = event.target.closest(upperMotionTargets);
+          if (!target) return;
+          const rect = target.getBoundingClientRect();
+          const x = Math.max(0,Math.min(100,((event.clientX-rect.left)/Math.max(1,rect.width))*100));
+          const y = Math.max(0,Math.min(100,((event.clientY-rect.top)/Math.max(1,rect.height))*100));
+          target.style.setProperty('--ui-light-x',x.toFixed(1)+'%');
+          target.style.setProperty('--ui-light-y',y.toFixed(1)+'%');
+        }, { passive:true });
+        upperMotionRoot.addEventListener('pointerout', (event) => {
+          const target = event.target.closest(upperMotionTargets);
+          if (target && !target.contains(event.relatedTarget)) {
+            target.style.removeProperty('--ui-light-x');
+            target.style.removeProperty('--ui-light-y');
+          }
         });
       }
       document.getElementById('weatherAmbienceToggle').addEventListener('change', (event) => {
