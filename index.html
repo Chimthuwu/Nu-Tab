@@ -5574,7 +5574,7 @@
         $('aiHubMessages').querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => { $('aiHubPrompt').value=button.dataset.aiPrompt; $('aiHubPrompt').focus(); }));
         return;
       }
-      $('aiHubMessages').innerHTML = chat.messages.map(message => '<article class="ai-hub-message ' + (message.role === 'user' ? 'user' : message.error ? 'error' : 'assistant') + '"><div class="ai-hub-avatar">' + (message.role === 'user' ? 'YOU' : message.error ? '!' : '✦') + '</div><div><div class="ai-hub-message-meta">' + esc(message.role === 'user' ? 'YOU' : message.error ? 'NOTICE' : message.provider || 'AI') + '</div><div class="ai-hub-message-content">' + esc(message.content) + '</div></div></article>').join('');
+      $('aiHubMessages').innerHTML = chat.messages.map(message => '<article class="ai-hub-message ' + (message.role === 'user' ? 'user' : message.error ? 'error' : 'assistant') + '"><div class="ai-hub-avatar">' + (message.role === 'user' ? 'YOU' : message.error ? '!' : '✦') + '</div><div><div class="ai-hub-message-meta">' + esc(message.role === 'user' ? 'YOU' : message.error ? 'NOTICE' : message.provider || 'AI') + '</div><div class="ai-hub-message-content">' + esc(message.displayContent || message.content) + '</div>' + (message.attachments?.length ? '<div style="margin-top:6px;color:#80cbbb;font-size:.58rem">📎 ' + message.attachments.map(esc).join(' · ') + '</div>' : '') + '</div></article>').join('');
       $('aiHubMessages').scrollTop = $('aiHubMessages').scrollHeight;
     }
     function renderAll() { renderHistory(); renderMessages(); updateProviderState(); }
@@ -5690,6 +5690,7 @@
     }
     async function send(event) {
       event.preventDefault(); if(busy) return;
+      const displayPrompt=$('aiHubPrompt').value.trim() || 'Please review the attached file(s).';
       let prompt='';
       try { prompt=await collectPrompt(); } catch(error) { $('aiHubComposerHint').textContent=error.message; return; }
       if(!prompt) return;
@@ -5697,7 +5698,7 @@
       const filesUsed=pendingFiles.map(file=>file.name);
       pendingFiles=[]; renderAttachments();
       $('aiHubPrompt').value='';
-      addMessage('user',prompt,{attachments:filesUsed});
+      addMessage('user',prompt,{attachments:filesUsed,displayContent:displayPrompt});
       const chat=current(), selectedProvider=provider();
       busy=true; activeController=new AbortController();
       $('aiHubSend').hidden=true; $('aiHubStop').hidden=false;
