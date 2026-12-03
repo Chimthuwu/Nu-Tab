@@ -2964,6 +2964,46 @@
       body.motion-fx-enabled .weather:hover .weather-icon,
       body.motion-fx-enabled .world-clock:hover .wc-time { animation:none!important; }
     }
+
+    /* Hyperspeed trail signatures — independent of the rainbow hover layer. */
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive { will-change:filter,box-shadow,background; }
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive[data-hyper-style="prism"] {
+      animation:nuHyperPrism 880ms cubic-bezier(.12,.78,.18,1) both!important;
+    }
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive[data-hyper-style="comet"] {
+      animation:nuHyperComet 900ms cubic-bezier(.12,.78,.18,1) both!important;
+    }
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive[data-hyper-style="plasma"] {
+      animation:nuHyperPlasma 980ms ease-out both!important;
+    }
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive[data-hyper-style="glitch"] {
+      animation:nuHyperGlitch 760ms steps(2,end) both!important;
+    }
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive[data-hyper-style="comet"]::before {
+      background:linear-gradient(105deg,transparent 8%,hsl(var(--hyper-hue-alt,330) 100% 70% / .12) 34%,hsl(var(--hyper-hue,190) 100% 72% / .62) 49%,transparent 72%)!important;
+      animation:nuCometSweep 900ms cubic-bezier(.12,.78,.18,1) both;
+    }
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive[data-hyper-style="plasma"]::before {
+      background:radial-gradient(circle at var(--tile-light-x,50%) var(--tile-light-y,50%),hsl(var(--hyper-hue,190) 100% 72% / .72),transparent 58%),radial-gradient(ellipse at 85% 15%,hsl(var(--hyper-hue-alt,330) 100% 68% / .38),transparent 66%)!important;
+    }
+    body.motion-fx-enabled.hyperspeed-enabled .hyperdrive[data-hyper-style="glitch"]::before {
+      background:repeating-linear-gradient(0deg,transparent 0 5px,hsl(var(--hyper-hue,190) 100% 72% / .24) 6px 8px,transparent 9px 13px),linear-gradient(100deg,hsl(var(--hyper-hue-alt,330) 100% 68% / .4),transparent 50%,hsl(var(--hyper-hue,190) 100% 68% / .4))!important;
+    }
+    @keyframes nuHyperPrism { 0%{filter:saturate(1);box-shadow:0 0 0 transparent} 24%{filter:saturate(2.2) brightness(1.3);box-shadow:0 0 28px hsl(var(--hyper-hue) 100% 65% / .8),0 0 58px hsl(var(--hyper-hue-alt) 100% 65% / .55)} 100%{filter:saturate(1.15);box-shadow:0 0 12px hsl(var(--hyper-hue) 100% 65% / .3)} }
+    @keyframes nuHyperComet { 0%{filter:brightness(1);transform:translateX(0) scale(1)} 22%{filter:brightness(1.45);transform:translateX(2px) scale(1.025)} 100%{filter:brightness(1);transform:translateX(0) scale(1)} }
+    @keyframes nuHyperPlasma { 0%{filter:saturate(1);box-shadow:0 0 0 transparent} 35%{filter:saturate(2.4) brightness(1.35);box-shadow:0 0 32px hsl(var(--hyper-hue) 100% 65% / .8),0 0 72px hsl(var(--hyper-hue-alt) 100% 65% / .58)} 70%{filter:saturate(1.8);box-shadow:0 0 15px hsl(var(--hyper-hue) 100% 65% / .45)} 100%{filter:saturate(1);box-shadow:0 0 0 transparent} }
+    @keyframes nuHyperGlitch { 0%{filter:hue-rotate(0) saturate(1);transform:translateX(0)} 20%{filter:hue-rotate(45deg) saturate(2.4);transform:translateX(-3px)} 40%{filter:hue-rotate(-55deg) saturate(2.2);transform:translateX(3px)} 60%{filter:hue-rotate(80deg) saturate(2.5);transform:translateX(-2px)} 100%{filter:hue-rotate(0) saturate(1);transform:translateX(0)} }
+    @keyframes nuCometSweep { 0%{transform:translateX(-150%);opacity:0} 18%{opacity:1} 100%{transform:translateX(150%);opacity:0} }
+    @media(hover:hover) and (pointer:fine) {
+      body.motion-fx-enabled .tile:hover .icon { animation:nuHoverIconKick 720ms cubic-bezier(.16,1,.3,1) both; }
+      body.motion-fx-enabled .weather:hover .weather-icon { animation:nuHoverWeatherFlip 900ms cubic-bezier(.16,1,.3,1) both; }
+      body.motion-fx-enabled .world-clock:hover .wc-time { animation:nuHoverClockBounce 620ms cubic-bezier(.16,1,.3,1) both; }
+      body.motion-fx-enabled .search-form:hover input { animation:nuHoverSearchNudge 580ms cubic-bezier(.16,1,.3,1) both; }
+    }
+    @keyframes nuHoverIconKick { 0%{transform:translateY(0) rotate(0)} 45%{transform:translateY(-7px) rotate(-9deg) scale(1.16)} 100%{transform:translateY(0) rotate(0) scale(1)} }
+    @keyframes nuHoverWeatherFlip { 0%{transform:rotate(0) scale(1)} 48%{transform:rotateY(180deg) scale(1.12)} 100%{transform:rotateY(360deg) scale(1)} }
+    @keyframes nuHoverClockBounce { 0%{transform:translateY(0)} 35%{transform:translateY(-5px) scale(1.08)} 68%{transform:translateY(1px) scale(.98)} 100%{transform:translateY(0) scale(1)} }
+    @keyframes nuHoverSearchNudge { 0%{transform:translateX(0)} 35%{transform:translateX(3px)} 70%{transform:translateX(-2px)} 100%{transform:translateX(0)} }
 </style>
 </head>
 <body>
@@ -3060,6 +3100,16 @@
         <i class="toggle-track"></i>
         <span><b>Hyperspeed colour trails</b><small>Ignite every dashboard surface when you sweep fast</small></span>
       </label>
+      <div class="motion-fx-mode-setting">
+        <label for="hyperspeedStyle"><b>Hyperspeed trail style</b><small>Choose the visual signature of each fast sweep</small></label>
+        <select id="hyperspeedStyle" aria-label="Hyperspeed trail style">
+          <option value="prism">Prism Slash</option>
+          <option value="comet">Comet Rush</option>
+          <option value="plasma">Plasma Pulse</option>
+          <option value="glitch">Glitch Warp</option>
+          <option value="random">Surprise Me</option>
+        </select>
+      </div>
       <div class="theme-divider"></div>
       <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
       <div class="slider-row">
@@ -5494,6 +5544,17 @@
         rainbowLightsToggle.checked = rainbowLightsEnabled;
         hyperspeedToggle.checked = hyperspeedEnabled;
       }
+      const hyperspeedStyleSelect = document.getElementById('hyperspeedStyle');
+      let hyperspeedStyle = 'prism';
+      try {
+        const savedTrailStyle = localStorage.getItem('nu_tab_hyperspeed_style');
+        if (['prism','comet','plasma','glitch','random'].includes(savedTrailStyle)) hyperspeedStyle = savedTrailStyle;
+      } catch (_) {}
+      hyperspeedStyleSelect.value = hyperspeedStyle;
+      hyperspeedStyleSelect.addEventListener('change', () => {
+        hyperspeedStyle = hyperspeedStyleSelect.value;
+        try { localStorage.setItem('nu_tab_hyperspeed_style',hyperspeedStyle); } catch (_) {}
+      });
       applyMotionLayers();
       rainbowLightsToggle.addEventListener('change', () => {
         rainbowLightsEnabled = rainbowLightsToggle.checked;
@@ -5562,82 +5623,109 @@
 
       playDashboardEntrance();
 
-      // One shared sweep detector for tiles AND the complete upper dashboard.
+      // Shared sweep detector: use elementFromPoint so nested text/icons never break target detection.
       if (canUsePointerMotion) {
         const motionTargets = '.tile, .weather, .world-clock, .search-form, .search-engine-btn, .action-btn';
+        const trailStyles = ['prism','comet','plasma','glitch'];
         let previousPointer = null;
-        let fastSweep = { lastAt: 0, seen: new Set(), pending: [] };
-        const resetFastSweep = () => { fastSweep = { lastAt: 0, seen: new Set(), pending: [] }; };
+        let fastSweep = { lastAt:0, seen:new Set(), pending:[] };
+        const resetFastSweep = () => { fastSweep = { lastAt:0, seen:new Set(), pending:[] }; };
+        const hyperTimers = new WeakMap();
         const igniteHyperTarget = (entry) => {
-          const { target, dx, dy, speed, now } = entry;
-          if (!hyperspeedEnabled || !motionFxEnabled) return;
-          const stamp = Number(target.dataset.hyperStamp || 0);
-          if (now - stamp <= 100) return;
-          target.dataset.hyperStamp = String(now);
-          const direction = Math.atan2(dy, dx) * 180 / Math.PI;
-          const hue = (190 + direction + Math.min(145, speed * 55) + Math.random() * 42 + 720) % 360;
-          const intensity = Math.min(1, Math.max(.48, speed / 1.45));
-          target.style.setProperty('--hyper-hue', hue.toFixed(1));
-          target.style.setProperty('--hyper-hue-alt', ((hue + 112 + Math.random() * 42) % 360).toFixed(1));
-          target.style.setProperty('--hyper-intensity', intensity.toFixed(2));
+          const {target,dx,dy,speed,now} = entry;
+          if (!hyperspeedEnabled || !motionFxEnabled || !target?.isConnected) return;
+          const direction = Math.atan2(dy,dx)*180/Math.PI;
+          const hue = (190+direction+Math.min(145,speed*55)+Math.random()*48+720)%360;
+          const intensity = Math.min(1,Math.max(.48,speed/1.35));
+          const style = hyperspeedStyle === 'random' ? trailStyles[Math.floor(Math.random()*trailStyles.length)] : hyperspeedStyle;
+          target.style.setProperty('--hyper-hue',hue.toFixed(1));
+          target.style.setProperty('--hyper-hue-alt',((hue+112+Math.random()*42)%360).toFixed(1));
+          target.style.setProperty('--hyper-intensity',intensity.toFixed(2));
+          target.dataset.hyperStyle = style;
           target.classList.remove('hyperdrive');
           void target.offsetWidth;
           target.classList.add('hyperdrive');
-          if (!target.dataset.hyperBound) {
-            target.dataset.hyperBound = '1';
-            target.addEventListener('animationend', (animationEvent) => {
-              if (animationEvent.animationName === 'nuHyperTrail' || animationEvent.animationName === 'nuHyperSurfaceBurst') target.classList.remove('hyperdrive');
-            });
-            target.addEventListener('animationend', (animationEvent) => {
-              if (animationEvent.animationName === 'nuHyperSurfaceBurst') target.classList.remove('hyperdrive');
-            });
-          }
+          const oldTimer = hyperTimers.get(target);
+          if (oldTimer) clearTimeout(oldTimer);
+          // Always clear the burst, even if reduced-motion settings or CSS overrides suppress animationend.
+          hyperTimers.set(target,setTimeout(() => {
+            target.classList.remove('hyperdrive');
+            target.removeAttribute('data-hyper-style');
+            hyperTimers.delete(target);
+          },1150));
         };
-        document.addEventListener('pointermove', (event) => {
+        document.addEventListener('pointermove',(event) => {
           if (!motionFxEnabled) return;
           const now = event.timeStamp || performance.now();
-          const dx = previousPointer ? event.clientX - previousPointer.x : 0;
-          const dy = previousPointer ? event.clientY - previousPointer.y : 0;
-          const elapsed = previousPointer ? Math.max(8, now - previousPointer.time) : 16;
-          const speed = Math.hypot(dx, dy) / elapsed;
-          previousPointer = { x:event.clientX, y:event.clientY, time:now };
-
-          const target = event.target.closest?.(motionTargets);
+          const dx = previousPointer ? event.clientX-previousPointer.x : 0;
+          const dy = previousPointer ? event.clientY-previousPointer.y : 0;
+          const elapsed = previousPointer ? Math.max(8,now-previousPointer.time) : 16;
+          const speed = Math.hypot(dx,dy)/elapsed;
+          previousPointer = {x:event.clientX,y:event.clientY,time:now};
+          const underPointer = document.elementFromPoint(event.clientX,event.clientY);
+          const target = underPointer?.closest?.(motionTargets);
           if (!target) {
-            if (fastSweep.lastAt && now - fastSweep.lastAt > 560) resetFastSweep();
+            if (fastSweep.lastAt && now-fastSweep.lastAt>560) resetFastSweep();
             return;
           }
           const rect = target.getBoundingClientRect();
-          const x = ((event.clientX - rect.left) / Math.max(1,rect.width)) * 100;
-          const y = ((event.clientY - rect.top) / Math.max(1,rect.height)) * 100;
+          const x = ((event.clientX-rect.left)/Math.max(1,rect.width))*100;
+          const y = ((event.clientY-rect.top)/Math.max(1,rect.height))*100;
           target.style.setProperty('--tile-light-x',x.toFixed(1)+'%');
           target.style.setProperty('--tile-light-y',y.toFixed(1)+'%');
           target.style.setProperty('--tile-tilt-x',(((x-50)/50)*5.5).toFixed(2)+'deg');
           target.style.setProperty('--tile-tilt-y',(((50-y)/50)*5.5).toFixed(2)+'deg');
-
           if (!hyperspeedEnabled) { resetFastSweep(); return; }
           if (fastSweep.lastAt && now-fastSweep.lastAt>560) resetFastSweep();
-          if (speed > .42 && !fastSweep.seen.has(target)) {
-            fastSweep.lastAt = now;
+          if (speed>.32 && !fastSweep.seen.has(target)) {
+            fastSweep.lastAt=now;
             fastSweep.seen.add(target);
             fastSweep.pending.push({target,dx,dy,speed,now});
-            // Two distinct surfaces in one fast pass ignite together.
-            if (fastSweep.seen.size >= 2) {
+            if (fastSweep.seen.size>=2) {
               fastSweep.pending.forEach(igniteHyperTarget);
-              fastSweep.pending.length = 0;
+              fastSweep.pending.length=0;
             }
           }
-        }, { passive:true });
-        document.addEventListener('pointerout', (event) => {
-          const target = event.target.closest?.(motionTargets);
+        },{passive:true,capture:true});
+        document.addEventListener('pointerout',(event) => {
+          const target = event.target?.closest?.(motionTargets);
           if (target && !target.contains(event.relatedTarget)) {
             target.style.removeProperty('--tile-light-x');
             target.style.removeProperty('--tile-light-y');
             target.style.removeProperty('--tile-tilt-x');
             target.style.removeProperty('--tile-tilt-y');
           }
-          if (!event.relatedTarget?.closest?.(motionTargets)) previousPointer = null;
-        });
+          if (!event.relatedTarget?.closest?.(motionTargets)) previousPointer=null;
+        },true);
+      }
+
+      // Entrance choreography returns as small, tactile hover gestures across the UI.
+      if (canUsePointerMotion && Element.prototype.animate) {
+        const hoverTargets = '.tile, .weather, .world-clock, .search-form, .search-engine-btn, .action-btn';
+        const hoverVariants = [
+          [{transform:'translateY(0) rotate(0) scale(1)'},{transform:'translateY(-4px) rotate(-3deg) scale(1.12)'},{transform:'translateY(0) rotate(0) scale(1)'}],
+          [{transform:'perspective(500px) rotateY(0)'},{transform:'perspective(500px) rotateY(22deg) scale(1.08)'},{transform:'perspective(500px) rotateY(0)'}],
+          [{transform:'translateY(0) scale(1)'},{transform:'translateY(-7px) scale(1.16)'},{transform:'translateY(1px) scale(.98)'},{transform:'translateY(0) scale(1)'}],
+          [{transform:'rotate(0) scale(1)'},{transform:'rotate(180deg) scale(1.12)'},{transform:'rotate(360deg) scale(1)'}]
+        ];
+        const hoverAnimations = new WeakMap();
+        document.addEventListener('pointerover',(event) => {
+          const surface=event.target?.closest?.(hoverTargets);
+          if (!surface || surface.contains(event.relatedTarget)) return;
+          if (!motionFxEnabled) return;
+          let movingPart;
+          if (surface.matches('.tile')) movingPart=surface.querySelector('.icon') || surface;
+          else if (surface.matches('.weather')) movingPart=surface.querySelector('.weather-icon') || surface;
+          else if (surface.matches('.world-clock')) movingPart=surface.querySelector('.wc-time') || surface;
+          else if (surface.matches('.search-form')) movingPart=surface.querySelector('input') || surface;
+          else movingPart=surface;
+          const previous=hoverAnimations.get(movingPart);
+          if (previous) previous.cancel();
+          const frames=hoverVariants[Math.floor(Math.random()*hoverVariants.length)];
+          const animation=movingPart.animate(frames,{duration:620+Math.random()*260,easing:'cubic-bezier(.16,1,.3,1)'});
+          hoverAnimations.set(movingPart,animation);
+          animation.addEventListener('finish',()=>{animation.cancel();if(hoverAnimations.get(movingPart)===animation)hoverAnimations.delete(movingPart);},{once:true});
+        },true);
       }
       document.getElementById('weatherAmbienceToggle').addEventListener('change', (event) => {
         try { localStorage.setItem('nu_tab_weather_ambience', String(event.target.checked)); } catch (error) {}
