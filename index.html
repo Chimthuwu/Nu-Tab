@@ -5624,8 +5624,11 @@
       const prompt=$('aiHubPrompt').value.trim();
       if(!prompt && !pendingFiles.length) return '';
       const sections=[];
+      let totalBytes=0;
       for(const file of pendingFiles) {
         if(file.size>MAX_FILE_BYTES) throw new Error(file.name+' is larger than the 1 MB per-file limit.');
+        totalBytes+=file.size;
+        if(totalBytes>3*1024*1024) throw new Error('Attachments must total 3 MB or less per message.');
         if(!ALLOWED_FILE.test(file.name)) throw new Error(file.name+' is not a supported text or code file.');
         const content=await readTextFile(file);
         sections.push('\n\n--- ATTACHED FILE: '+file.name+' ---\n'+content+'\n--- END FILE ---');
