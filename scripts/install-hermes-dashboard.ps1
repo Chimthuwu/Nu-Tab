@@ -50,4 +50,4 @@ Set-Item -Path $commandKey -Value $protocolCommand -Force
 Write-Host 'Installed the per-user Nu-Tab Hermes launcher.' -ForegroundColor Green
 Write-Host 'The URL handler now runs through a hidden Windows Script Host bridge.'
 Write-Host 'The dashboard remains local to this PC at 127.0.0.1:9119.'
-& $launcherPath
+Start-Process -FilePath $wscriptExe -ArgumentList ('"' + $vbsPath + '"')
