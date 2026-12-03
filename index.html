@@ -5371,6 +5371,29 @@
       const dashboardTiles = document.querySelector('.dashboard-container');
       if (dashboardTiles && canUsePointerMotion) {
         let previousPointer = null;
+        let fastSweep = { lastAt: 0, seen: new Set(), pending: [] };
+        const resetFastSweep = () => { fastSweep = { lastAt: 0, seen: new Set(), pending: [] }; };
+        const igniteHyperTile = (entry) => {
+          const { tile, dx, dy, speed, now } = entry;
+          const stamp = Number(tile.dataset.hyperStamp || 0);
+          if (now - stamp <= 105) return;
+          tile.dataset.hyperStamp = String(now);
+          const direction = Math.atan2(dy, dx) * 180 / Math.PI;
+          const hue = (205 + direction + Math.min(115, speed * 48) + 720) % 360;
+          const intensity = Math.min(1, Math.max(.5, speed / 1.65));
+          tile.style.setProperty('--hyper-hue', hue.toFixed(1));
+          tile.style.setProperty('--hyper-hue-alt', ((hue + 138) % 360).toFixed(1));
+          tile.style.setProperty('--hyper-intensity', intensity.toFixed(2));
+          tile.classList.remove('hyperdrive');
+          void tile.offsetWidth;
+          tile.classList.add('hyperdrive');
+          if (!tile.dataset.hyperBound) {
+            tile.dataset.hyperBound = '1';
+            tile.addEventListener('animationend', (animationEvent) => {
+              if (animationEvent.animationName === 'nuHyperTrail') tile.classList.remove('hyperdrive');
+            });
+          }
+        };
         dashboardTiles.addEventListener('pointermove', (event) => {
           if (!motionFxEnabled) return;
           const now = event.timeStamp || performance.now();
@@ -5390,27 +5413,24 @@
           tile.style.setProperty('--tile-tilt-x', `${(((x - 50) / 50) * 5.5).toFixed(2)}deg`);
           tile.style.setProperty('--tile-tilt-y', `${(((50 - y) / 50) * 5.5).toFixed(2)}deg`);
 
-          // Hyperspeed mode only ignites when the pointer crosses a tile at speed.
-          if (tileLightingMode === 'hyperspeed' && speed > 0.42) {
-            const stamp = Number(tile.dataset.hyperStamp || 0);
-            if (now - stamp > 105) {
-              tile.dataset.hyperStamp = String(now);
-              const direction = Math.atan2(dy, dx) * 180 / Math.PI;
-              const hue = (205 + direction + Math.min(115, speed * 48) + 720) % 360;
-              const intensity = Math.min(1, Math.max(.5, speed / 1.65));
-              tile.style.setProperty('--hyper-hue', hue.toFixed(1));
-              tile.style.setProperty('--hyper-hue-alt', ((hue + 138) % 360).toFixed(1));
-              tile.style.setProperty('--hyper-intensity', intensity.toFixed(2));
-              tile.classList.remove('hyperdrive');
-              void tile.offsetWidth;
-              tile.classList.add('hyperdrive');
-              if (!tile.dataset.hyperBound) {
-                tile.dataset.hyperBound = '1';
-                tile.addEventListener('animationend', (animationEvent) => {
-                  if (animationEvent.animationName === 'nuHyperTrail') tile.classList.remove('hyperdrive');
-                });
+          // Require a genuinely fast sweep across at least two different tiles.
+          // The first tile is held briefly, then both light up together once the
+          // pointer reaches a second tile in the same quick pass.
+          if (tileLightingMode === 'hyperspeed') {
+            if (fastSweep.lastAt && now - fastSweep.lastAt > 580) resetFastSweep();
+            if (speed > 0.42) {
+              fastSweep.lastAt = now;
+              if (!fastSweep.seen.has(tile)) {
+                fastSweep.seen.add(tile);
+                fastSweep.pending.push({ tile, dx, dy, speed, now });
+                if (fastSweep.seen.size >= 2) {
+                  fastSweep.pending.forEach(igniteHyperTile);
+                  fastSweep.pending.length = 0;
+                }
               }
             }
+          } else {
+            resetFastSweep();
           }
         }, { passive: true });
         dashboardTiles.addEventListener('pointerout', (event) => {
