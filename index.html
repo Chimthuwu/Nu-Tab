@@ -2580,7 +2580,7 @@
     @keyframes nuTileRiseIn { 0% { opacity:0; transform:translateY(38px) scale(.88); filter:blur(7px); } 72% { opacity:1; transform:translateY(-3px) scale(1.015); filter:blur(0); } 100% { opacity:1; transform:translateY(0) scale(1); } }
 
     /* Cursor-following spotlights, 3D tilt and a moving spectral sheen. */
-    .tile { transform-style:preserve-3d; will-change:transform; }
+    .tile { transform-style:preserve-3d; }
     .tile::before {
       background:
         radial-gradient(250px circle at var(--tile-light-x,50%) var(--tile-light-y,50%),color-mix(in srgb,var(--accent-soft) 30%,transparent),transparent 68%),
@@ -2589,9 +2589,10 @@
       mix-blend-mode:screen;
     }
     .tile::after {
-      inset:-120% -42%; top:auto; left:auto; right:auto; height:auto;
-      opacity:0; transform:translateX(-62%) rotate(16deg);
-      background:linear-gradient(112deg,transparent 43%,rgba(255,255,255,.025) 47%,rgba(147,255,238,.18) 49%,rgba(184,145,255,.18) 51%,rgba(255,255,255,.04) 54%,transparent 59%);
+      top:-50%; left:-82%; right:auto; bottom:auto;
+      width:64%; height:200%; border-radius:50%;
+      opacity:0; transform:translateX(-15%) rotate(16deg);
+      background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.025) 42%,rgba(147,255,238,.2) 49%,rgba(184,145,255,.2) 56%,rgba(255,255,255,.04) 63%,transparent 76%);
       transition:transform 850ms cubic-bezier(.2,.8,.2,1),opacity 220ms ease;
     }
     @media(hover:hover) and (pointer:fine) {
@@ -2600,14 +2601,15 @@
         animation:nuTileGlow 1.65s ease-in-out infinite alternate;
       }
       .tile:hover::before { opacity:1; }
-      .tile:hover::after { opacity:1; transform:translateX(62%) rotate(16deg); }
+       .tile:hover { will-change:transform,filter; }
+      .tile:hover::after { opacity:1; transform:translateX(260%) rotate(16deg); }
       .tile:hover .icon { animation:nuIconFloat 950ms ease-in-out infinite alternate; }
       .world-clock:hover { transform:translateY(-2px) scale(1.045); box-shadow:0 10px 26px -10px rgba(0,0,0,.75),0 0 20px var(--theme-hover-glow); }
       .world-clock { transition:transform 260ms cubic-bezier(.2,.9,.3,1),border-color .2s,box-shadow .25s; }
     }
     @keyframes nuTileGlow {
-      from { box-shadow:0 18px 32px -18px rgba(0,0,0,.95),0 0 12px var(--tile-highlight-glow,var(--theme-hover-glow)),0 0 0 1px color-mix(in srgb,var(--tile-highlight) 24%,transparent) inset; filter:saturate(1.05); }
-      to { box-shadow:0 22px 40px -16px rgba(0,0,0,.96),0 0 28px var(--tile-highlight-glow,var(--theme-hover-glow)),0 0 0 1px color-mix(in srgb,var(--tile-highlight) 46%,transparent) inset; filter:saturate(1.32); }
+      from { box-shadow:0 18px 32px -18px rgba(0,0,0,.95),0 0 12px var(--tile-highlight-glow,var(--theme-hover-glow)),0 0 0 1px color-mix(in srgb,var(--tile-highlight,var(--accent-soft)) 24%,transparent) inset; filter:saturate(1.05); }
+      to { box-shadow:0 22px 40px -16px rgba(0,0,0,.96),0 0 28px var(--tile-highlight-glow,var(--theme-hover-glow)),0 0 0 1px color-mix(in srgb,var(--tile-highlight,var(--accent-soft)) 46%,transparent) inset; filter:saturate(1.32); }
     }
     @keyframes nuIconFloat { from { transform:translateY(-1px) rotate(-4deg) scale(1.08); } to { transform:translateY(-4px) rotate(4deg) scale(1.14); } }
     .world-clock:hover .wc-time { text-shadow:0 0 16px var(--theme-hover-glow); }
