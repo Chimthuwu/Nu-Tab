@@ -5720,7 +5720,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         try { localStorage.setItem('nu_tab_motion_intensity',motionPower); } catch (_) {}
       });
       document.documentElement.style.setProperty('--motion-depth', motionPower === '1' ? '.65' : motionPower === '3' ? '1.45' : '1');
-
+      document.documentElement.style.setProperty('--motion-scale', motionPower === '1' ? '1.025' : motionPower === '3' ? '1.13' : '1.07');
 
       function playDashboardEntrance() {
         if (!motionFxEnabled || !Element.prototype.animate) return;
