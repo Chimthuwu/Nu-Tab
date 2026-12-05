@@ -1426,10 +1426,12 @@
     #background-hue-slider::-webkit-slider-runnable-track {
       background: linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red);
     }
-    #sat-slider::-webkit-slider-runnable-track {
+    #sat-slider::-webkit-slider-runnable-track,
+    #background-sat-slider::-webkit-slider-runnable-track {
       background: var(--track-bg-sat, linear-gradient(to right, #444, #a99cff));
     }
-    #contrast-slider::-webkit-slider-runnable-track {
+    #contrast-slider::-webkit-slider-runnable-track,
+    #background-contrast-slider::-webkit-slider-runnable-track {
       background: linear-gradient(to right, #000, #555, #fff);
     }
 
@@ -2085,13 +2087,13 @@
         linear-gradient(180deg,rgba(7,10,29,.08),rgba(9,13,31,.02) 44%,rgba(6,10,24,.72) 100%),
         url("https://spritepilot.com/free-assets/backgrounds/night-city/night-city-1-sky.png") center / 100% 100% no-repeat,
         #10142f;
-      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-background-saturation,1)) contrast(var(--pixel-background-contrast,1));
       image-rendering:pixelated;
     }
     .pixel-parallax {
       position:absolute; inset:0 auto 0 0; width:200%; height:100%;
       display:flex; overflow:visible; will-change:transform; image-rendering:pixelated;
-      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-background-saturation,1)) contrast(var(--pixel-background-contrast,1));
     }
     .pixel-parallax img {
       display:block; flex:0 0 50%; width:50%; height:100%;
@@ -2115,7 +2117,7 @@
     #pixel-world {
       position:absolute; inset:0; z-index:4; display:block; width:100%; height:100%;
       image-rendering:auto; mix-blend-mode:screen; opacity:.94;
-      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1));
+      filter:hue-rotate(calc(var(--pixel-hue,250deg) - 250deg)) saturate(var(--pixel-background-saturation,1)) contrast(var(--pixel-background-contrast,1));
     }
     body[data-wallpaper="ambient"] #ambient-wallpaper { background:#080a19; }
     body[data-wallpaper="underwater"] #ambient-wallpaper { background:#031a2b; }
@@ -3489,7 +3491,16 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         <input type="range" id="background-hue-slider" min="0" max="360" value="250" aria-label="Background hue">
       </div>
       <div class="slider-row">
-        <label>Saturation</label>
+        <label>Background Saturation</label>
+        <input type="range" id="background-sat-slider" min="0" max="200" value="100" aria-label="Background saturation">
+      </div>
+      <div class="slider-row">
+        <label>Background Contrast</label>
+        <input type="range" id="background-contrast-slider" min="50" max="150" value="100" aria-label="Background contrast">
+      </div>
+      <div class="theme-divider"></div>
+      <div class="slider-row">
+        <label>Interface Saturation</label>
         <input type="range" id="sat-slider" min="0" max="200" value="100">
       </div>
       <div class="slider-row">
@@ -4656,9 +4667,6 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       const effectiveSaturation = Math.min(s, 100);
       const saturationBoost = Math.max(1, s / 100);
       const contrastBoost = c / 100;
-      root.style.setProperty('--pixel-saturation', (s / 100).toFixed(2));
-      root.style.setProperty('--pixel-contrast', (c / 100).toFixed(2));
-
       // Theme accents and shortcut-tile lighting share the same fine-tune controls.
       root.style.setProperty('--theme-h', h);
       root.style.setProperty('--theme-s', `${effectiveSaturation}%`);
@@ -4681,12 +4689,12 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
 
       // Keep the base surfaces dark; the separate Background Hue control
       // changes only the animated wallpaper layers.
-      const bgLight = Math.max(2, Math.min(10, 4 + (c - 100) * 0.05));
+      const bgLight = 4;
       root.style.setProperty('--bg-deep', `hsl(250, 15%, ${bgLight}%)`);
       root.style.setProperty('--bg-glow-1', `hsl(250, 20%, ${bgLight + 6}%)`);
       root.style.setProperty('--bg-glow-2', `hsl(250, 15%, ${bgLight + 3}%)`);
 
-      // Update Saturation slider track
+      // Update Interface Saturation slider track
       document.getElementById('sat-slider').style.setProperty('--track-bg-sat', `linear-gradient(to right, #444, hsl(${h}, 100%, 70%))`);
 
       // Save to localStorage
@@ -4700,6 +4708,19 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       const hue = Number.parseInt(slider.value, 10);
       document.documentElement.style.setProperty('--pixel-hue', `${hue}deg`);
       localStorage.setItem('background_hue', String(hue));
+    }
+
+    function applyBackgroundAdjustments() {
+      const saturation = Number.parseInt(document.getElementById('background-sat-slider').value, 10);
+      const contrast = Number.parseInt(document.getElementById('background-contrast-slider').value, 10);
+      const root = document.documentElement;
+      root.style.setProperty('--pixel-background-saturation', (saturation / 100).toFixed(2));
+      root.style.setProperty('--pixel-background-contrast', (contrast / 100).toFixed(2));
+      document.getElementById('background-sat-slider').style.setProperty('--track-bg-sat', `linear-gradient(to right, #444, hsl(${Number.parseInt(document.getElementById('background-hue-slider').value, 10)}, 100%, 70%))`);
+      try {
+        localStorage.setItem('background_saturation', String(saturation));
+        localStorage.setItem('background_contrast', String(contrast));
+      } catch (_) {}
     }
 
     // Remove legacy task data from earlier builds.
@@ -4774,13 +4795,18 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       const savedS = localStorage.getItem('theme_s') || 100;
       const savedC = localStorage.getItem('theme_c') || 100;
       const savedBackgroundHue = localStorage.getItem('background_hue') || 250;
+      const savedBackgroundSaturation = localStorage.getItem('background_saturation') || 100;
+      const savedBackgroundContrast = localStorage.getItem('background_contrast') || 100;
 
       document.getElementById('hue-slider').value = savedH;
       document.getElementById('background-hue-slider').value = savedBackgroundHue;
+      document.getElementById('background-sat-slider').value = savedBackgroundSaturation;
+      document.getElementById('background-contrast-slider').value = savedBackgroundContrast;
       document.getElementById('sat-slider').value = savedS;
       document.getElementById('contrast-slider').value = savedC;
       applyTheme();
       applyBackgroundHue();
+      applyBackgroundAdjustments();
       applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false, false);
       document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
       window.pixelWorld?.setMotionEnabled(document.getElementById('weatherAmbienceToggle').checked);
@@ -5972,7 +5998,12 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       });
 
       document.getElementById('hue-slider').addEventListener('input', applyTheme);
-      document.getElementById('background-hue-slider').addEventListener('input', applyBackgroundHue);
+      document.getElementById('background-hue-slider').addEventListener('input', () => {
+        applyBackgroundHue();
+        applyBackgroundAdjustments();
+      });
+      document.getElementById('background-sat-slider').addEventListener('input', applyBackgroundAdjustments);
+      document.getElementById('background-contrast-slider').addEventListener('input', applyBackgroundAdjustments);
       document.getElementById('sat-slider').addEventListener('input', applyTheme);
       document.getElementById('contrast-slider').addEventListener('input', applyTheme);
       document.getElementById('themePresetGrid').addEventListener('click', (event) => {
