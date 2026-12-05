@@ -4677,7 +4677,6 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       const slider = document.getElementById('background-hue-slider');
       const hue = Number.parseInt(slider.value, 10);
       document.documentElement.style.setProperty('--pixel-hue', `${hue}deg`);
-      document.getElementById('pixel-world')?.style.setProperty('filter', `hue-rotate(${hue - 250}deg) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1))`);
       localStorage.setItem('background_hue', String(hue));
     }
 
