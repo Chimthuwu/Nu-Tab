@@ -8,20 +8,20 @@ const HEADERS = {
 
 function decodeXml(value = '') {
   return value
-    .replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#39;|&apos;/g, "'")
-    .replace(/&#(\\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([\\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&#x([\da-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
     .replace(/<[^>]*>/g, '')
     .trim();
 }
 
 function tag(item, name) {
-  const match = item.match(new RegExp('<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>', 'i'));
+  const match = item.match(new RegExp('<' + name + '(?:\s[^>]*)?>([\s\S]*?)</' + name + '>', 'i'));
   return match ? decodeXml(match[1]) : '';
 }
 
@@ -32,7 +32,7 @@ function json(payload, status = 200, headers = {}) {
   });
 }
 
-export async function onRequestGet({ request }) {
+export async function onRequestGet() {
   const cache = caches.default;
   const cacheKey = new Request(CACHE_KEY);
   try {
@@ -47,7 +47,7 @@ export async function onRequestGet({ request }) {
     });
     if (!upstream.ok) return json({ error: 'World headlines are temporarily unavailable.' }, 502);
     const xml = await upstream.text();
-    const items = [...xml.matchAll(/<item\\b[^>]*>([\\s\\S]*?)</item>/gi)]
+    const items = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)]
       .slice(0, 5)
       .map(([, item]) => ({
         title: tag(item, 'title'),
@@ -56,7 +56,7 @@ export async function onRequestGet({ request }) {
         summary: tag(item, 'description'),
         source: 'BBC News'
       }))
-      .filter(item => item.title && /^https:\\/\\//i.test(item.url));
+      .filter(item => item.title && /^https:\/\//i.test(item.url));
 
     if (!items.length) return json({ error: 'No headlines were returned.' }, 502);
     const response = json({ items, updatedAt: new Date().toISOString() });
