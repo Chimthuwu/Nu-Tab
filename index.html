@@ -1151,6 +1151,24 @@
       box-shadow: 0 0 20px var(--lime-glow);
     }
 
+    /* Compact world briefing: visible preview, expandable headlines, optional legacy models. */
+    #stealth-widget.briefing-widget { width:min(390px,calc(100vw - 28px)); max-width:390px; padding:10px 13px; gap:7px; }
+    .briefing-widget .widget-header { gap:9px; flex-wrap:wrap; }
+    .briefing-widget .widget-title { flex:1 1 auto; min-width:0; gap:8px; font-size:.68rem; letter-spacing:.09em; }
+    .briefing-preview { overflow:hidden; color:var(--text-muted); font-size:.66rem; line-height:1.45; white-space:nowrap; text-overflow:ellipsis; padding-left:17px; }
+    .briefing-tabs { display:flex; gap:3px; margin-left:auto; }
+    .briefing-tab { border:1px solid transparent; border-radius:6px; padding:4px 6px; background:transparent; color:var(--text-muted); font-size:.52rem; font-weight:750; letter-spacing:.08em; cursor:pointer; }
+    .briefing-tab:hover,.briefing-tab.active { color:var(--accent-soft); background:var(--theme-hover-bg); border-color:var(--theme-hover-border); }
+    .briefing-widget .widget-content { gap:0; margin-top:5px; padding-top:5px; max-height: min(34vh,250px); }
+    .headline-item { display:grid; gap:3px; padding:9px 1px; border-bottom:1px solid rgba(255,255,255,.065); text-decoration:none; }
+    .headline-item:last-child { border-bottom:0; }
+    .headline-title { color:var(--text-primary); font-size:.68rem; line-height:1.4; font-weight:620; }
+    .headline-meta { color:var(--text-muted); font-size:.54rem; letter-spacing:.035em; }
+    .headline-item:hover .headline-title { color:var(--accent-soft); }
+    .briefing-status { color:var(--text-muted); font-size:.64rem; padding:9px 1px; }
+    @media(max-width:560px) { #stealth-widget.briefing-widget { top:10px; left:10px; width:min(350px,calc(100vw - 20px)); padding:9px 11px; } }
+
+
     .widget-header {
       display: flex;
       align-items: center;
@@ -3438,8 +3456,12 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       <div class="theme-divider"></div>
       <div class="theme-panel-heading"><span>FINE TUNE</span><small>Custom colours</small></div>
       <div class="slider-row">
-        <label>Hue</label>
-        <input type="range" id="hue-slider" min="0" max="360" value="250">
+        <label>Interface Hue</label>
+        <input type="range" id="hue-slider" min="0" max="360" value="250" aria-label="Interface hue">
+      </div>
+      <div class="slider-row">
+        <label>Background Hue</label>
+        <input type="range" id="background-hue-slider" min="0" max="360" value="250" aria-label="Background hue">
       </div>
       <div class="slider-row">
         <label>Saturation</label>
@@ -3452,17 +3474,23 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
     </div>
   </div>
 
-  <!-- STEALTH WIDGET -->
-  <div id="stealth-widget">
+  <!-- COMPACT WORLD NEWS / OPTIONAL STEALTH MODELS WIDGET -->
+  <div id="stealth-widget" class="briefing-widget">
     <div class="widget-header" id="widgetHeader">
       <div class="widget-dot"></div>
       <div class="widget-title">
-        Stealth Models <span id="stealth-count" style="opacity:0.6; font-weight:400;">(3)</span>
+        <span id="briefing-title">World News</span>
+        <span id="stealth-count" style="opacity:0.6; font-weight:400;">(…)</span>
         <span class="chevron">▼</span>
       </div>
+      <div class="briefing-tabs" role="group" aria-label="Widget content">
+        <button type="button" class="briefing-tab active" data-briefing-mode="news" aria-pressed="true">NEWS</button>
+        <button type="button" class="briefing-tab" data-briefing-mode="models" aria-pressed="false">MODELS</button>
+      </div>
     </div>
-    <div class="widget-content" id="stealth-list">
-      <!-- Injected via JS -->
+    <div class="briefing-preview" id="briefing-preview">Loading top world headlines…</div>
+    <div class="widget-content" id="stealth-list" aria-live="polite">
+      <!-- Headlines or optional Stealth Models are injected here -->
     </div>
   </div>
 
@@ -4603,7 +4631,6 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       const effectiveSaturation = Math.min(s, 100);
       const saturationBoost = Math.max(1, s / 100);
       const contrastBoost = c / 100;
-      root.style.setProperty('--pixel-hue', `${h}deg`);
       root.style.setProperty('--pixel-saturation', (s / 100).toFixed(2));
       root.style.setProperty('--pixel-contrast', (c / 100).toFixed(2));
 
@@ -4627,7 +4654,8 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       root.style.setProperty('--tile-highlight-saturation-boost', saturationBoost.toFixed(2));
       root.style.setProperty('--tile-highlight-contrast', contrastBoost.toFixed(2));
 
-      // Background and cards stay strictly dark (do not change hue)
+      // Keep the base surfaces dark; the separate Background Hue control
+      // changes only the animated wallpaper layers.
       const bgLight = Math.max(2, Math.min(10, 4 + (c - 100) * 0.05));
       root.style.setProperty('--bg-deep', `hsl(250, 15%, ${bgLight}%)`);
       root.style.setProperty('--bg-glow-1', `hsl(250, 20%, ${bgLight + 6}%)`);
@@ -4640,6 +4668,14 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       localStorage.setItem('theme_h', h);
       localStorage.setItem('theme_s', s);
       localStorage.setItem('theme_c', c);
+    }
+
+    function applyBackgroundHue() {
+      const slider = document.getElementById('background-hue-slider');
+      const hue = Number.parseInt(slider.value, 10);
+      document.documentElement.style.setProperty('--pixel-hue', `${hue}deg`);
+      document.getElementById('pixel-world')?.style.setProperty('filter', `hue-rotate(${hue - 250}deg) saturate(var(--pixel-saturation,1)) contrast(var(--pixel-contrast,1))`);
+      localStorage.setItem('background_hue', String(hue));
     }
 
     // Remove legacy task data from earlier builds.
@@ -4713,11 +4749,14 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       const savedH = localStorage.getItem('theme_h') || 250;
       const savedS = localStorage.getItem('theme_s') || 100;
       const savedC = localStorage.getItem('theme_c') || 100;
-      
+      const savedBackgroundHue = localStorage.getItem('background_hue') || 250;
+
       document.getElementById('hue-slider').value = savedH;
+      document.getElementById('background-hue-slider').value = savedBackgroundHue;
       document.getElementById('sat-slider').value = savedS;
       document.getElementById('contrast-slider').value = savedC;
       applyTheme();
+      applyBackgroundHue();
       applyAesthetic(localStorage.getItem('nu_tab_aesthetic') || 'aurora', false, false);
       document.getElementById('weatherAmbienceToggle').checked = localStorage.getItem('nu_tab_weather_ambience') !== 'false';
       window.pixelWorld?.setMotionEnabled(document.getElementById('weatherAmbienceToggle').checked);
@@ -4747,9 +4786,10 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       updateClock();
       setInterval(updateClock, 1000);
       
-      renderStealthModels(FALLBACK_STEALTH_MODELS);
-      checkStealthModels();
-      setInterval(checkStealthModels, 30 * 60 * 1000);
+      loadWorldHeadlines();
+      setInterval(() => {
+        if (briefingMode === 'news') loadWorldHeadlines();
+      }, 15 * 60 * 1000);
     });
 
 
@@ -5667,8 +5707,12 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       });
     }
 
-    // ---------- STEALTH WIDGET ----------
+    // ---------- WORLD BRIEFING / OPTIONAL STEALTH MODELS ----------
     const stealthWidget = document.getElementById('stealth-widget');
+    const briefingTitle = document.getElementById('briefing-title');
+    const briefingPreview = document.getElementById('briefing-preview');
+    let briefingMode = 'news';
+    let worldHeadlines = [];
     const stealthList = document.getElementById('stealth-list');
     const stealthCount = document.getElementById('stealth-count');
     const FALLBACK_STEALTH_MODELS = [
@@ -5724,6 +5768,75 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
 
       stealthList.replaceChildren(fragment);
       stealthCount.textContent = `(${models.length})`;
+    }
+
+    function relativeHeadlineTime(value) {
+      const date = new Date(value);
+      if (!Number.isFinite(date.getTime())) return '';
+      const minutes = Math.max(0, Math.round((Date.now() - date.getTime()) / 60000));
+      if (minutes < 60) return minutes + 'm ago';
+      const hours = Math.round(minutes / 60);
+      if (hours < 24) return hours + 'h ago';
+      return Math.round(hours / 24) + 'd ago';
+    }
+
+    function renderWorldHeadlines(items) {
+      const fragment = document.createDocumentFragment();
+      items.slice(0, 5).forEach(item => {
+        const link = document.createElement('a');
+        link.className = 'headline-item';
+        link.href = item.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        const title = document.createElement('span');
+        title.className = 'headline-title';
+        title.textContent = item.title;
+        const meta = document.createElement('span');
+        meta.className = 'headline-meta';
+        meta.textContent = [item.source || 'BBC News', relativeHeadlineTime(item.publishedAt)].filter(Boolean).join(' · ');
+        link.append(title, meta);
+        fragment.appendChild(link);
+      });
+      stealthList.replaceChildren(fragment);
+      stealthCount.textContent = '(' + items.length + ')';
+      briefingPreview.textContent = items[0]?.title || 'No headlines available right now';
+    }
+
+    async function loadWorldHeadlines() {
+      try {
+        const response = await fetch('/api/news', { headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error('News request failed: ' + response.status);
+        const payload = await response.json();
+        if (!Array.isArray(payload.items) || !payload.items.length) throw new Error('No headlines returned');
+        worldHeadlines = payload.items;
+        if (briefingMode === 'news') renderWorldHeadlines(worldHeadlines);
+      } catch (error) {
+        console.warn('World headlines unavailable:', error);
+        if (briefingMode === 'news' && !worldHeadlines.length) {
+          briefingPreview.textContent = 'World headlines are temporarily unavailable';
+          stealthList.innerHTML = '<div class="briefing-status">Could not load the news feed. Try again shortly.</div>';
+        }
+      }
+    }
+
+    function setBriefingMode(mode) {
+      briefingMode = mode === 'models' ? 'models' : 'news';
+      const isModels = briefingMode === 'models';
+      briefingTitle.textContent = isModels ? 'Stealth Models' : 'World News';
+      document.querySelectorAll('[data-briefing-mode]').forEach(button => {
+        const active = button.dataset.briefingMode === briefingMode;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      stealthWidget.classList.add('expanded');
+      if (isModels) {
+        renderStealthModels(window.currentStealthModels || FALLBACK_STEALTH_MODELS);
+        checkStealthModels();
+      } else if (worldHeadlines.length) {
+        renderWorldHeadlines(worldHeadlines);
+      } else {
+        loadWorldHeadlines();
+      }
     }
 
     function toggleWidget(e) {
@@ -5835,6 +5948,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       });
 
       document.getElementById('hue-slider').addEventListener('input', applyTheme);
+      document.getElementById('background-hue-slider').addEventListener('input', applyBackgroundHue);
       document.getElementById('sat-slider').addEventListener('input', applyTheme);
       document.getElementById('contrast-slider').addEventListener('input', applyTheme);
       document.getElementById('themePresetGrid').addEventListener('click', (event) => {
@@ -6155,8 +6269,14 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         if (e.key === 'Escape' && isBlackout) exitBlackout();
       });
 
-      // Stealth Widget
+      // World briefing: the header expands/collapses; tabs switch the content.
       document.getElementById('widgetHeader').addEventListener('click', toggleWidget);
+      document.querySelectorAll('[data-briefing-mode]').forEach(button => {
+        button.addEventListener('click', event => {
+          event.stopPropagation();
+          setBriefingMode(button.dataset.briefingMode);
+        });
+      });
 
       // Blackout
       document.getElementById('blackoutBtn').addEventListener('click', (e) => {
