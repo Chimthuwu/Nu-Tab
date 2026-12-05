@@ -21,7 +21,8 @@ function decodeXml(value = '') {
 }
 
 function tag(item, name) {
-  const match = item.match(new RegExp('<' + name + '(?:\s[^>]*)?>([\s\S]*?)</' + name + '>', 'i'));
+  const pattern = '<' + name + '(?:\\s[^>]*)?>([\\s\\S]*?)</' + name + '>';
+  const match = item.match(new RegExp(pattern, 'i'));
   return match ? decodeXml(match[1]) : '';
 }
 
