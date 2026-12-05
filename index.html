@@ -1020,11 +1020,7 @@
     }
     .category-action-icon svg { width:31px;height:31px;display:block; }
     .category-action:hover .category-action-icon { transform:translateY(-3px) scale(1.07); border-color:rgba(139,230,220,.65); box-shadow:0 0 24px var(--theme-hover-glow),0 7px 20px rgba(0,0,0,.25); }
-    .news-refresh-control { display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:6px 10px;border:1px solid rgba(145,190,205,.2);border-radius:9px;background:rgba(255,255,255,.045);color:var(--text-secondary,#a9bac5);font:inherit;font-size:.72rem;cursor:pointer; }
-    .news-refresh-control:hover { border-color:rgba(100,220,195,.5);color:#baf8ed; }
-    .news-refresh-control:disabled { opacity:.55;cursor:wait; }
-    .news-updated-label { margin-left:8px;color:var(--text-muted,#81919d);font-size:.68rem; }
-
+    
     /* ----- MAIL SHRUNK STRIP ----- */
     .mail-group {
       width: 100%;
@@ -4851,9 +4847,10 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       setInterval(updateClock, 1000);
       
       loadWorldHeadlines();
+      // Keep the feed fresh in the background, even while the models tab is selected.
       setInterval(() => {
-        if (briefingMode === 'news') loadWorldHeadlines();
-      }, 15 * 60 * 1000);
+        if (!document.hidden) loadWorldHeadlines();
+      }, 10 * 60 * 1000);
     });
 
 
@@ -5866,48 +5863,25 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       briefingPreview.textContent = items[0]?.title || 'No headlines available right now';
     }
 
-    let worldNewsUpdatedAt = null;
-    let worldNewsRefreshTimer = null;
-    let worldNewsRefreshButton = null;
-    let worldNewsUpdatedLabel = null;
-    function ensureNewsRefreshControls() {
-      if (worldNewsRefreshButton || !briefingTitle) return;
-      const host = briefingTitle.parentElement;
-      if (!host) return;
-      host.style.display = 'flex'; host.style.alignItems = 'center'; host.style.flexWrap = 'wrap';
-      worldNewsRefreshButton = document.createElement('button');
-      worldNewsRefreshButton.type = 'button'; worldNewsRefreshButton.className = 'news-refresh-control';
-      worldNewsRefreshButton.textContent = '↻ Refresh';
-      worldNewsRefreshButton.addEventListener('click', () => loadWorldHeadlines(true));
-      worldNewsUpdatedLabel = document.createElement('span');
-      worldNewsUpdatedLabel.className = 'news-updated-label'; worldNewsUpdatedLabel.setAttribute('aria-live','polite');
-      host.append(worldNewsRefreshButton, worldNewsUpdatedLabel);
-    }
-    function updateNewsRefreshStatus() {
-      ensureNewsRefreshControls();
-      if (worldNewsUpdatedLabel) worldNewsUpdatedLabel.textContent = worldNewsUpdatedAt ? 'Updated ' + new Date(worldNewsUpdatedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : 'Not yet refreshed';
-    }
-    async function loadWorldHeadlines(force = false) {
-      ensureNewsRefreshControls();
-      if (worldNewsRefreshButton) { worldNewsRefreshButton.disabled = true; worldNewsRefreshButton.textContent = '↻ Updating…'; }
+    let worldNewsRefreshInFlight = false;
+    async function loadWorldHeadlines() {
+      if (worldNewsRefreshInFlight) return;
+      worldNewsRefreshInFlight = true;
       try {
-        const response = await fetch('/api/news' + (force ? '?refresh=1' : ''), { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        const response = await fetch('/api/news', { headers: { Accept: 'application/json' }, cache: 'no-store' });
         if (!response.ok) throw new Error('News request failed: ' + response.status);
         const payload = await response.json();
         if (!Array.isArray(payload.items) || !payload.items.length) throw new Error('No headlines returned');
         worldHeadlines = payload.items;
-        worldNewsUpdatedAt = payload.updatedAt || new Date().toISOString();
-        updateNewsRefreshStatus();
         if (briefingMode === 'news') renderWorldHeadlines(worldHeadlines);
       } catch (error) {
         console.warn('World headlines unavailable:', error);
-        if (worldNewsUpdatedLabel) worldNewsUpdatedLabel.textContent = worldNewsUpdatedAt ? 'Refresh failed · showing previous update' : 'Refresh failed';
         if (briefingMode === 'news' && !worldHeadlines.length) {
           briefingPreview.textContent = 'World headlines are temporarily unavailable';
-          stealthList.innerHTML = '<div class="briefing-status">Could not load the news feed. Try again shortly.</div>';
+          stealthList.innerHTML = '<div class="briefing-status">Could not load the news feed. News will retry automatically.</div>';
         }
       } finally {
-        if (worldNewsRefreshButton) { worldNewsRefreshButton.disabled = false; worldNewsRefreshButton.textContent = '↻ Refresh'; }
+        worldNewsRefreshInFlight = false;
       }
     }
 
