@@ -33,9 +33,9 @@ function json(payload, status = 200, headers = {}) {
   });
 }
 
-export async function onRequestGet() {
+export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(CACHE_KEY);
+  const cacheKey = new Request(new URL('/api/news?cache=world-headlines-v1', request.url));
   try {
     const cached = await cache.match(cacheKey);
     if (cached) return cached;
