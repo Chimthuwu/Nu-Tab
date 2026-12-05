@@ -1,7 +1,7 @@
 const FEED_URL = 'https://feeds.bbci.co.uk/news/world/rss.xml';
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
-  'Cache-Control': 'public, max-age=600',
+  'Cache-Control': 'public, max-age=300',
   'X-Content-Type-Options': 'nosniff'
 };
 
@@ -34,16 +34,22 @@ function json(payload, status = 200, headers = {}) {
 
 export async function onRequestGet({ request }) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL('/api/news?cache=world-headlines-v1', request.url));
-  try {
-    const cached = await cache.match(cacheKey);
-    if (cached) return cached;
-  } catch (_) {}
+  const forceRefresh = new URL(request.url).searchParams.get('refresh') === '1';
+  const cacheKey = new Request(new URL('/api/news?cache=world-headlines-v2', request.url));
+  if (!forceRefresh) {
+    try {
+      const cached = await cache.match(cacheKey);
+      if (cached) return cached;
+    } catch (_) {}
+  }
 
   try {
-    const upstream = await fetch(FEED_URL, {
+    // A unique upstream URL bypasses Cloudflare's cached RSS response on manual
+    // and scheduled refreshes instead of merely bypassing our Worker cache.
+    const feedUrl = forceRefresh ? FEED_URL + '?_=' + Date.now() : FEED_URL;
+    const upstream = await fetch(feedUrl, {
       headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
-      cf: { cacheTtl: 600, cacheEverything: true }
+      ...(forceRefresh ? {} : { cf: { cacheTtl: 300, cacheEverything: true } })
     });
     if (!upstream.ok) return json({ error: 'World headlines are temporarily unavailable.' }, 502);
     const xml = await upstream.text();
@@ -60,7 +66,9 @@ export async function onRequestGet({ request }) {
 
     if (!items.length) return json({ error: 'No headlines were returned.' }, 502);
     const response = json({ items, updatedAt: new Date().toISOString() });
-    try { await cache.put(cacheKey, response.clone()); } catch (_) {}
+    if (!forceRefresh) {
+      try { await cache.put(cacheKey, response.clone()); } catch (_) {}
+    }
     return response;
   } catch (_) {
     return json({ error: 'Could not reach the world news feed.' }, 502);
