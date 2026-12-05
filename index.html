@@ -907,6 +907,7 @@
     /* ----- BENTO DASHBOARD LAYOUT ----- */
     .dashboard-container {
       display: flex;
+      min-width: 0;
       flex-direction: column;
       gap: 1.5vmin;
       width: 100%;
@@ -920,12 +921,16 @@
 
     .dashboard-row {
       display: flex;
+      width: 100%;
+      min-width: 0;
       gap: 1.5vmin;
       align-items: stretch;
       justify-content: center;
     }
 
     .category-group {
+      min-width: 0;
+      max-width: 100%;
       background: rgba(18, 21, 33, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.03);
       border-radius: 2vmin;
@@ -947,6 +952,8 @@
     /* Shared grid rules for General, Mail and other tile groups. */
     .tile-grid {
       display: grid;
+      width: 100%;
+      min-width: 0;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: minmax(0, 1fr);
       gap: 1.2vmin;
@@ -1008,12 +1015,17 @@
     /* ----- MAIL SHRUNK STRIP ----- */
     .mail-group {
       width: 100%;
+      min-width: 0;
+      flex: 1 1 auto;
       padding: 1vmin 2vmin;
     }
     .mail-group .tile-grid {
-      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      min-width: 0;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .mail-group .tile {
+      min-width: 0;
       padding: 1vmin 0.5vmin;
       flex-direction: row;
       justify-content: center;
@@ -1032,9 +1044,12 @@
     }
 
     /* ----- BOTTOM GROUPS ----- */
-    .general-group { flex: 1; }
-    .dev-group { flex: 1; }
-    .ai-group { flex: 1; }
+    .general-group,
+    .dev-group,
+    .ai-group {
+      flex: 1 1 0;
+      min-width: 0;
+    }
 
     /* ----- TILE STYLES ----- */
     .tile {
