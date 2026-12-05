@@ -1857,8 +1857,15 @@
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.34), transparent);
     }
 
+    .tile:hover,
+    .tile:focus-visible,
+    .tile.motion-active {
+      /* Keep the active tile above its siblings without enlarging its grid footprint. */
+      z-index: 2;
+    }
+
     .tile:hover {
-      transform: translateY(-0.45vmin) scale(1.012);
+      transform: translateY(-0.45vmin);
       background: linear-gradient(145deg, rgba(43, 49, 76, 0.94), rgba(20, 24, 40, 0.96));
       border-color: var(--theme-hover-border);
       box-shadow:
