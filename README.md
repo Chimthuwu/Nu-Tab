@@ -1,12 +1,21 @@
 # Nu-Tab
 
-Nu-Tab is a minimal, ambient new-tab page: one fast search field, six useful world clocks, and an optional three-day local forecast. It is designed to feel quiet and immediate rather than like another dashboard to manage.
+<div align="center">
+
+### [▶ Open the live app](https://nu-tab.pages.dev/)
+
+<img src="docs/screenshots/new-tab.png" alt="Nu-Tab new tab page" width="900">
+
+</div>
+
+Nu-Tab is a minimal, ambient new-tab page: one fast search field, eight useful world clocks, and an optional three-day local forecast. It is designed to feel quiet and immediate rather than like another dashboard to manage.
 
 ## What it includes
 
 - A single, keyboard-first Qwant search field.
 - Local time and date, with a time-of-day greeting.
-- Six world clocks: New Zealand, Toronto, Zimbabwe, the United Kingdom, Japan, and Poland.
+- Eight world clocks: New Zealand, Toronto, Zimbabwe, the United Kingdom, Japan, Poland, New Orleans, and Stockholm.
+- Shortcut tiles for mail, everyday, development and AI sites, with slots to add your own.
 - Locale-aware clock formatting and explicit day offsets when a city is on a different calendar day.
 - Optional Open-Meteo weather with a three-day outlook, rain-onset estimate, and a small local cache.
 - An explicit **Use my location** action. Geolocation is not requested automatically.
