@@ -3174,6 +3174,25 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       body.motion-fx-enabled[data-motion-style] .tile:hover::after { animation:none!important; }
     }
 
+    /* Mail is a compact, tightly packed strip: keep its cards inside their
+       grid cells even when the global 3D motion styles are enabled. The rest
+       of the dashboard keeps its full hover choreography. */
+    .mail-group .tile {
+      position: relative;
+      min-width: 0;
+      transform-origin: center;
+    }
+    @media (hover:hover) and (pointer:fine) {
+      .mail-group .tile:hover,
+      body.motion-fx-enabled .mail-group .tile:hover,
+      body.motion-fx-enabled[data-motion-style] .mail-group .tile:hover {
+        z-index: 2;
+        transform: translateY(-2px) !important;
+        animation: none !important;
+        scale: 1 !important;
+      }
+    }
+
     /* AI STUDIO — calmer hierarchy, richer surfaces, proper desktop workspace scale. */
     #aiHubDialog.ai-hub-dialog {
       width:min(1380px,calc(100vw - 44px));
@@ -6296,6 +6315,9 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
           const surface=event.target?.closest?.(hoverTargets);
           if (!surface || surface.contains(event.relatedTarget)) return;
           if (!motionFxEnabled) return;
+          // Mail tiles are intentionally narrow; don't run the whole-card
+          // motion choreography on this compact strip.
+          if (surface.matches('.tile') && surface.closest('.mail-group')) return;
           let movingPart;
           if (surface.matches('.tile')) movingPart=surface.querySelector('.icon') || surface;
           else if (surface.matches('.weather')) movingPart=surface.querySelector('.weather-icon') || surface;
