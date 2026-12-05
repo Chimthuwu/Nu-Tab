@@ -1009,8 +1009,21 @@
       cursor: pointer;
     }
 
-    .category-action-icon { color: var(--accent-soft); font-size: 1.35em; line-height: 1; }
-    .category-action:hover .category-action-icon { filter: drop-shadow(0 0 7px var(--theme-hover-glow)); }
+    .category-action-icon {
+      width: clamp(42px, 5.2vmin, 58px); height: clamp(42px, 5.2vmin, 58px);
+      min-width: 42px; display:grid; place-items:center; flex:0 0 auto;
+      color:#baf8ed; border:1px solid rgba(139,230,220,.32); border-radius:15px;
+      background:linear-gradient(145deg,rgba(45,193,174,.25),rgba(105,102,224,.24));
+      box-shadow:0 7px 20px rgba(0,0,0,.25),0 0 18px rgba(70,210,190,.10);
+      font-size:1.8rem; line-height:1;
+      transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+    }
+    .category-action-icon svg { width:31px;height:31px;display:block; }
+    .category-action:hover .category-action-icon { transform:translateY(-3px) scale(1.07); border-color:rgba(139,230,220,.65); box-shadow:0 0 24px var(--theme-hover-glow),0 7px 20px rgba(0,0,0,.25); }
+    .news-refresh-control { display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:6px 10px;border:1px solid rgba(145,190,205,.2);border-radius:9px;background:rgba(255,255,255,.045);color:var(--text-secondary,#a9bac5);font:inherit;font-size:.72rem;cursor:pointer; }
+    .news-refresh-control:hover { border-color:rgba(100,220,195,.5);color:#baf8ed; }
+    .news-refresh-control:disabled { opacity:.55;cursor:wait; }
+    .news-updated-label { margin-left:8px;color:var(--text-muted,#81919d);font-size:.68rem; }
 
     /* ----- MAIL SHRUNK STRIP ----- */
     .mail-group {
@@ -3331,6 +3344,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
     .hermes-launch-shell { position:relative;padding:34px; }
     .hermes-launch-close { position:absolute;top:18px;right:18px;width:34px;height:34px;border:1px solid rgba(255,255,255,.1);border-radius:11px;background:rgba(255,255,255,.04);color:#b8c9d2;font-size:22px;cursor:pointer; }
     .hermes-launch-orb { width:52px;height:52px;display:grid;place-items:center;margin-bottom:22px;border:1px solid rgba(128,233,213,.25);border-radius:17px;background:linear-gradient(145deg,rgba(45,194,167,.2),rgba(111,105,229,.22));color:#bdf9ed;font-size:24px;box-shadow:0 12px 30px rgba(0,0,0,.22),0 0 26px rgba(62,206,179,.1); }
+    .hermes-launch-orb svg { width:34px;height:34px; }
     .hermes-launch-kicker { color:#7fe0ca;font-size:.6rem;font-weight:800;letter-spacing:.2em; }
     .hermes-launch-shell h2 { margin:10px 38px 10px 0;color:#f2fbf9;font-size:1.75rem;line-height:1.08;letter-spacing:-.06em; }
     .hermes-launch-intro { color:#9eb0bd;font-size:.8rem;line-height:1.7; }
@@ -3848,10 +3862,10 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
           </div>
           <div class="category-actions" aria-label="AI workspace actions">
             <button class="tile category-action" type="button" id="aiHubOpenAction">
-              <span class="category-action-icon">✦</span><span>AI Hub</span>
+              <span class="category-action-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="currentColor" d="M24 3 29.5 18.5 45 24 29.5 29.5 24 45 18.5 29.5 3 24 18.5 18.5Z"/><path fill="currentColor" opacity=".7" d="m39 3 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg></span><span>AI Hub</span>
             </button>
             <button class="tile category-action" type="button" id="hermesDashboardOpen">
-              <span class="category-action-icon">⌘</span><span>Hermes Dashboard</span>
+              <span class="category-action-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 37c10-2 15-7 20-15S36 9 44 8c-2 8-7 14-15 19S14 35 5 37Z"/><path d="M12 29 27 8m-9 25 21-12m-14 15 17-5M7 36l-2 8 9-2"/></svg></span><span>Hermes Dashboard</span>
             </button>
           </div>
         </div>
@@ -3967,7 +3981,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
     <dialog class="hermes-launch-dialog" id="hermesLaunchDialog" aria-labelledby="hermesLaunchTitle">
       <div class="hermes-launch-shell">
         <button class="hermes-launch-close" type="button" id="hermesLaunchClose" aria-label="Close">×</button>
-        <div class="hermes-launch-orb">⌘</div>
+        <div class="hermes-launch-orb" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 37c10-2 15-7 20-15S36 9 44 8c-2 8-7 14-15 19S14 35 5 37Z"/><path d="M12 29 27 8m-9 25 21-12m-14 15 17-5"/></svg></div>
         <div class="hermes-launch-kicker">LOCAL INTEGRATION / WINDOWS</div>
         <h2 id="hermesLaunchTitle">Make Hermes one click away.</h2>
         <p class="hermes-launch-intro">Hermes Dashboard is a local service. Nu-Tab cannot start a Windows process directly from a normal browser tab, so this small per-user helper gives the button a safe hand-off to Windows.</p>
@@ -5852,20 +5866,48 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       briefingPreview.textContent = items[0]?.title || 'No headlines available right now';
     }
 
-    async function loadWorldHeadlines() {
+    let worldNewsUpdatedAt = null;
+    let worldNewsRefreshTimer = null;
+    let worldNewsRefreshButton = null;
+    let worldNewsUpdatedLabel = null;
+    function ensureNewsRefreshControls() {
+      if (worldNewsRefreshButton || !briefingTitle) return;
+      const host = briefingTitle.parentElement;
+      if (!host) return;
+      host.style.display = 'flex'; host.style.alignItems = 'center'; host.style.flexWrap = 'wrap';
+      worldNewsRefreshButton = document.createElement('button');
+      worldNewsRefreshButton.type = 'button'; worldNewsRefreshButton.className = 'news-refresh-control';
+      worldNewsRefreshButton.textContent = '↻ Refresh';
+      worldNewsRefreshButton.addEventListener('click', () => loadWorldHeadlines(true));
+      worldNewsUpdatedLabel = document.createElement('span');
+      worldNewsUpdatedLabel.className = 'news-updated-label'; worldNewsUpdatedLabel.setAttribute('aria-live','polite');
+      host.append(worldNewsRefreshButton, worldNewsUpdatedLabel);
+    }
+    function updateNewsRefreshStatus() {
+      ensureNewsRefreshControls();
+      if (worldNewsUpdatedLabel) worldNewsUpdatedLabel.textContent = worldNewsUpdatedAt ? 'Updated ' + new Date(worldNewsUpdatedAt).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : 'Not yet refreshed';
+    }
+    async function loadWorldHeadlines(force = false) {
+      ensureNewsRefreshControls();
+      if (worldNewsRefreshButton) { worldNewsRefreshButton.disabled = true; worldNewsRefreshButton.textContent = '↻ Updating…'; }
       try {
-        const response = await fetch('/api/news', { headers: { Accept: 'application/json' } });
+        const response = await fetch('/api/news' + (force ? '?refresh=1' : ''), { headers: { Accept: 'application/json' }, cache: 'no-store' });
         if (!response.ok) throw new Error('News request failed: ' + response.status);
         const payload = await response.json();
         if (!Array.isArray(payload.items) || !payload.items.length) throw new Error('No headlines returned');
         worldHeadlines = payload.items;
+        worldNewsUpdatedAt = payload.updatedAt || new Date().toISOString();
+        updateNewsRefreshStatus();
         if (briefingMode === 'news') renderWorldHeadlines(worldHeadlines);
       } catch (error) {
         console.warn('World headlines unavailable:', error);
+        if (worldNewsUpdatedLabel) worldNewsUpdatedLabel.textContent = worldNewsUpdatedAt ? 'Refresh failed · showing previous update' : 'Refresh failed';
         if (briefingMode === 'news' && !worldHeadlines.length) {
           briefingPreview.textContent = 'World headlines are temporarily unavailable';
           stealthList.innerHTML = '<div class="briefing-status">Could not load the news feed. Try again shortly.</div>';
         }
+      } finally {
+        if (worldNewsRefreshButton) { worldNewsRefreshButton.disabled = false; worldNewsRefreshButton.textContent = '↻ Refresh'; }
       }
     }
 
