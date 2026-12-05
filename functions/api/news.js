@@ -1,5 +1,4 @@
 const FEED_URL = 'https://feeds.bbci.co.uk/news/world/rss.xml';
-const CACHE_KEY = 'https://nu-tab.pages.dev/api/news?cache=world-headlines-v1';
 const HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'public, max-age=600',
