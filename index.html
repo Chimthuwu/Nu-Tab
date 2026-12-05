@@ -5928,6 +5928,10 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         renderWorldHeadlines(worldHeadlines);
       } else {
         loadWorldHeadlines();
+       if (worldNewsRefreshTimer) clearInterval(worldNewsRefreshTimer);
+       worldNewsRefreshTimer = setInterval(() => {
+         if (!document.hidden) loadWorldHeadlines(true);
+       }, 10 * 60 * 1000);
       }
     }
 
