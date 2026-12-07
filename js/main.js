@@ -770,7 +770,7 @@
           slot.append(link,remove);
         }else{
           const tile=document.createElement('div');tile.className='tile';
-          const plus=document.createElement('button');plus.type='button';plus.className='icon custom-site-plus';plus.textContent='+';
+          const plus=document.createElement('button');plus.type='button';plus.className='icon custom-site-plus';plus.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
           plus.setAttribute('aria-label','Add a website to this tile');plus.title='Add website';
           plus.addEventListener('click',()=>openCustomSiteDialog(key));
           const label=document.createElement('span');label.textContent='Add website';
