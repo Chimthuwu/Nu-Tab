@@ -2,11 +2,7 @@
 (() => {
   const query = [
     '.tile',
-    '.world-clock',
-    '.weather',
-    '.weather-panel',
     '.action-btn',
-    '.search-engine-btn',
     '.theme-preset',
     '.wallpaper-preset'
   ].join(',');

@@ -2226,7 +2226,7 @@
 
       // Entrance choreography returns as small, tactile hover gestures across the UI.
       if (canUsePointerMotion && Element.prototype.animate) {
-        const hoverTargets = '.tile, .weather, .world-clock, .search-form, .search-engine-btn, .action-btn';
+        const hoverTargets = '.tile, .action-btn';  // weather, clocks and search stay still
         const hoverVariants = [
           [{transform:'translateY(0) rotate(0) scale(1)'},{transform:'translateY(-4px) rotate(-3deg) scale(1.12)'},{transform:'translateY(0) rotate(0) scale(1)'}],
           [{transform:'perspective(500px) rotateY(0)'},{transform:'perspective(500px) rotateY(22deg) scale(1.08)'},{transform:'perspective(500px) rotateY(0)'}],
@@ -2240,9 +2240,6 @@
           if (!motionFxEnabled) return;
           let movingPart;
           if (surface.matches('.tile')) movingPart=surface.querySelector('.icon') || surface;
-          else if (surface.matches('.weather')) movingPart=surface.querySelector('.weather-icon') || surface;
-          else if (surface.matches('.world-clock')) movingPart=surface.querySelector('.wc-time') || surface;
-          else if (surface.matches('.search-form')) movingPart=surface.querySelector('input') || surface;
           else movingPart=surface;
           const previous=hoverAnimations.get(movingPart);
           if (previous) previous.cancel();
