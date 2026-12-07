@@ -2142,12 +2142,12 @@
         const motionTargets = '.tile, .weather, .world-clock, .search-form, .search-engine-btn, .action-btn';
         const trailStyles = ['prism','comet','plasma','glitch'];
         let previousPointer = null;
-        let fastSweep = { lastAt:0, seen:new Set(), pending:[] };
-        const resetFastSweep = () => { fastSweep = { lastAt:0, seen:new Set(), pending:[] }; };
+        let fastSweep = { lastAt:0, seen:new Set() };
+        const resetFastSweep = () => { fastSweep = { lastAt:0, seen:new Set() }; };
         const hyperTimers = new WeakMap();
         const hyperFrames = new WeakMap();
         const igniteHyperTarget = (entry) => {
-          const {target,dx,dy,speed,now} = entry;
+          const {target,dx,dy,speed} = entry;
           if (!hyperspeedEnabled || !target?.isConnected) return;
           const direction = Math.atan2(dy,dx)*180/Math.PI;
           const backgroundHue = Number.parseInt(document.getElementById('background-hue-slider')?.value || '250',10);
@@ -2203,11 +2203,7 @@
           if (speed>.32 && !fastSweep.seen.has(target)) {
             fastSweep.lastAt=now;
             fastSweep.seen.add(target);
-            fastSweep.pending.push({target,dx,dy,speed,now});
-            if (fastSweep.seen.size>=2) {
-              fastSweep.pending.forEach(igniteHyperTarget);
-              fastSweep.pending.length=0;
-            }
+            igniteHyperTarget({target,dx,dy,speed});
           }
         };
         // Coalesce high-frequency pointer events to one geometry/style pass per frame.
