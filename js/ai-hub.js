@@ -6,7 +6,28 @@
     const KEY_STORAGE = 'nu_tab_ai_keys_v1';
     const MODEL_DEFAULTS = {openai:'gpt-4.1-mini',gemini:'gemini-2.5-flash',anthropic:'claude-sonnet-5-5',openrouter:'openai/gpt-4.1-mini'};
     const PROVIDER_LABELS = {openai:'OpenAI',gemini:'Gemini',anthropic:'Claude',openrouter:'OpenRouter'};
-    let keys = read(KEY_STORAGE, {});
+    // Stored either as plain {provider: key} or, with a passphrase, {v:1, salt, iv, data}.
+    const stored = read(KEY_STORAGE, {});
+    let vault = stored.data ? stored : null;
+    let keys = vault ? {} : stored;
+    let passphrase = '';
+    const toBase64 = bytes => btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''));
+    const fromBase64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
+    async function deriveKey(secret, salt) {
+      const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:600000, hash:'SHA-256'}, material, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+    }
+    async function seal(value, secret) {
+      const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+      const data = await crypto.subtle.encrypt({name:'AES-GCM', iv}, await deriveKey(secret, salt), new TextEncoder().encode(JSON.stringify(value)));
+      return {v:1, salt:toBase64(salt), iv:toBase64(iv), data:toBase64(new Uint8Array(data))};
+    }
+    async function unseal(box, secret) {
+      const plain = await crypto.subtle.decrypt({name:'AES-GCM', iv:fromBase64(box.iv)}, await deriveKey(secret, fromBase64(box.salt)), fromBase64(box.data));
+      return JSON.parse(new TextDecoder().decode(plain));
+    }
+    const locked = () => !!vault && !passphrase;
+    const keyStatus = message => { $('aiHubKeyStatus').textContent = message; };
     let chats = read(STORAGE, []);
     let currentId = null;
     let busy = false;
@@ -45,9 +66,9 @@
     function provider() { return $('aiHubProvider').value; }
     function updateProviderState() {
       const ready = !!(keys[provider()] || '').trim();
-      $('aiHubProviderState').textContent = ready ? '● API key saved' : '○ API key not set';
+      $('aiHubProviderState').textContent = locked() ? '🔒 Keys locked' : ready ? '● API key saved' : '○ API key not set';
       $('aiHubProviderState').classList.toggle('ready', ready);
-      $('aiHubComposerHint').textContent = ready ? 'Your key is stored locally in this browser.' : 'Add an API key in ⚙ API keys to start chatting.';
+      $('aiHubComposerHint').textContent = locked() ? 'Unlock your keys in ⚙ API keys to start chatting.' : ready ? 'Your key is stored locally in this browser.' : 'Add an API key in ⚙ API keys to start chatting.';
       $('aiHubSend').disabled = busy;
     }
     function loadKeyInputs() {
@@ -55,11 +76,34 @@
       $('aiHubKeyGemini').value = keys.gemini || '';
       $('aiHubKeyAnthropic').value = keys.anthropic || '';
       $('aiHubKeyOpenRouter').value = keys.openrouter || '';
+      $('aiHubUnlock').hidden = !locked();
+      $('aiHubSaveKeys').disabled = locked();
+      keyStatus(locked() ? 'Keys are encrypted. Enter your passphrase and press Unlock.' : vault ? 'Keys are encrypted and unlocked in this tab.' : 'Keys are not encrypted. Add a passphrase and press Save keys.');
     }
-    function saveKeys() {
-      keys = {openai:$('aiHubKeyOpenAI').value.trim(),gemini:$('aiHubKeyGemini').value.trim(),anthropic:$('aiHubKeyAnthropic').value.trim(),openrouter:$('aiHubKeyOpenRouter').value.trim()};
-      try { localStorage.setItem(KEY_STORAGE, JSON.stringify(keys)); } catch (_) { alert('Could not save keys in this browser. Check local storage permissions.'); return; }
+    async function saveKeys() {
+      if (locked()) return;
+      const next = {openai:$('aiHubKeyOpenAI').value.trim(),gemini:$('aiHubKeyGemini').value.trim(),anthropic:$('aiHubKeyAnthropic').value.trim(),openrouter:$('aiHubKeyOpenRouter').value.trim()};
+      const secret = $('aiHubPassphrase').value || passphrase;
+      if (secret && secret.length < 8) { keyStatus('Use a passphrase of at least 8 characters.'); return; }
+      try {
+        const box = secret ? await seal(next, secret) : null;
+        localStorage.setItem(KEY_STORAGE, JSON.stringify(box || next));
+        vault = box; passphrase = secret; keys = next;
+      } catch (_) { keyStatus('Could not save keys in this browser. Check local storage permissions.'); return; }
+      $('aiHubPassphrase').value = '';
       $('aiHubKeyPanel').classList.remove('open'); updateProviderState();
+    }
+    async function unlockKeys() {
+      const secret = $('aiHubPassphrase').value;
+      if (!locked() || !secret) return;
+      try { keys = await unseal(vault, secret); } catch (_) { keyStatus('Wrong passphrase.'); return; }
+      passphrase = secret; $('aiHubPassphrase').value = '';
+      loadKeyInputs(); updateProviderState();
+    }
+    function forgetKeys() {
+      try { localStorage.removeItem(KEY_STORAGE); } catch (_) {}
+      keys = {}; vault = null; passphrase = ''; $('aiHubPassphrase').value = '';
+      loadKeyInputs(); updateProviderState();
     }
     function addMessage(role, content, extra={}, chat=current()) {
       if (!chat) return;
@@ -133,6 +177,7 @@
     }
     async function streamProvider(messages,onDelta,signal) {
       const p=provider(), key=(keys[p]||'').trim(), model=$('aiHubModel').value.trim() || MODEL_DEFAULTS[p];
+      if(locked()) throw new Error('Unlock your keys using ⚙ API keys first.');
       if(!key) throw new Error('Add your '+PROVIDER_LABELS[p]+' API key using ⚙ API keys first.');
       if(p==='openai' || p==='openrouter') {
         const base=p==='openai'?'https://api.openai.com/v1':'https://openrouter.ai/api/v1';
@@ -250,6 +295,9 @@
     $('aiHubProvider').addEventListener('change',()=>{$('aiHubModel').value=MODEL_DEFAULTS[provider()];updateProviderState();});
     $('aiHubKeysToggle').addEventListener('click',()=>{$('aiHubKeyPanel').classList.toggle('open');loadKeyInputs();});
     $('aiHubSaveKeys').addEventListener('click',saveKeys);
+    $('aiHubUnlock').addEventListener('click',unlockKeys);
+    $('aiHubForgetKeys').addEventListener('click',forgetKeys);
+    $('aiHubPassphrase').addEventListener('keydown',event=>{if(event.key==='Enter')(locked()?unlockKeys:saveKeys)();});
     if(!currentId && chats.length) currentId=chats[0].id;
     renderAll();
   })();
