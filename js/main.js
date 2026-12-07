@@ -2148,7 +2148,7 @@
         const hyperFrames = new WeakMap();
         const igniteHyperTarget = (entry) => {
           const {target,dx,dy,speed,now} = entry;
-          if (!hyperspeedEnabled || !motionFxEnabled || !target?.isConnected) return;
+          if (!hyperspeedEnabled || !target?.isConnected) return;
           const direction = Math.atan2(dy,dx)*180/Math.PI;
           const backgroundHue = Number.parseInt(document.getElementById('background-hue-slider')?.value || '250',10);
           const hue = hyperspeedRainbowEnabled ? (190+direction+Math.min(145,speed*55)+Math.random()*48+720)%360 : (Number.isFinite(backgroundHue) ? backgroundHue : 250);
@@ -2178,7 +2178,7 @@
         let pointerFrame = 0;
         let latestPointer = null;
         const processPointerMove = (point) => {
-          if (!motionFxEnabled) { previousPointer=null; resetFastSweep(); return; }
+          if (!motionFxEnabled && !rainbowLightsEnabled && !hyperspeedEnabled) { previousPointer=null; resetFastSweep(); return; }
           const now = point.timeStamp || performance.now();
           const dx = previousPointer ? point.clientX-previousPointer.x : 0;
           const dy = previousPointer ? point.clientY-previousPointer.y : 0;
