@@ -44,6 +44,7 @@
     }
     function current() { return chats.find(chat => chat.id === currentId); }
     function newChat() {
+      $('aiHubKeyPanel').classList.remove('open');
       // Reuse an untouched blank chat instead of stacking up empty ones.
       const blank = chat => !chat.messages.length && chat.title === 'New conversation' && !chat.category;
       const existing = chats.find(chat => chat.id === currentId && blank(chat)) || chats.find(blank);
@@ -96,7 +97,7 @@
       const {aiChat, aiEdit, aiDelete} = button.dataset;
       if (aiDelete && aiDelete === confirmDeleteId) return deleteChat(aiDelete);
       confirmDeleteId = aiDelete || null;
-      if (aiChat) { currentId = aiChat; editingId = null; return renderAll(); }
+      if (aiChat) { currentId = aiChat; editingId = null; $('aiHubKeyPanel').classList.remove('open'); return renderAll(); }
       editingId = aiEdit || null;
       renderHistory();
       if (aiEdit) $('aiHubHistory').querySelector('input[name="title"]').select();
