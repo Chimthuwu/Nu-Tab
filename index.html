@@ -2821,7 +2821,7 @@
       to { transform:translateY(-3px) scale(1.19); }
     }
 
-    /* Hyperspeed mode keeps idle hover restrained; only fast passes ignite colour. */
+    /* Hyperspeed mode keeps idle hover restrained; colour ignites once on entry. */
     body.motion-fx-enabled[data-tile-fx="hyperspeed"] .tile:hover::before {
       animation:none;
       filter:none;
@@ -3089,7 +3089,7 @@
 @keyframes nuActionWiggle{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-4px) rotate(-7deg)}68%{transform:translateY(-1px) rotate(5deg)}100%{transform:translateY(0) rotate(0)}}
 /* Non-tile dashboard surfaces receive the same hyperspeed streak treatment. */
 body.motion-fx-enabled .world-clock.hyperdrive,body.motion-fx-enabled .search-form.hyperdrive,body.motion-fx-enabled .search-engine-btn.hyperdrive,body.motion-fx-enabled .weather.hyperdrive,body.motion-fx-enabled .action-btn.hyperdrive{position:relative;z-index:12;border-color:hsl(var(--hyper-hue,190) 100% 76% / .95)!important;box-shadow:0 0 0 1px hsl(var(--hyper-hue,190) 100% 76% / .65) inset,0 0 24px hsl(var(--hyper-hue,190) 100% 65% / .7),0 0 54px hsl(var(--hyper-hue-alt,330) 100% 65% / .42)!important;filter:saturate(1.8) brightness(1.12)}
-body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .search-form.hyperdrive::after,body.motion-fx-enabled .search-engine-btn.hyperdrive::after,body.motion-fx-enabled .weather.hyperdrive::after,body.motion-fx-enabled .action-btn.hyperdrive::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(105deg,transparent 10%,hsl(var(--hyper-hue-alt,330) 100% 72% / .12) 34%,hsl(var(--hyper-hue,190) 100% 72% / .58) 50%,transparent 72%);animation:nuHyperSweepSurface 850ms cubic-bezier(.12,.78,.18,1) both}
+body.hyperspeed-enabled .world-clock.hyperdrive::after,body.hyperspeed-enabled .search-form.hyperdrive::after,body.hyperspeed-enabled .search-engine-btn.hyperdrive::after,body.hyperspeed-enabled .weather.hyperdrive::after,body.hyperspeed-enabled .action-btn.hyperdrive::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(105deg,transparent 10%,hsl(var(--hyper-hue-alt,330) 100% 72% / .12) 34%,hsl(var(--hyper-hue,190) 100% 72% / .58) 50%,transparent 72%);animation:nuHyperSweepSurface 850ms cubic-bezier(.12,.78,.18,1) both}
 @keyframes nuHyperSweepSurface{0%{transform:translateX(-110%);opacity:0}20%{opacity:1}100%{transform:translateX(110%);opacity:0}}
 
 
@@ -3488,7 +3488,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
       <label class="weather-ambience-toggle motion-fx-toggle">
         <input type="checkbox" id="hyperspeedToggle">
         <i class="toggle-track"></i>
-        <span><b>Hyperspeed colour trails</b><small>Ignite every dashboard surface when you sweep fast</small></span>
+        <span><b>Hyperspeed colour trails</b><small>Ignite dashboard surfaces as you hover them</small></span>
       </label>
       <label class="weather-ambience-toggle motion-fx-toggle">
         <input type="checkbox" id="hyperspeedRainbowToggle">
@@ -3496,7 +3496,7 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
         <span><b>Rainbow trail colours</b><small>Cycle through hues; switch off to use your Background Hue setting</small></span>
       </label>
       <div class="motion-fx-mode-setting">
-        <label for="hyperspeedStyle"><b>Hyperspeed trail style</b><small>Choose the visual signature of each fast sweep</small></label>
+        <label for="hyperspeedStyle"><b>Hyperspeed trail style</b><small>Choose the visual signature of each trail</small></label>
         <select id="hyperspeedStyle" aria-label="Hyperspeed trail style">
           <option value="prism">Prism Slash</option>
           <option value="comet">Comet Rush</option>

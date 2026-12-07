@@ -2137,13 +2137,12 @@
 
       playDashboardEntrance();
 
-      // Shared sweep detector: use elementFromPoint so nested text/icons never break target detection.
+      // Shared pointer tracker: use elementFromPoint so nested text/icons never break target detection.
       if (canUsePointerMotion) {
         const motionTargets = '.tile, .weather, .world-clock, .search-form, .search-engine-btn, .action-btn';
         const trailStyles = ['prism','comet','plasma','glitch'];
         let previousPointer = null;
-        let fastSweep = { lastAt:0, seen:new Set() };
-        const resetFastSweep = () => { fastSweep = { lastAt:0, seen:new Set() }; };
+        let litTarget = null;  // fire once per visit, not on every move
         const hyperTimers = new WeakMap();
         const hyperFrames = new WeakMap();
         const igniteHyperTarget = (entry) => {
@@ -2178,7 +2177,7 @@
         let pointerFrame = 0;
         let latestPointer = null;
         const processPointerMove = (point) => {
-          if (!motionFxEnabled && !rainbowLightsEnabled && !hyperspeedEnabled) { previousPointer=null; resetFastSweep(); return; }
+          if (!motionFxEnabled && !rainbowLightsEnabled && !hyperspeedEnabled) { previousPointer=null; litTarget=null; return; }
           const now = point.timeStamp || performance.now();
           const dx = previousPointer ? point.clientX-previousPointer.x : 0;
           const dy = previousPointer ? point.clientY-previousPointer.y : 0;
@@ -2187,10 +2186,7 @@
           previousPointer = {x:point.clientX,y:point.clientY,time:now};
           const underPointer = document.elementFromPoint(point.clientX,point.clientY);
           const target = underPointer?.closest?.(motionTargets);
-          if (!target) {
-            if (fastSweep.lastAt && now-fastSweep.lastAt>560) resetFastSweep();
-            return;
-          }
+          if (!target) { litTarget=null; return; }
           const rect = target.getBoundingClientRect();
           const x = ((point.clientX-rect.left)/Math.max(1,rect.width))*100;
           const y = ((point.clientY-rect.top)/Math.max(1,rect.height))*100;
@@ -2198,11 +2194,9 @@
           target.style.setProperty('--tile-light-y',y.toFixed(1)+'%');
           target.style.setProperty('--tile-tilt-x',(((x-50)/50)*5.5).toFixed(2)+'deg');
           target.style.setProperty('--tile-tilt-y',(((50-y)/50)*5.5).toFixed(2)+'deg');
-          if (!hyperspeedEnabled) { resetFastSweep(); return; }
-          if (fastSweep.lastAt && now-fastSweep.lastAt>560) resetFastSweep();
-          if (speed>.32 && !fastSweep.seen.has(target)) {
-            fastSweep.lastAt=now;
-            fastSweep.seen.add(target);
+          if (!hyperspeedEnabled) { litTarget=null; return; }
+          if (target !== litTarget) {
+            litTarget=target;
             igniteHyperTarget({target,dx,dy,speed});
           }
         };
@@ -2220,6 +2214,7 @@
         document.addEventListener('pointerout',(event) => {
           const target = event.target?.closest?.(motionTargets);
           if (target && !target.contains(event.relatedTarget)) {
+            litTarget=null;
             target.style.removeProperty('--tile-light-x');
             target.style.removeProperty('--tile-light-y');
             target.style.removeProperty('--tile-tilt-x');
