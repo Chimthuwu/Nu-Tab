@@ -216,7 +216,26 @@ export async function onRequest(context) {
 
   if (request.method === 'POST' && action === 'disconnect') {
     if (!validOrigin(request)) return jsonResponse({ error: 'Invalid request origin.' }, 403);
-    return jsonResponse({ connected: false }, 200, { 'Set-Cookie': clearCookieHeader(SESSION_COOKIE) });
+    // Revoke the token at GitHub too; the cookie is cleared even if that fails.
+    const session = await unsealSession(readCookies(request)[SESSION_COOKIE], githubSessionSecret);
+    let revoked = false;
+    if (session && githubClientId && githubClientSecret) {
+      try {
+        const response = await fetch('https://api.github.com/applications/' + encodeURIComponent(githubClientId) + '/token', {
+          method: 'DELETE',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            Authorization: 'Basic ' + btoa(githubClientId + ':' + githubClientSecret),
+            'Content-Type': 'application/json',
+            'X-GitHub-Api-Version': API_VERSION,
+            'User-Agent': 'Nu-Tab-Repository-Workspace'
+          },
+          body: JSON.stringify({ access_token: session.access_token })
+        });
+        revoked = response.status === 204;
+      } catch (_) {}
+    }
+    return jsonResponse({ connected: false, revoked }, 200, { 'Set-Cookie': clearCookieHeader(SESSION_COOKIE) });
   }
 
   if (request.method === 'GET' && action === 'status') {

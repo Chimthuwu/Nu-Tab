@@ -30,12 +30,24 @@ function sydneyDateTime(date = new Date()) {
   };
 }
 
+// Best-effort per-IP limit. It is per Worker instance; use a Cloudflare
+// rate limiting rule for a hard guarantee.
+const hits = new Map();
+function rateLimited(request, limit = 60) {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const entry = hits.get(ip);
+  if (!entry || now - entry.start > 60000) { hits.set(ip, { start: now, count: 1 }); return false; }
+  return ++entry.count > limit;
+}
+
 export async function onRequestGet(context) {
   const { request, env } = context;
   const incoming = new URL(request.url);
 
-  if (!env.TFNSW_API_KEY) {
-    return jsonResponse({ error: 'Transport service is not configured.' }, 503);
+  if (rateLimited(request)) {
+    return jsonResponse({ error: 'Too many requests. Try again shortly.' }, 429, { 'Retry-After': '60' });
   }
 
   const action = incoming.searchParams.get('action');
@@ -58,7 +70,7 @@ export async function onRequestGet(context) {
       ttl = 300;
     } else {
       const stopId = (incoming.searchParams.get('stop_id') || '').trim();
-      if (!/^\\d{1,15}$/.test(stopId)) return jsonResponse({ error: 'A valid global stop ID is required.' }, 400);
+      if (!/^\d{1,15}$/.test(stopId)) return jsonResponse({ error: 'A valid global stop ID is required.' }, 400);
       path = 'stops/' + encodeURIComponent(stopId) + '/departures';
       params.set('next', '7200');
       params.set('limit', '40');
@@ -106,7 +118,7 @@ export async function onRequestGet(context) {
             departureTimeEstimated: event.estimated_utc || event.estimated_local || null,
             departureTimePlanned: event.scheduled_utc || event.scheduled_local || dep.departure_time || null,
             departureTime: time,
-            platform: stop.platform_code || stop.stop_code || stop.stop_name || '',
+            platform: stop.platform_code || '',
             transportation: {
               destination: { name: dep.stop_headsign || dep.trip?.trip_headsign || route.route_long_name || route.route_short_name || 'Service' },
               number: dep.trip?.trip_short_name || route.route_short_name || ''
@@ -122,6 +134,10 @@ export async function onRequestGet(context) {
     } catch (_) {
       return jsonResponse({ error: 'Could not reach the global transport provider.' }, 502);
     }
+  }
+
+  if (!env.TFNSW_API_KEY) {
+    return jsonResponse({ error: 'Transport service is not configured.' }, 503);
   }
 
   const params = new URLSearchParams();

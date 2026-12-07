@@ -1,0 +1,255 @@
+  (() => {
+    const $ = id => document.getElementById(id);
+    const dialog = $('aiHubDialog');
+    if (!dialog) return;
+    const STORAGE = 'nu_tab_ai_hub_v1';
+    const KEY_STORAGE = 'nu_tab_ai_keys_v1';
+    const MODEL_DEFAULTS = {openai:'gpt-4.1-mini',gemini:'gemini-2.5-flash',anthropic:'claude-sonnet-5-5',openrouter:'openai/gpt-4.1-mini'};
+    const PROVIDER_LABELS = {openai:'OpenAI',gemini:'Gemini',anthropic:'Claude',openrouter:'OpenRouter'};
+    let keys = read(KEY_STORAGE, {});
+    let chats = read(STORAGE, []);
+    let currentId = null;
+    let busy = false;
+    const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    function read(key, fallback) { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch (_) { return fallback; } }
+    function save() {
+      const write = list => { try { localStorage.setItem(STORAGE, JSON.stringify(list)); return true; } catch (_) { return false; } };
+      let list = chats.slice(0,40);
+      if (write(list)) return;
+      // Storage is full: drop attachment text first, then the oldest chats.
+      list = list.map(chat => ({...chat, messages: chat.messages.map(m => m.attachments?.length ? {...m, content: m.displayContent || ''} : m)}));
+      while (!write(list) && list.length > 1) list.pop();
+      $('aiHubComposerHint').textContent = 'Browser storage is full. Attachment text or older chats were not saved.';
+    }
+    function current() { return chats.find(chat => chat.id === currentId); }
+    function newChat() {
+      const chat = {id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), title:'New conversation', updatedAt:Date.now(), messages:[]};
+      chats.unshift(chat); currentId = chat.id; save(); renderAll(); $('aiHubPrompt').focus();
+    }
+    function renderHistory() {
+      $('aiHubHistory').innerHTML = chats.map(chat => '<button type="button" data-ai-chat="' + esc(chat.id) + '" class="' + (chat.id === currentId ? 'active' : '') + '">' + esc(chat.title || 'New conversation') + '</button>').join('') || '<div style="padding:8px;color:#6f8198;font-size:.65rem">Your chats will appear here.</div>';
+      $('aiHubHistory').querySelectorAll('[data-ai-chat]').forEach(button => button.addEventListener('click', () => { currentId=button.dataset.aiChat; renderAll(); }));
+    }
+    function renderMessages() {
+      const chat = current();
+      if (!chat || !chat.messages.length) {
+        $('aiHubMessages').innerHTML = '<div class="ai-hub-welcome"><div class="ai-hub-welcome-icon">✧</div><div class="ai-hub-welcome-kicker">A QUIETER KIND OF POWER</div><h3>Where ideas turn into work.</h3><p>Pick a provider, choose your model, and get into it. Your conversations stay in this browser, and your API keys go straight to the provider you select.</p><div class="ai-hub-suggestions"><button type="button" data-ai-prompt="Help me plan and prioritise my current projects."><b>01 / PLAN</b><span>Organise a project</span></button><button type="button" data-ai-prompt="Review this code for correctness, security and maintainability."><b>02 / REVIEW</b><span>Inspect some code</span></button><button type="button" data-ai-prompt="Help me explore unusual but practical ideas for a new software feature."><b>03 / EXPLORE</b><span>Find a fresh angle</span></button></div></div>';
+        $('aiHubMessages').querySelectorAll('[data-ai-prompt]').forEach(button => button.addEventListener('click', () => { $('aiHubPrompt').value=button.dataset.aiPrompt; $('aiHubPrompt').focus(); }));
+        return;
+      }
+      $('aiHubMessages').innerHTML = chat.messages.map(message => '<article class="ai-hub-message ' + (message.role === 'user' ? 'user' : message.error ? 'error' : 'assistant') + '"><div class="ai-hub-avatar">' + (message.role === 'user' ? 'YOU' : message.error ? '!' : '✦') + '</div><div><div class="ai-hub-message-meta">' + esc(message.role === 'user' ? 'YOU' : message.error ? 'NOTICE' : message.provider || 'AI') + '</div><div class="ai-hub-message-content">' + esc(message.displayContent || message.content) + '</div>' + (message.attachments?.length ? '<div style="margin-top:6px;color:#80cbbb;font-size:.58rem">📎 ' + message.attachments.map(esc).join(' · ') + '</div>' : '') + '</div></article>').join('');
+      if (streaming && streaming.chatId === currentId) $('aiHubMessages').appendChild(streaming.node);
+      $('aiHubMessages').scrollTop = $('aiHubMessages').scrollHeight;
+    }
+    function renderAll() { renderHistory(); renderMessages(); updateProviderState(); }
+    function provider() { return $('aiHubProvider').value; }
+    function updateProviderState() {
+      const ready = !!(keys[provider()] || '').trim();
+      $('aiHubProviderState').textContent = ready ? '● API key saved' : '○ API key not set';
+      $('aiHubProviderState').classList.toggle('ready', ready);
+      $('aiHubComposerHint').textContent = ready ? 'Your key is stored locally in this browser.' : 'Add an API key in ⚙ API keys to start chatting.';
+      $('aiHubSend').disabled = busy;
+    }
+    function loadKeyInputs() {
+      $('aiHubKeyOpenAI').value = keys.openai || '';
+      $('aiHubKeyGemini').value = keys.gemini || '';
+      $('aiHubKeyAnthropic').value = keys.anthropic || '';
+      $('aiHubKeyOpenRouter').value = keys.openrouter || '';
+    }
+    function saveKeys() {
+      keys = {openai:$('aiHubKeyOpenAI').value.trim(),gemini:$('aiHubKeyGemini').value.trim(),anthropic:$('aiHubKeyAnthropic').value.trim(),openrouter:$('aiHubKeyOpenRouter').value.trim()};
+      try { localStorage.setItem(KEY_STORAGE, JSON.stringify(keys)); } catch (_) { alert('Could not save keys in this browser. Check local storage permissions.'); return; }
+      $('aiHubKeyPanel').classList.remove('open'); updateProviderState();
+    }
+    function addMessage(role, content, extra={}, chat=current()) {
+      if (!chat) return;
+      chat.messages.push({role,content,...extra}); chat.updatedAt=Date.now();
+      if (role==='user' && chat.title==='New conversation') chat.title=content.trim().slice(0,48) || 'New conversation';
+      save(); renderAll();
+    }
+    function apiMessages(messages) { return messages.filter(m => !m.error && (m.role === 'user' || m.role === 'assistant')).map(m => ({role:m.role,content:m.content})); }
+    let pendingFiles = [];
+    let activeController = null;
+    let streaming = null;
+    const MAX_FILE_BYTES = 1024 * 1024;
+    const ALLOWED_FILE = /\.(txt|md|markdown|json|csv|tsv|html?|css|mjs|cjs|js|tsx?|jsx|pyw?|sh|bat|ps1|sql|xml|ya?ml|toml|ini|log|diff|patch|svg)$/i;
+    function renderAttachments() {
+      $('aiHubAttachmentList').innerHTML = pendingFiles.map((file,index) => '<span class="ai-hub-file-chip"><span title="' + esc(file.name) + '">' + esc(file.name) + '</span><button type="button" data-ai-remove-file="' + index + '" aria-label="Remove ' + esc(file.name) + '">×</button></span>').join('');
+      $('aiHubAttachmentList').querySelectorAll('[data-ai-remove-file]').forEach(button => button.addEventListener('click', () => { pendingFiles.splice(Number(button.dataset.aiRemoveFile),1); renderAttachments(); }));
+    }
+    function readTextFile(file) {
+      return new Promise((resolve,reject) => {
+        const reader=new FileReader();
+        reader.onload=()=>resolve(String(reader.result||''));
+        reader.onerror=()=>reject(new Error('Could not read ' + file.name + '.'));
+        reader.readAsText(file);
+      });
+    }
+    async function collectPrompt() {
+      const prompt=$('aiHubPrompt').value.trim();
+      if(!prompt && !pendingFiles.length) return '';
+      const sections=[];
+      let totalBytes=0;
+      for(const file of pendingFiles) {
+        if(file.size>MAX_FILE_BYTES) throw new Error(file.name+' is larger than the 1 MB per-file limit.');
+        totalBytes+=file.size;
+        if(totalBytes>3*1024*1024) throw new Error('Attachments must total 3 MB or less per message.');
+        if(!ALLOWED_FILE.test(file.name)) throw new Error(file.name+' is not a supported text or code file.');
+        const content=await readTextFile(file);
+        sections.push('\n\n--- ATTACHED FILE: '+file.name+' ---\n'+content+'\n--- END FILE ---');
+      }
+      return (prompt || 'Please review the attached file(s).') + sections.join('');
+    }
+    function updateStreamingMessage(node,content) {
+      const target=node.querySelector('.ai-hub-message-content');
+      if(target){target.textContent=content;target.classList.add('streaming');}
+      $('aiHubMessages').scrollTop=$('aiHubMessages').scrollHeight;
+    }
+    async function consumeSSE(response,onEvent,signal) {
+      if(!response.ok) {
+        const data=await response.json().catch(()=>({}));
+        throw new Error(data.error?.message || data.message || 'Provider returned HTTP '+response.status);
+      }
+      if(!response.body) throw new Error('This browser could not read the provider stream.');
+      const reader=response.body.getReader(), decoder=new TextDecoder();
+      let buffer='';
+      while(true) {
+        if(signal.aborted) throw new DOMException('Generation stopped.','AbortError');
+        const {value,done}=await reader.read();
+        buffer+=decoder.decode(value||new Uint8Array(),{stream:!done});
+        const lines=buffer.split(/\r?\n/); buffer=lines.pop()||'';
+        for(const line of lines) {
+          if(!line.startsWith('data:')) continue;
+          const raw=line.slice(5).trim();
+          if(!raw || raw==='[DONE]') continue;
+          try { onEvent(JSON.parse(raw)); } catch(error) { if(error instanceof SyntaxError) continue; throw error; }
+        }
+        if(done) break;
+      }
+      if(buffer.startsWith('data:')) {
+        const raw=buffer.slice(5).trim();
+        if(raw && raw!=='[DONE]') { try { onEvent(JSON.parse(raw)); } catch(_) {} }
+      }
+    }
+    async function streamProvider(messages,onDelta,signal) {
+      const p=provider(), key=(keys[p]||'').trim(), model=$('aiHubModel').value.trim() || MODEL_DEFAULTS[p];
+      if(!key) throw new Error('Add your '+PROVIDER_LABELS[p]+' API key using ⚙ API keys first.');
+      if(p==='openai' || p==='openrouter') {
+        const base=p==='openai'?'https://api.openai.com/v1':'https://openrouter.ai/api/v1';
+        const headers={'Content-Type':'application/json','Authorization':'Bearer '+key};
+        if(p==='openrouter'){headers['HTTP-Referer']=location.origin;headers['X-Title']='Nu-Tab AI Hub';}
+        const response=await fetch(base+'/chat/completions',{method:'POST',headers,signal,body:JSON.stringify({model,messages:apiMessages(messages),temperature:0.7,stream:true})});
+        let answer='';
+        await consumeSSE(response,data=>{const part=data.choices?.[0]?.delta?.content;if(typeof part==='string'&&part){answer+=part;onDelta(part);}},signal);
+        return answer;
+      }
+      if(p==='anthropic') {
+        const response=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:4000,stream:true,messages:apiMessages(messages).map(m=>({role:m.role,content:m.content}))})});
+        let answer='';
+        await consumeSSE(response,data=>{if(data.type==='content_block_delta'&&data.delta?.type==='text_delta'){answer+=data.delta.text;onDelta(data.delta.text);}},signal);
+        return answer;
+      }
+      const contents=apiMessages(messages).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+      const url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':streamGenerateContent?alt=sse';
+      const response=await fetch(url,{method:'POST',signal,headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents,generationConfig:{temperature:0.7,maxOutputTokens:4000}})});
+      let answer='';
+      await consumeSSE(response,data=>{const part=(data.candidates?.[0]?.content?.parts||[]).map(item=>item.text||'').join('');if(part){answer+=part;onDelta(part);}},signal);
+      return answer;
+    }
+    async function send(event) {
+      event.preventDefault(); if(busy) return;
+      busy=true; updateProviderState();
+      const displayPrompt=$('aiHubPrompt').value.trim() || 'Please review the attached file(s).';
+      let prompt='';
+      try { prompt=await collectPrompt(); } catch(error) { busy=false; updateProviderState(); $('aiHubComposerHint').textContent=error.message; return; }
+      if(!prompt) { busy=false; updateProviderState(); return; }
+      if(!current()) newChat();
+      const filesUsed=pendingFiles.map(file=>file.name);
+      pendingFiles=[]; renderAttachments();
+      $('aiHubPrompt').value='';
+      addMessage('user',prompt,{attachments:filesUsed,displayContent:displayPrompt});
+      const chat=current(), selectedProvider=provider();
+      activeController=new AbortController();
+      $('aiHubSend').hidden=true; $('aiHubStop').hidden=false;
+      $('aiHubProvider').disabled=true; $('aiHubModel').disabled=true;
+      updateProviderState();
+      const pending=document.createElement('article'); pending.className='ai-hub-message assistant'; pending.innerHTML='<div class="ai-hub-avatar">✦</div><div><div class="ai-hub-message-meta">'+esc(PROVIDER_LABELS[selectedProvider])+'</div><div class="ai-hub-message-content streaming"></div></div>';
+      streaming={chatId:chat.id,node:pending};
+      $('aiHubMessages').appendChild(pending);
+      let answer='';
+      try {
+        answer=await streamProvider(chat.messages,part=>{answer+=part;updateStreamingMessage(pending,answer);},activeController.signal);
+        streaming=null; pending.remove();
+        addMessage('assistant',answer || 'The provider returned an empty response.',{provider:PROVIDER_LABELS[selectedProvider]},chat);
+      } catch(error) {
+        streaming=null; pending.remove();
+        if(error.name==='AbortError') {
+          if(answer) addMessage('assistant',answer+'\n\n[Generation stopped]',{provider:PROVIDER_LABELS[selectedProvider]},chat);
+          else addMessage('assistant','Generation stopped.',{error:true},chat);
+        } else addMessage('assistant',(answer ? answer+'\n\n' : '')+(error.message||'Something went wrong.'),{error:true},chat);
+      } finally {
+        busy=false; activeController=null;
+        $('aiHubSend').hidden=false; $('aiHubStop').hidden=true;
+        $('aiHubProvider').disabled=false; $('aiHubModel').disabled=false;
+        updateProviderState();
+      }
+    }
+    function openAiHub(startNew=false) {
+      dialog.showModal();
+      if (startNew) newChat();
+      else {
+        if(!currentId && chats.length) currentId=chats[0].id;
+        if(!currentId) newChat();
+        renderAll();
+      }
+    }
+    $('aiHubOpenAction').addEventListener('click',()=>openAiHub());
+    const hermesLaunchDialog = $('hermesLaunchDialog');
+    const hermesLauncherReadyKey = 'nu_tab_hermes_launcher_ready_v1';
+    const hermesLaunchStatus = $('hermesLaunchStatus');
+    function launchHermesWithWindows() {
+      if (!hermesLaunchDialog.open) hermesLaunchDialog.showModal();
+      hermesLaunchStatus.textContent = 'Requesting Windows to start Hermes… If nothing opens, use “Open local dashboard” below or run the setup file again.';
+      // A real anchor activation is more consistently handled by browsers'
+      // external-protocol security flow than assigning location.href.
+      const protocolLink = document.createElement('a');
+      protocolLink.href = 'nutab-hermes://open';
+      protocolLink.hidden = true;
+      document.body.appendChild(protocolLink);
+      protocolLink.click();
+      protocolLink.remove();
+    }
+    $('hermesDashboardOpen').addEventListener('click', () => {
+      launchHermesWithWindows();
+    });
+    $('hermesLaunchClose').addEventListener('click', () => hermesLaunchDialog.close());
+    hermesLaunchDialog.addEventListener('click', event => { if (event.target === hermesLaunchDialog) hermesLaunchDialog.close(); });
+    $('hermesLauncherConfirm').addEventListener('click', () => {
+      try { localStorage.setItem(hermesLauncherReadyKey, 'yes'); } catch (_) {}
+      launchHermesWithWindows();
+    });
+    $('hermesLaunchDirect').addEventListener('click', () => {
+      hermesLaunchStatus.textContent = 'Opening the local dashboard address. If the page cannot connect, the Hermes service has not started yet.';
+      window.open('http://127.0.0.1:9119/', '_blank', 'noopener');
+    });
+    $('aiHubClose').addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+    $('aiHubNew').addEventListener('click',newChat);
+    $('aiHubForm').addEventListener('submit',send);
+    $('aiHubAttach').addEventListener('click',()=>$('aiHubFiles').click());
+    $('aiHubFiles').addEventListener('change',event=>{
+      const incoming=Array.from(event.target.files||[]);
+      const available=Math.max(0,5-pendingFiles.length);
+      pendingFiles=pendingFiles.concat(incoming.slice(0,available));
+      renderAttachments(); event.target.value='';
+      if(incoming.length>available) $('aiHubComposerHint').textContent='You can attach up to 5 files per message.';
+    });
+    $('aiHubStop').addEventListener('click',()=>{if(activeController)activeController.abort();});
+
+    $('aiHubPrompt').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();$('aiHubForm').requestSubmit();}});
+    $('aiHubProvider').addEventListener('change',()=>{$('aiHubModel').value=MODEL_DEFAULTS[provider()];updateProviderState();});
+    $('aiHubKeysToggle').addEventListener('click',()=>{$('aiHubKeyPanel').classList.toggle('open');loadKeyInputs();});
+    $('aiHubSaveKeys').addEventListener('click',saveKeys);
+    if(!currentId && chats.length) currentId=chats[0].id;
+    renderAll();
+  })();

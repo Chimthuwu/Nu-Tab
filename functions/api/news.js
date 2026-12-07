@@ -28,7 +28,7 @@ function tag(item, name) {
 function json(payload, status = 200, headers = {}) {
   return new Response(JSON.stringify(payload), {
     status,
-    headers: { ...HEADERS, ...headers }
+    headers: { ...HEADERS, ...(status >= 400 ? { 'Cache-Control': 'no-store' } : {}), ...headers }
   });
 }
 
@@ -36,12 +36,14 @@ export async function onRequestGet({ request }) {
   const cache = caches.default;
   const forceRefresh = new URL(request.url).searchParams.get('refresh') === '1';
   const cacheKey = new Request(new URL('/api/news?cache=world-headlines-v2', request.url));
-  if (!forceRefresh) {
-    try {
-      const cached = await cache.match(cacheKey);
-      if (cached) return cached;
-    } catch (_) {}
-  }
+  try {
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      // A forced refresh may only reach the feed once a minute.
+      const { updatedAt } = await cached.clone().json();
+      if (!forceRefresh || Date.now() - Date.parse(updatedAt) < 60000) return cached;
+    }
+  } catch (_) {}
 
   try {
     // A unique upstream URL bypasses Cloudflare's cached RSS response on manual
@@ -66,9 +68,7 @@ export async function onRequestGet({ request }) {
 
     if (!items.length) return json({ error: 'No headlines were returned.' }, 502);
     const response = json({ items, updatedAt: new Date().toISOString() });
-    if (!forceRefresh) {
-      try { await cache.put(cacheKey, response.clone()); } catch (_) {}
-    }
+    try { await cache.put(cacheKey, response.clone()); } catch (_) {}
     return response;
   } catch (_) {
     return json({ error: 'Could not reach the world news feed.' }, 502);

@@ -20,7 +20,11 @@ $installDir = Join-Path $env:LOCALAPPDATA 'NuTab\HermesDashboard'
 New-Item -ItemType Directory -Path $installDir -Force | Out-Null
 $launcherPath = Join-Path $installDir 'Start-HermesDashboard.ps1'
 Set-Content -LiteralPath (Join-Path $installDir 'HermesCommandPath.txt') -Value $hermesPath -Encoding UTF8
-Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Chimthuwu/Nu-Tab/main/scripts/start-hermes-dashboard.ps1' -OutFile $launcherPath
+Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/Chimthuwu/Nu-Tab/98c362403b2fbc92a1bf47af3ba9faaa074f5fe1/scripts/start-hermes-dashboard.ps1' -OutFile $launcherPath
+if ((Get-FileHash -LiteralPath $launcherPath -Algorithm SHA256).Hash -ne 'd78d6ff6b842c9555862e1a6fd82164e24b93673e447338c9bac765b8e83dbd8') {
+    Remove-Item -LiteralPath $launcherPath -Force
+    throw 'Launcher checksum mismatch. Setup stopped.'
+}
 
 # Use Windows Script Host as the protocol bridge so the browser does not
 # display a PowerShell console when it invokes nutab-hermes://.
