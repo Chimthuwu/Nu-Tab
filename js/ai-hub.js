@@ -44,13 +44,77 @@
     }
     function current() { return chats.find(chat => chat.id === currentId); }
     function newChat() {
+      // Reuse an untouched blank chat instead of stacking up empty ones.
+      const blank = chat => !chat.messages.length && chat.title === 'New conversation' && !chat.category;
+      const existing = chats.find(chat => chat.id === currentId && blank(chat)) || chats.find(blank);
+      if (existing) { currentId = existing.id; renderAll(); $('aiHubPrompt').focus(); return; }
       const chat = {id: (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()), title:'New conversation', updatedAt:Date.now(), messages:[]};
       chats.unshift(chat); currentId = chat.id; save(); renderAll(); $('aiHubPrompt').focus();
     }
-    function renderHistory() {
-      $('aiHubHistory').innerHTML = chats.map(chat => '<button type="button" data-ai-chat="' + esc(chat.id) + '" class="' + (chat.id === currentId ? 'active' : '') + '">' + esc(chat.title || 'New conversation') + '</button>').join('') || '<div style="padding:8px;color:#6f8198;font-size:.65rem">Your chats will appear here.</div>';
-      $('aiHubHistory').querySelectorAll('[data-ai-chat]').forEach(button => button.addEventListener('click', () => { currentId=button.dataset.aiChat; renderAll(); }));
+    let editingId = null;
+    let confirmDeleteId = null;
+    const closedCategories = new Set();
+    const categoryOf = chat => String(chat.category || '').trim();
+    function chatRow(chat) {
+      const id = esc(chat.id), title = esc(chat.title || 'New conversation');
+      if (chat.id === editingId) {
+        return '<form class="ai-chat-edit" data-ai-edit-form="' + id + '">' +
+          '<input name="title" maxlength="80" aria-label="Conversation name" placeholder="Name" value="' + title + '">' +
+          '<input name="category" maxlength="30" aria-label="Category" placeholder="Category (optional)" list="aiChatCategories" value="' + esc(categoryOf(chat)) + '">' +
+          '<div><button type="submit">Save</button><button type="button" data-ai-cancel>Cancel</button></div></form>';
+      }
+      const confirming = chat.id === confirmDeleteId;
+      return '<div class="ai-chat-row">' +
+        '<button type="button" data-ai-chat="' + id + '" title="' + title + '" class="' + (chat.id === currentId ? 'active' : '') + '">' + title + '</button>' +
+        '<button type="button" class="ai-chat-tool" data-ai-edit="' + id + '" title="Rename or categorise" aria-label="Rename or categorise ' + title + '">✎</button>' +
+        '<button type="button" class="ai-chat-tool' + (confirming ? ' confirm' : '') + '" data-ai-delete="' + id + '" title="Delete" aria-label="' + (confirming ? 'Confirm delete ' : 'Delete ') + title + '">' + (confirming ? 'Sure?' : '🗑') + '</button></div>';
     }
+    function renderHistory() {
+      const history = $('aiHubHistory');
+      const categories = [...new Set(chats.map(categoryOf).filter(Boolean))].sort((a,b) => a.localeCompare(b));
+      history.innerHTML = categories.map(name => {
+        const inside = chats.filter(chat => categoryOf(chat) === name);
+        return '<details class="ai-chat-group" data-ai-category="' + esc(name) + '"' + (closedCategories.has(name) ? '' : ' open') + '><summary>' + esc(name) + ' (' + inside.length + ')</summary>' + inside.map(chatRow).join('') + '</details>';
+      }).join('') + chats.filter(chat => !categoryOf(chat)).map(chatRow).join('') +
+        (chats.length ? '' : '<div style="padding:8px;color:#6f8198;font-size:.65rem">Your chats will appear here.</div>') +
+        '<datalist id="aiChatCategories">' + categories.map(name => '<option value="' + esc(name) + '"></option>').join('') + '</datalist>';
+      history.querySelectorAll('[data-ai-category]').forEach(group => group.addEventListener('toggle', () => {
+        if (group.open) closedCategories.delete(group.dataset.aiCategory);
+        else closedCategories.add(group.dataset.aiCategory);
+      }));
+    }
+    function deleteChat(id) {
+      if (streaming?.chatId === id) activeController?.abort();
+      chats = chats.filter(chat => chat.id !== id);
+      confirmDeleteId = null;
+      if (currentId === id) currentId = chats[0]?.id || null;
+      save(); renderAll();
+    }
+    $('aiHubHistory').addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || button.type === 'submit') return;
+      const {aiChat, aiEdit, aiDelete} = button.dataset;
+      if (aiDelete && aiDelete === confirmDeleteId) return deleteChat(aiDelete);
+      confirmDeleteId = aiDelete || null;
+      if (aiChat) { currentId = aiChat; editingId = null; return renderAll(); }
+      editingId = aiEdit || null;
+      renderHistory();
+      if (aiEdit) $('aiHubHistory').querySelector('input[name="title"]').select();
+    });
+    $('aiHubHistory').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = event.target, chat = chats.find(item => item.id === form.dataset.aiEditForm);
+      if (chat) {
+        chat.title = form.elements.title.value.trim() || chat.title;
+        chat.category = form.elements.category.value.trim();
+        closedCategories.delete(chat.category);
+        save();
+      }
+      editingId = null; renderHistory();
+    });
+    $('aiHubHistory').addEventListener('keydown', event => {
+      if (event.key === 'Escape' && editingId) { event.preventDefault(); editingId = null; renderHistory(); }
+    });
     function renderMessages() {
       const chat = current();
       if (!chat || !chat.messages.length) {

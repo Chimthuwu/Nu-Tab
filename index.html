@@ -3225,6 +3225,17 @@ body.motion-fx-enabled .world-clock.hyperdrive::after,body.motion-fx-enabled .se
     #aiHubDialog .ai-hub-new:hover { transform:translateY(-2px);border-color:rgba(120,243,215,.7);box-shadow:0 12px 28px rgba(26,175,150,.15),inset 0 1px rgba(255,255,255,.1); }
     #aiHubDialog .ai-hub-side-label { padding:4px 7px 0;color:#71859a;font-size:.59rem;letter-spacing:.18em; }
     #aiHubDialog .ai-hub-history { gap:5px; }
+    #aiHubDialog .ai-chat-row { display:flex;align-items:center;gap:2px;flex:0 0 auto; }
+    #aiHubDialog .ai-chat-row [data-ai-chat] { flex:1;min-width:0; }
+    #aiHubDialog .ai-hub-history .ai-chat-tool { width:auto;flex:0 0 auto;padding:6px;opacity:.8; }
+    #aiHubDialog .ai-hub-history .ai-chat-tool:hover,#aiHubDialog .ai-hub-history .ai-chat-tool:focus-visible { opacity:1;transform:none; }
+    #aiHubDialog .ai-hub-history .ai-chat-tool.confirm { opacity:1;color:#ff9c9c;border-color:rgba(255,120,120,.4); }
+    #aiHubDialog .ai-chat-group { flex:0 0 auto; }
+    #aiHubDialog .ai-chat-group summary { cursor:pointer;padding:6px 4px;color:#80cbbb;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase; }
+    #aiHubDialog .ai-chat-edit { display:flex;flex-direction:column;gap:5px;flex:0 0 auto;padding:7px;border:1px solid rgba(99,215,194,.25);border-radius:10px; }
+    #aiHubDialog .ai-chat-edit input { box-sizing:border-box;width:100%;padding:6px 8px;border:1px solid rgba(166,195,215,.2);border-radius:7px;background:#0a1420;color:#e9f2ff;font-size:.68rem; }
+    #aiHubDialog .ai-chat-edit div { display:flex;gap:5px; }
+    #aiHubDialog .ai-hub-history .ai-chat-edit button { flex:1;text-align:center;padding:5px;border-color:rgba(255,255,255,.12); }
     #aiHubDialog .ai-hub-history button {
       padding:11px 10px;border:1px solid transparent;border-radius:11px;
       color:#a9b8c8;font-size:.73rem;transition:background .18s,border-color .18s,color .18s,transform .18s;
