@@ -2683,8 +2683,6 @@
     @media(hover:hover) and (pointer:fine) {
       body.motion-fx-enabled .tile:hover {
         transform:translateY(-5px) perspective(850px) rotateX(var(--tile-tilt-y,0deg)) rotateY(var(--tile-tilt-x,0deg)) scale(1.035);
-        animation:nuTileGlow 1.25s ease-in-out infinite alternate;
-        filter:saturate(1.22);
       }
       body.motion-fx-enabled .tile:hover .icon { animation:nuIconFloat 700ms ease-in-out infinite alternate; }
     }
@@ -2799,7 +2797,6 @@
       body.motion-fx-enabled .tile:nth-child(4n + 2):hover .icon { animation:nuIconBounce 620ms cubic-bezier(.2,.85,.25,1) infinite; }
       body.motion-fx-enabled .tile:nth-child(4n + 3):hover .icon { animation:nuIconTurn 880ms cubic-bezier(.2,.75,.2,1) both; }
       body.motion-fx-enabled .tile:nth-child(4n):hover .icon { animation:nuIconPulse 760ms ease-in-out infinite alternate; }
-      body.motion-fx-enabled .tile:hover > span { text-shadow:0 0 13px color-mix(in srgb,var(--tile-highlight,var(--accent-soft)) 48%,transparent); }
     }
     @keyframes nuIconRock {
       from { transform:translateY(-1px) rotate(-7deg) scale(1.08); }
@@ -2862,9 +2859,6 @@
       
       body.motion-fx-enabled .action-btn:hover {
         transform:translateY(-3px) scale(1.09) rotate(5deg);
-        border-color:var(--theme-hover-border);
-        box-shadow:0 9px 26px -9px rgba(0,0,0,.8),0 0 24px var(--theme-hover-glow),inset 0 1px rgba(255,255,255,.12);
-        filter:saturate(1.35) brightness(1.12);
       }
     }
     body.motion-fx-enabled[data-tile-fx="rainbow"] .action-btn:hover {
@@ -3008,7 +3002,6 @@
  body.motion-fx-enabled .tile:nth-child(4n+2):hover{transform:translateY(-8px) rotateX(8deg) scale(1.045)}
  body.motion-fx-enabled .tile:nth-child(4n+3):hover{transform:translateY(-6px) rotate(1.6deg) scale(1.045)}
  body.motion-fx-enabled .tile:nth-child(4n):hover{transform:translateY(-8px) rotateY(-8deg) scale(1.045)}
- body.motion-fx-enabled .tile:hover .icon{filter:drop-shadow(0 0 9px var(--theme-hover-glow))}
  body.motion-fx-enabled .tile span{transition:transform 300ms cubic-bezier(.16,1,.3,1)}
  body.motion-fx-enabled .tile:hover span{transform:translateY(-1px)}
  body.motion-fx-enabled .action-btn:hover{animation:nuActionWiggle 620ms cubic-bezier(.16,1,.3,1) both}
@@ -3029,20 +3022,15 @@ body.hyperspeed-enabled .world-clock.hyperdrive::after,body.hyperspeed-enabled .
     @media (hover:hover) and (pointer:fine) {
       body.motion-fx-enabled[data-motion-style="orbit"] .tile:hover {
         transform:perspective(760px) translateY(-18px) rotateX(13deg) rotateY(-13deg) scale(1.09)!important;
-        box-shadow:0 28px 55px rgba(0,0,0,.58),0 0 34px var(--theme-hover-glow)!important;
       }
       body.motion-fx-enabled[data-motion-style="flip"] .tile:hover {
         transform:perspective(650px) translateY(-10px) rotateY(180deg) rotateX(8deg) scale(1.12)!important;
-        box-shadow:0 22px 48px rgba(0,0,0,.62),0 0 30px rgba(80,220,255,.35)!important;
       }
       body.motion-fx-enabled[data-motion-style="zero-g"] .tile:hover {
         transform:perspective(900px) translateY(-28px) rotateX(22deg) rotateY(12deg) rotateZ(-4deg) scale(1.13)!important;
-        filter:brightness(1.22) saturate(1.45)!important;
-        box-shadow:0 34px 65px rgba(0,0,0,.62),0 0 38px rgba(106,224,255,.4)!important;
       }
       body.motion-fx-enabled[data-motion-style="rubber"] .tile:hover {
         animation:nuRubberCard 720ms cubic-bezier(.2,.9,.25,1) both!important;
-        box-shadow:0 20px 48px rgba(0,0,0,.62),0 0 30px rgba(255,100,190,.35)!important;
       }
       body.motion-fx-enabled[data-motion-style="glitch"] .tile:hover {
         animation:nuGlitchCard 480ms steps(2,end) infinite!important;
@@ -3051,16 +3039,12 @@ body.hyperspeed-enabled .world-clock.hyperdrive::after,body.hyperspeed-enabled .
       }
       body.motion-fx-enabled[data-motion-style="vortex"] .tile:hover {
         animation:nuVortexCard 900ms cubic-bezier(.2,.8,.2,1) infinite alternate!important;
-        box-shadow:0 26px 54px rgba(0,0,0,.65),0 0 38px rgba(163,100,255,.42)!important;
       }
       body.motion-fx-enabled[data-motion-style="hyperpop"] .tile:hover {
         animation:nuHyperPopCard 620ms ease-in-out infinite alternate!important;
-        box-shadow:0 0 0 2px rgba(255,255,255,.22) inset,0 0 28px rgba(255,70,180,.52),0 0 48px rgba(65,230,255,.32)!important;
       }
       body.motion-fx-enabled[data-motion-style="chaos"] .tile:hover {
         animation:nuChaosCard 1.1s cubic-bezier(.25,.8,.25,1) infinite!important;
-        filter:saturate(1.8) brightness(1.13)!important;
-        box-shadow:0 24px 55px rgba(0,0,0,.65),0 0 42px rgba(255,110,190,.42)!important;
       }
       body.motion-fx-enabled[data-motion-style="orbit"] .tile:hover .icon,
       body.motion-fx-enabled[data-motion-style="zero-g"] .tile:hover .icon { animation:nuIconOrbit 1.25s ease-in-out infinite alternate!important; }
@@ -3068,9 +3052,6 @@ body.hyperspeed-enabled .world-clock.hyperdrive::after,body.hyperspeed-enabled .
       body.motion-fx-enabled[data-motion-style="hyperpop"] .tile:hover .icon { animation:nuIconPop 420ms ease-in-out infinite alternate!important; }
       body.motion-fx-enabled[data-motion-style="chaos"] .tile:hover .icon { animation:nuIconChaos 780ms ease-in-out infinite!important; }
       body.motion-fx-enabled[data-motion-style="glitch"] .tile:hover::after { opacity:1!important; animation:nuGlitchShear 420ms steps(2,end) infinite!important; }
-      body.motion-fx-enabled[data-motion-style="vortex"] .tile:hover::before { opacity:1!important; animation:nuVortexGlow 1.8s linear infinite!important; }
-      body.motion-fx-enabled[data-motion-style="hyperpop"] .tile:hover::before { opacity:1!important; animation:nuHyperPopGlow 1.2s linear infinite!important; }
-      body.motion-fx-enabled[data-motion-style="chaos"] .tile:hover::before { opacity:1!important; animation:nuChaosGlow 1.1s ease-in-out infinite!important; }
       
       
       
@@ -3084,15 +3065,18 @@ body.hyperspeed-enabled .world-clock.hyperdrive::after,body.hyperspeed-enabled .
     @keyframes nuIconPop { from{transform:translateY(0) scale(.88) rotate(-8deg)} to{transform:translateY(-8px) scale(1.32) rotate(8deg)} }
     @keyframes nuIconChaos { 0%,100%{transform:translateY(0) rotate(0) scale(1)} 30%{transform:translateY(-8px) rotate(18deg) scale(1.2)} 65%{transform:translateY(3px) rotate(-16deg) scale(.92)} }
     @keyframes nuGlitchShear { 0%{transform:translateX(-180%) skewX(-22deg);opacity:0} 30%{opacity:1} 100%{transform:translateX(240%) skewX(-22deg);opacity:0} }
-    @keyframes nuVortexGlow { to{filter:hue-rotate(360deg) saturate(1.8)} }
-    @keyframes nuHyperPopGlow { to{filter:hue-rotate(360deg) brightness(1.35) saturate(2)} }
-    @keyframes nuChaosGlow { 0%,100%{filter:hue-rotate(0) brightness(1)} 50%{filter:hue-rotate(170deg) brightness(1.35)} }
     @media(prefers-reduced-motion:reduce) {
       body.motion-fx-enabled[data-motion-style] .tile:hover { animation:none!important; transform:translateY(-3px) scale(1.015)!important; }
       body.motion-fx-enabled[data-motion-style] .tile:hover .icon,
       body.motion-fx-enabled[data-motion-style] .tile:hover::before,
       body.motion-fx-enabled[data-motion-style] .tile:hover::after { animation:none!important; }
     }
+
+    /* .container clips its overflow, so leave side room for tiles that grow or tilt,
+       and keep the hovered tile and its panel above their neighbours. */
+    body .container { max-width:min(1228px,100vw); padding-inline:min(64px,3vw); }
+    body.motion-fx-enabled .category-group:hover { position:relative; z-index:20; }
+    body.motion-fx-enabled .tile:hover { z-index:20; }
 
     /* AI STUDIO — calmer hierarchy, richer surfaces, proper desktop workspace scale. */
     #aiHubDialog.ai-hub-dialog {
