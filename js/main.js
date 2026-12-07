@@ -739,6 +739,9 @@
       updateClock();
       setInterval(updateClock, 1000);
       
+      checkStealthModels();
+      setInterval(checkStealthModels, 15 * 60 * 1000);
+
       loadWorldHeadlines();
       setInterval(() => {
         if (briefingMode === 'news' && !document.hidden) loadWorldHeadlines(true);
@@ -1846,10 +1849,14 @@
     function toggleWidget(e) {
       if (e) e.stopPropagation();
       stealthWidget.classList.toggle('expanded');
-      if (stealthWidget.classList.contains('expanded')) {
-        stealthWidget.classList.remove('has-new');
-        saveSeenModels(window.currentStealthModels || []);
-      }
+      if (!stealthWidget.classList.contains('expanded')) return;
+      if (stealthWidget.classList.contains('has-new')) setBriefingMode('models');
+      else if (briefingMode === 'models') markModelsSeen();
+    }
+
+    function markModelsSeen() {
+      stealthWidget.classList.remove('has-new');
+      saveSeenModels(window.currentStealthModels || []);
     }
 
     async function checkStealthModels() {
@@ -1876,14 +1883,14 @@
         if (safeModels.length === 0) throw new Error('Worker returned no usable models');
 
         window.currentStealthModels = safeModels;
-        renderStealthModels(safeModels);
+        const viewing = briefingMode === 'models' && stealthWidget.classList.contains('expanded');
+        if (briefingMode === 'models') renderStealthModels(safeModels);
 
         const seenModels = getSeenModels();
         const hasNewModel = safeModels.some(model => !seenModels.includes(model.name));
 
-        if (hasNewModel && !stealthWidget.classList.contains('expanded')) {
-          stealthWidget.classList.add('has-new');
-        }
+        if (viewing) markModelsSeen();
+        else stealthWidget.classList.toggle('has-new', hasNewModel);
       } catch (error) {
         console.warn('Stealth model refresh failed; keeping existing models:', error);
       }
