@@ -2000,29 +2000,42 @@
       motionFxToggle.checked = motionFxEnabled;
       document.body.classList.toggle('motion-fx-enabled', motionFxEnabled);
 
-      // Rainbow hover and hyperspeed are independent layers and can run together.
+      // Tile illumination is split into two independent, persistent layers.
       const rainbowLightsToggle = document.getElementById('rainbowLightsToggle');
-      const hyperspeedToggle = document.getElementById('hyperspeedToggle');
-       const hyperspeedRainbowToggle = document.getElementById('hyperspeedRainbowToggle');
+      const neonBorderToggle = document.getElementById('neonBorderToggle');
+      const reflectiveInteriorsToggle = document.getElementById('reflectiveInteriorsToggle');
+      const hyperspeedRainbowToggle = document.getElementById('hyperspeedRainbowToggle');
       let rainbowLightsEnabled = true;
+      let neonBorderEnabled = true;
+      let reflectiveInteriorsEnabled = true;
       let hyperspeedEnabled = true;
-       let hyperspeedRainbowEnabled = true;
+      let hyperspeedRainbowEnabled = true;
       try {
         const oldLighting = localStorage.getItem('nu_tab_tile_lighting');
+        const legacyHyperspeed = localStorage.getItem('nu_tab_hyperspeed');
+        const savedNeonBorder = localStorage.getItem('nu_tab_neon_border');
+        const savedReflectiveInteriors = localStorage.getItem('nu_tab_reflective_interiors');
         rainbowLightsEnabled = localStorage.getItem('nu_tab_rainbow_lights') !== 'off';
-        // Preserve the old preference: old "hyperspeed" meant rainbow was disabled.
-        hyperspeedEnabled = localStorage.getItem('nu_tab_hyperspeed') !== 'off';
-         hyperspeedRainbowEnabled = localStorage.getItem('nu_tab_hyperspeed_rainbow') !== 'off';
+        // Migrate the old combined switch into both new switches unless either
+        // new preference has already been saved independently.
+        neonBorderEnabled = savedNeonBorder === null ? legacyHyperspeed !== 'off' : savedNeonBorder !== 'off';
+        reflectiveInteriorsEnabled = savedReflectiveInteriors === null ? legacyHyperspeed !== 'off' : savedReflectiveInteriors !== 'off';
+        hyperspeedRainbowEnabled = localStorage.getItem('nu_tab_hyperspeed_rainbow') !== 'off';
         if (oldLighting === 'hyperspeed' && localStorage.getItem('nu_tab_rainbow_lights') === null) rainbowLightsEnabled = false;
       } catch (_) {}
+      hyperspeedEnabled = neonBorderEnabled || reflectiveInteriorsEnabled;
       function applyMotionLayers() {
+        hyperspeedEnabled = neonBorderEnabled || reflectiveInteriorsEnabled;
         document.body.classList.toggle('rainbow-lights-enabled', rainbowLightsEnabled);
         document.body.classList.toggle('hyperspeed-enabled', hyperspeedEnabled);
-         document.body.classList.toggle('hyperspeed-rainbow-enabled', hyperspeedRainbowEnabled);
-         document.body.classList.toggle('hyperspeed-static-colour', !hyperspeedRainbowEnabled);
+        document.body.classList.toggle('neon-border-enabled', neonBorderEnabled);
+        document.body.classList.toggle('reflective-interiors-enabled', reflectiveInteriorsEnabled);
+        document.body.classList.toggle('hyperspeed-rainbow-enabled', hyperspeedRainbowEnabled);
+        document.body.classList.toggle('hyperspeed-static-colour', !hyperspeedRainbowEnabled);
         rainbowLightsToggle.checked = rainbowLightsEnabled;
-        hyperspeedToggle.checked = hyperspeedEnabled;
-         hyperspeedRainbowToggle.checked = hyperspeedRainbowEnabled;
+        neonBorderToggle.checked = neonBorderEnabled;
+        reflectiveInteriorsToggle.checked = reflectiveInteriorsEnabled;
+        hyperspeedRainbowToggle.checked = hyperspeedRainbowEnabled;
       }
       const hyperspeedStyleSelect = document.getElementById('hyperspeedStyle');
       let hyperspeedStyle = 'prism';
@@ -2041,9 +2054,14 @@
         try { localStorage.setItem('nu_tab_rainbow_lights', rainbowLightsEnabled ? 'on' : 'off'); } catch (_) {}
         applyMotionLayers();
       });
-      hyperspeedToggle.addEventListener('change', () => {
-        hyperspeedEnabled = hyperspeedToggle.checked;
-        try { localStorage.setItem('nu_tab_hyperspeed', hyperspeedEnabled ? 'on' : 'off'); } catch (_) {}
+      neonBorderToggle.addEventListener('change', () => {
+        neonBorderEnabled = neonBorderToggle.checked;
+        try { localStorage.setItem('nu_tab_neon_border', neonBorderEnabled ? 'on' : 'off'); } catch (_) {}
+        applyMotionLayers();
+      });
+      reflectiveInteriorsToggle.addEventListener('change', () => {
+        reflectiveInteriorsEnabled = reflectiveInteriorsToggle.checked;
+        try { localStorage.setItem('nu_tab_reflective_interiors', reflectiveInteriorsEnabled ? 'on' : 'off'); } catch (_) {}
         applyMotionLayers();
       });
       // Dramatic 3D hover presets are independent of the rainbow and trail layers.
@@ -2143,11 +2161,24 @@
         const trailStyles = ['prism','comet','plasma','glitch'];
         let previousPointer = null;
         let litTarget = null;  // fire once per visit, not on every move
+        let activeHyperTarget = null;
         const hyperTimers = new WeakMap();
         const hyperFrames = new WeakMap();
         const igniteHyperTarget = (entry) => {
           const {target,dx,dy,speed} = entry;
           if (!hyperspeedEnabled || !target?.isConnected) return;
+          if (activeHyperTarget && activeHyperTarget !== target) {
+            const previous = activeHyperTarget;
+            const previousFrame = hyperFrames.get(previous);
+            if (previousFrame) cancelAnimationFrame(previousFrame);
+            const previousTimer = hyperTimers.get(previous);
+            if (previousTimer) clearTimeout(previousTimer);
+            previous.classList.remove('hyperdrive');
+            previous.removeAttribute('data-hyper-style');
+            hyperFrames.delete(previous);
+            hyperTimers.delete(previous);
+          }
+          activeHyperTarget = target;
           const direction = Math.atan2(dy,dx)*180/Math.PI;
           const backgroundHue = Number.parseInt(document.getElementById('background-hue-slider')?.value || '250',10);
           const hue = hyperspeedRainbowEnabled ? (190+direction+Math.min(145,speed*55)+Math.random()*48+720)%360 : (Number.isFinite(backgroundHue) ? backgroundHue : 250);
@@ -2172,6 +2203,7 @@
             target.classList.remove('hyperdrive');
             target.removeAttribute('data-hyper-style');
             hyperTimers.delete(target);
+            if (activeHyperTarget === target) activeHyperTarget = null;
           },1150));
         };
         let pointerFrame = 0;
