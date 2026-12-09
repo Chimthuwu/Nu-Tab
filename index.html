@@ -2708,7 +2708,7 @@
         radial-gradient(ellipse at 50% 0%,hsl(var(--hyper-hue-alt,330) 100% 65% / .24),transparent 72%),
         linear-gradient(135deg,rgba(255,255,255,.09),transparent 52%);
     }
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .tile.hyperdrive::after {
+    body.reflective-interiors-enabled .tile.hyperdrive::after {
       opacity:1;
       animation:nuHyperTrail 620ms cubic-bezier(.14,.78,.2,1) both;
     }
@@ -2734,7 +2734,7 @@
         transform:translateY(-3px) scale(1.015)!important;
         animation:none!important;
       }
-      body:is(.neon-border-enabled,.reflective-interiors-enabled) .tile.hyperdrive::after { animation:nuHyperTrail 620ms ease-out both!important; }
+      body.reflective-interiors-enabled .tile.hyperdrive::after { animation:nuHyperTrail 620ms ease-out both!important; }
       body.motion-fx-enabled .tile:hover .icon { animation:none!important; }
     }
 
@@ -2918,7 +2918,7 @@
         0 16px 34px -14px rgba(0,0,0,.9)!important;
       z-index:95;
     }
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .hyperdrive {
+    body.reflective-interiors-enabled .hyperdrive {
       animation:nuHyperSurfaceBurst 720ms cubic-bezier(.15,.8,.2,1) both;
     }
     body.reflective-interiors-enabled .hyperdrive::before {
@@ -2926,7 +2926,7 @@
       background:radial-gradient(280px circle at var(--tile-light-x,50%) var(--tile-light-y,50%),hsl(var(--hyper-hue,190) 100% 66% / .48),transparent 68%),
         linear-gradient(125deg,hsl(var(--hyper-hue-alt,330) 100% 68% / .2),transparent 48%,hsl(var(--hyper-hue,190) 100% 68% / .2));
     }
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .tile.hyperdrive::after { animation:nuHyperTrail 720ms cubic-bezier(.14,.78,.2,1) both!important; }
+    body.reflective-interiors-enabled .tile.hyperdrive::after { animation:nuHyperTrail 720ms cubic-bezier(.14,.78,.2,1) both!important; }
     body.reflective-interiors-enabled .weather.hyperdrive,
     body.reflective-interiors-enabled .world-clock.hyperdrive,
     body.reflective-interiors-enabled .search-form.hyperdrive,
@@ -2950,21 +2950,21 @@
     @keyframes nuWeatherSpark { from { transform:translateY(0) rotate(-7deg) scale(1); } to { transform:translateY(-6px) rotate(8deg) scale(1.16); } }
     @keyframes nuClockTick { 0% { transform:translateY(5px) scale(.94);opacity:.5; } 70% { transform:translateY(-2px) scale(1.05);opacity:1; } 100% { transform:translateY(0) scale(1); } }
     @media(prefers-reduced-motion:reduce) {
-      body:is(.neon-border-enabled,.reflective-interiors-enabled) .hyperdrive { animation:none!important; }
+      body.reflective-interiors-enabled .hyperdrive { animation:none!important; }
     }
 
     /* Hyperspeed trail signatures — independent of the rainbow hover layer. */
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .hyperdrive { will-change:transform,opacity; }
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .hyperdrive[data-hyper-style="prism"] {
+    body.reflective-interiors-enabled .hyperdrive { will-change:transform,opacity; }
+    body.reflective-interiors-enabled .hyperdrive[data-hyper-style="prism"] {
       animation:nuHyperPrism 880ms cubic-bezier(.12,.78,.18,1) both!important;
     }
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .hyperdrive[data-hyper-style="comet"] {
+    body.reflective-interiors-enabled .hyperdrive[data-hyper-style="comet"] {
       animation:nuHyperComet 900ms cubic-bezier(.12,.78,.18,1) both!important;
     }
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .hyperdrive[data-hyper-style="plasma"] {
+    body.reflective-interiors-enabled .hyperdrive[data-hyper-style="plasma"] {
       animation:nuHyperPlasma 980ms ease-out both!important;
     }
-    body:is(.neon-border-enabled,.reflective-interiors-enabled) .hyperdrive[data-hyper-style="glitch"] {
+    body.reflective-interiors-enabled .hyperdrive[data-hyper-style="glitch"] {
       animation:nuHyperGlitch 760ms steps(2,end) both!important;
     }
     body.reflective-interiors-enabled .hyperdrive[data-hyper-style="comet"]::before {
@@ -3011,7 +3011,7 @@
 @keyframes nuActionWiggle{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-4px) rotate(-7deg)}68%{transform:translateY(-1px) rotate(5deg)}100%{transform:translateY(0) rotate(0)}}
 /* Non-tile dashboard surfaces receive the same hyperspeed streak treatment. */
 body.neon-border-enabled .world-clock.hyperdrive,body.neon-border-enabled .search-form.hyperdrive,body.neon-border-enabled .search-engine-btn.hyperdrive,body.neon-border-enabled .weather.hyperdrive,body.neon-border-enabled .action-btn.hyperdrive{position:relative;z-index:12;border-color:hsl(var(--hyper-hue,190) 100% 76% / .95)!important;box-shadow:0 0 0 1px hsl(var(--hyper-hue,190) 100% 76% / .65) inset,0 0 24px hsl(var(--hyper-hue,190) 100% 65% / .7),0 0 54px hsl(var(--hyper-hue-alt,330) 100% 65% / .42)!important}
-body:is(.neon-border-enabled,.reflective-interiors-enabled) .world-clock.hyperdrive::after,body:is(.neon-border-enabled,.reflective-interiors-enabled) .search-form.hyperdrive::after,body:is(.neon-border-enabled,.reflective-interiors-enabled) .search-engine-btn.hyperdrive::after,body:is(.neon-border-enabled,.reflective-interiors-enabled) .weather.hyperdrive::after,body:is(.neon-border-enabled,.reflective-interiors-enabled) .action-btn.hyperdrive::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(105deg,transparent 10%,hsl(var(--hyper-hue-alt,330) 100% 72% / .12) 34%,hsl(var(--hyper-hue,190) 100% 72% / .58) 50%,transparent 72%);animation:nuHyperSweepSurface 850ms cubic-bezier(.12,.78,.18,1) both}
+body.reflective-interiors-enabled .world-clock.hyperdrive::after,body.reflective-interiors-enabled .search-form.hyperdrive::after,body.reflective-interiors-enabled .search-engine-btn.hyperdrive::after,body.reflective-interiors-enabled .weather.hyperdrive::after,body.reflective-interiors-enabled .action-btn.hyperdrive::after{content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(105deg,transparent 10%,hsl(var(--hyper-hue-alt,330) 100% 72% / .12) 34%,hsl(var(--hyper-hue,190) 100% 72% / .58) 50%,transparent 72%);animation:nuHyperSweepSurface 850ms cubic-bezier(.12,.78,.18,1) both}
 @keyframes nuHyperSweepSurface{0%{transform:translateX(-110%);opacity:0}20%{opacity:1}100%{transform:translateX(110%);opacity:0}}
 
 
