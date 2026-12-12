@@ -1898,7 +1898,7 @@
         0 0 24px var(--theme-hover-glow);
     }
 
-    .tile:hover::before {
+    body.reflective-interiors-enabled .tile:hover::before {
       opacity: 1;
     }
 
@@ -2697,7 +2697,6 @@
     body.neon-border-enabled .tile.hyperdrive {
       border-color:hsl(var(--hyper-hue,190) 100% 76% / .95)!important;
       box-shadow:
-        0 0 0 1px hsl(var(--hyper-hue,190) 100% 76% / .7) inset,
         0 0 22px hsl(var(--hyper-hue,190) 100% 65% / calc(var(--hyper-intensity,.8) * .75)),
         0 0 48px hsl(var(--hyper-hue-alt,330) 100% 65% / calc(var(--hyper-intensity,.8) * .42)),
         0 18px 34px -16px rgba(0,0,0,.95)!important;
@@ -2920,7 +2919,6 @@
     /* A fast sweep can ignite any interactive dashboard surface, not only tiles. */
     body.neon-border-enabled .hyperdrive {
       border-color:hsl(var(--hyper-hue,190) 100% 76% / .98)!important;
-      box-shadow:0 0 0 1px hsl(var(--hyper-hue,190) 100% 76% / .78) inset,
         0 0 24px hsl(var(--hyper-hue,190) 100% 65% / calc(var(--hyper-intensity,.8) * .8)),
         0 0 52px hsl(var(--hyper-hue-alt,330) 100% 65% / calc(var(--hyper-intensity,.8) * .48)),
         0 16px 34px -14px rgba(0,0,0,.9)!important;
