@@ -73,7 +73,8 @@
       if(!state.stop){
         $('tmCompactCard').innerHTML='<div class="tm-mini-card"><span class="tm-mini-empty">＋ Set station</span></div>';
       }else if(!cards.length){
-        $('tmCompactCard').innerHTML='<div class="tm-mini-card"><span class="tm-mini-empty">'+esc(state.stop.name)+' · Choose platforms</span></div>';
+        const message=state.platforms.length?'Choose up to two platforms':'Loading platform information…';
+        $('tmCompactCard').innerHTML='<div class="tm-mini-card"><span class="tm-mini-empty">'+esc(state.stop.name)+' · '+message+'</span></div>';
       }else{
         $('tmCompactCard').innerHTML=cards.join('');
       }
@@ -118,13 +119,28 @@
         }
         state.events=data.stopEvents||data.departures||data.events||[];
         state.events=state.events.filter(isTrainService);
-        const platforms=[...new Set(state.events.map(platformOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-        state.platforms=platforms;if(!state.platformSelectionInitialized){state.selectedPlatforms=platforms.slice(0,2);state.platformSelectionInitialized=true}else{state.selectedPlatforms=platforms.filter(p=>state.selectedPlatforms.includes(p)).slice(0,2)}persist();
+        const discoveredPlatforms=[...new Set(state.events.map(platformOf).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+        // Petersham has two physical platforms. Keep them selectable even when
+        // the live departure window temporarily contains no platform metadata.
+        const isPetersham=/petersham/i.test(state.stop.name||'');
+        const platforms=discoveredPlatforms.length?discoveredPlatforms:(isPetersham?['Platform 1','Platform 2']:[]);
+        const validSavedPlatforms=platforms.filter(platform=>state.selectedPlatforms.includes(platform));
+        state.platforms=platforms;
+        // An initialized-but-empty or stale saved array is not a valid selection.
+        // Recover from it rather than persisting an empty state that prompts on
+        // every subsequent visit.
+        if(!state.platformSelectionInitialized||validSavedPlatforms.length===0){
+          state.selectedPlatforms=platforms.slice(0,2);
+        }else{
+          state.selectedPlatforms=validSavedPlatforms.slice(0,2);
+        }
+        state.platformSelectionInitialized=platforms.length>0;
+        persist();
         $('tmSelectedName').textContent=state.stop.name;$('tmUpdated').textContent='Updated '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});$('tmDepartureArea').hidden=false;
         renderPlatforms();renderBoard();
         const live=state.events.filter(e=>e.realtime||e.departureTimeEstimated||e.estimatedDepartureTime).length;
         $('tmDataMode').textContent=live?live+' real-time estimates · auto-refreshing':'Published timetable · no live estimates for this stop';
-        status(state.events.length?'Choose up to two platforms to monitor.':'No upcoming departures returned for this stop.');
+        status(state.platforms.length?'Platform selection ready.':(state.events.length?'No platform metadata returned for this stop.':'No upcoming departures returned for this stop.'));
       }catch(error){$('tmDepartureArea').hidden=!state.stop;$('tmDepartureGroups').innerHTML='<div class="tm-alert">'+esc(error.message||'Could not load departures.')+'</div>';status(error.message||'Could not load departures.')}
       finally{state.busy=false}
     };
