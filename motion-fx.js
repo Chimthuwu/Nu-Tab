@@ -29,8 +29,10 @@
 
     element.addEventListener('pointerenter', () => {
       element.classList.add('motion-active');
-      element.dataset.motionTiltDirection = String(nextTiltDirection);
-      nextTiltDirection *= -1;
+      if (element.matches('.tile')) {
+        element.dataset.motionTiltDirection = String(nextTiltDirection);
+        nextTiltDirection *= -1;
+      }
     });
 
     element.addEventListener('pointermove', (event) => {
