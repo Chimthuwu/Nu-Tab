@@ -12,6 +12,7 @@
   if (!finePointer.matches || reducedMotion.matches) return;
 
   const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  let nextTiltDirection = 1;
   const reset = (element) => {
     element.classList.remove('motion-active');
     element.style.removeProperty('--motion-x');
@@ -28,6 +29,8 @@
 
     element.addEventListener('pointerenter', () => {
       element.classList.add('motion-active');
+      element.dataset.motionTiltDirection = String(nextTiltDirection);
+      nextTiltDirection *= -1;
     });
 
     element.addEventListener('pointermove', (event) => {
@@ -36,7 +39,8 @@
       if (!rect.width || !rect.height) return;
       const x = (event.clientX - rect.left) / rect.width;
       const y = (event.clientY - rect.top) / rect.height;
-      const tiltX = clamp((x - .5) * 8, 4);
+      const tiltDirection = Number(element.dataset.motionTiltDirection) || 1;
+      const tiltX = clamp((x - .5) * 8, 4) * tiltDirection;
       const tiltY = clamp((.5 - y) * 8, 4);
       const magneticX = clamp((x - .5) * 7, 3.5);
       const magneticY = clamp((y - .5) * 7, 3.5);
