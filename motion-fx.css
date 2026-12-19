@@ -58,6 +58,12 @@
   .wallpaper-preset.motion-depth-target {
     transform-origin: center;
   }
+  /* Lift the dashboard above the search row only while a tile is being animated. */
+  body.motion-fx-enabled .dashboard-container:has(.tile.motion-active) {
+    position: relative;
+    z-index: 60;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
