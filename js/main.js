@@ -227,7 +227,7 @@
         canvas.width=width; canvas.height=height;
         drops=Array.from({length:Math.round(width*.2)},()=>({x:rand(0,width),y:rand(0,height),speed:rand(45,145),length:rand(5,13),alpha:rand(.16,.46),drift:rand(8,32)}));
         bubbles=Array.from({length:Math.max(32,Math.round(width/18))},()=>({x:rand(0,width),y:rand(0,height),r:rand(1.2,5.2),speed:rand(12,30),drift:rand(-9,9),phase:rand(0,Math.PI*2)}));
-        stars=Array.from({length:Math.max(150,Math.round(width*height/1250))},()=>({x:rand(0,width),y:rand(0,height),depth:rand(.12,1),r:rand(.6,2),alpha:rand(.5,1),twinkle:rand(.25,1),target:rand(.25,1),nextTwinkle:rand(0,1.8)}));
+        stars=Array.from({length:Math.min(650,Math.max(150,Math.round(width*height/1800)))},()=>({x:rand(0,width),y:rand(0,height),depth:rand(.12,1),r:rand(.6,2),alpha:rand(.5,1),twinkle:rand(.25,1),target:rand(.25,1),nextTwinkle:rand(0,1.8)}));
         cityStars=Array.from({length:Math.max(48,Math.round(width/7))},()=>({x:rand(0,width),y:rand(0,height*.58),r:rand(.45,1.35),alpha:rand(.28,.8),twinkle:rand(.25,1),target:rand(.2,1),nextTwinkle:rand(0,2.4)}));
         cars=Array.from({length:Math.max(9,Math.round(width/95))},(_,i)=>({x:rand(0,width),y:height*rand(.76,.91),speed:rand(24,62)*(Math.random()<.5?-1:1),length:rand(5,14),color:['#67eaff','#ff4f9a','#ffd17a','#b8a3ff'][i%4],alpha:rand(.5,.95)}));
         fish=Array.from({length:Math.max(7,Math.round(width/210))},()=>({x:rand(0,width),y:rand(height*.3,height*.82),speed:rand(10,24)*(Math.random()<.5?-1:1),size:rand(.65,1.5),phase:rand(0,Math.PI*2),tone:rand(0,1)}));
@@ -537,11 +537,11 @@
       }
       function tick(now) {
         if(document.hidden){raf=0;return;}
-        if(now-lastFrame>=33){const delta=lastFrame?Math.min((now-lastFrame)/1000,.06):.033;frame+=delta;draw();lastFrame=now;}
+        if(!lastFrame || now-lastFrame>=15){const delta=lastFrame?Math.min((now-lastFrame)/1000,.1):1/60;frame+=delta;draw();lastFrame=now;}
         raf=requestAnimationFrame(tick);
       }
       function start(){if(!motionEnabled()||document.hidden||raf)return;raf=requestAnimationFrame(tick);}
-      function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
+      function stop(){if(raf)cancelAnimationFrame(raf);raf=0;lastFrame=0;}
       function setMotionEnabled(enabled){
         document.body.classList.toggle('wallpaper-motion-off',!enabled);
         if(enabled)start();
@@ -2009,7 +2009,7 @@
       let neonBorderEnabled = true;
       let reflectiveInteriorsEnabled = true;
       let hyperspeedEnabled = true;
-      let hyperspeedRainbowEnabled = true;
+      let hyperspeedRainbowEnabled = false;
       try {
         const oldLighting = localStorage.getItem('nu_tab_tile_lighting');
         const legacyHyperspeed = localStorage.getItem('nu_tab_hyperspeed');
@@ -2020,7 +2020,7 @@
         // new preference has already been saved independently.
         neonBorderEnabled = savedNeonBorder === null ? legacyHyperspeed !== 'off' : savedNeonBorder !== 'off';
         reflectiveInteriorsEnabled = savedReflectiveInteriors === null ? legacyHyperspeed !== 'off' : savedReflectiveInteriors !== 'off';
-        hyperspeedRainbowEnabled = localStorage.getItem('nu_tab_hyperspeed_rainbow') !== 'off';
+        hyperspeedRainbowEnabled = localStorage.getItem('nu_tab_hyperspeed_rainbow') === 'on';
         if (oldLighting === 'hyperspeed' && localStorage.getItem('nu_tab_rainbow_lights') === null) rainbowLightsEnabled = false;
       } catch (_) {}
       hyperspeedEnabled = neonBorderEnabled || reflectiveInteriorsEnabled;
@@ -2180,8 +2180,8 @@
           }
           activeHyperTarget = target;
           const direction = Math.atan2(dy,dx)*180/Math.PI;
-          const backgroundHue = Number.parseInt(document.getElementById('background-hue-slider')?.value || '250',10);
-          const hue = hyperspeedRainbowEnabled ? (190+direction+Math.min(145,speed*55)+Math.random()*48+720)%360 : (Number.isFinite(backgroundHue) ? backgroundHue : 250);
+          const interfaceHue = Number.parseInt(document.getElementById('hue-slider')?.value || '250',10);
+          const hue = hyperspeedRainbowEnabled ? (190+direction+Math.min(145,speed*55)+Math.random()*48+720)%360 : (Number.isFinite(interfaceHue) ? interfaceHue : 250);
           const alternateHue = hyperspeedRainbowEnabled ? (hue+112+Math.random()*42)%360 : hue;
           const intensity = Math.min(1,Math.max(.48,speed/1.35));
           const style = hyperspeedStyle === 'random' ? trailStyles[Math.floor(Math.random()*trailStyles.length)] : hyperspeedStyle;
